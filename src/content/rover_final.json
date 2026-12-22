@@ -1,0 +1,80 @@
+{
+  "titulo": "O rover final",
+  "texto": "O nosso rover depois do M0, do M1 e do M2, peça a peça.",
+  "alt": "Modelo 3D do rover final a montar-se: chassis em tubos, suspensão do Nuno, braço e mastro.",
+  "reserva": {
+    "file": "media/m2/config_solidworks_nuno.webp",
+    "alt": "Render do rover final, com o chassis em tubos e a suspensão do Nuno."
+  },
+  "passos": [
+    {
+      "titulo": "Chassis em tubos",
+      "texto": "A topologia mostrou por onde passam as forças. Transformámos esses caminhos em tubos.",
+      "dados": [
+        [
+          "Massa",
+          "89,8 kg"
+        ],
+        [
+          "Fator de segurança",
+          "10,2"
+        ]
+      ],
+      "link": {
+        "rotulo": "Ver o chassis",
+        "rota": "/m2/chassis"
+      }
+    },
+    {
+      "titulo": "Suspensão do Nuno",
+      "texto": "A laranja, as 7 peças otimizadas de cada lado: 3 joelhos e 4 barras. As rodas vêm da suspensão de Marte do M1.",
+      "dados": [
+        [
+          "Massa das 7 peças, por lado",
+          "22,85 kg"
+        ],
+        [
+          "Fator de segurança na queda de 150 mm",
+          "1,98 (M1: 1,64)"
+        ]
+      ],
+      "link": {
+        "rotulo": "Ver a suspensão",
+        "rota": "/m2/suspensao-nuno"
+      }
+    },
+    {
+      "titulo": "Braço e mastro",
+      "texto": "São as peças que modelámos no M0. No M2 não foram otimizadas.",
+      "dados": [],
+      "link": {
+        "rotulo": "Ver o M0",
+        "rota": "/m0"
+      }
+    },
+    {
+      "titulo": "Rover completo",
+      "texto": "Pronto para voltar a Marte.",
+      "dados": [],
+      "botoes": true,
+      "link": {
+        "rotulo": "Experimentar as 9 combinações",
+        "rota": "/m2/rover"
+      }
+    }
+  ],
+  "marte": {
+    "titulo": "De volta a Marte",
+    "imagem": {
+      "file": "media/m2/rover_marte.webp",
+      "alt": "Render do rover final em Marte, com o chassis em tubos e a suspensão do Nuno.",
+      "legenda": "O rover final em Marte."
+    },
+    "video": {
+      "file": "media/m2/rover_m0_m2.mp4",
+      "poster": "media/m2/rover_video.webp",
+      "alt": "Vídeo: o rover a andar em Marte, do M0 ao M2.",
+      "legenda": "Do M0 ao M2: o mesmo rover, fase a fase."
+    }
+  }
+}

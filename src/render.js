@@ -12,7 +12,7 @@ import equipa from './content/equipa.json';
 import partes from './content/partes.json';
 import ia from './content/ia.json';
 import subs from './content/subsistemas.json';
-import balanco from './content/balanco.json';
+import roverFinal from './content/rover_final.json';
 import destinos from './content/destinos.json';
 import { esc, tbc, slot, icon, asset, fmt } from './lib/util.js';
 
@@ -77,7 +77,7 @@ export function renderHero() {
       </div>
       <div class="hero-actions">
         <a class="btn" href="#/m2">${esc(site.botoes.explorar)}</a>
-        ${downloadButton('ghost')}
+        ${roverButton(site.botoes.descarregarRover, 'ghost')}
       </div>
       <div class="hero-tele" aria-hidden="true">
         <span class="t-title">${esc(site.telemetria.rotulo)}</span>
@@ -99,6 +99,14 @@ export function downloadButton(variant = '') {
       ${icon.down}<span>${esc(site.botoes.descarregar)}<span class="btn-meta">${tbc(d.formato)} · ${tbc(d.tamanho)}</span></span></a>`;
 }
 
+/** Botão do rover do M2 em Fusion. Só aparece quando o ficheiro estiver em public/downloads (site.json → downloadRover.disponivel). */
+const roverButton = (rotulo, variant = '') => {
+  const d = site.downloadRover;
+  return d.disponivel
+    ? `<a class="btn ${variant}" href="${asset(d.ficheiro)}" download>${icon.down}<span>${esc(rotulo)}<span class="btn-meta">${esc(d.meta)}</span></span></a>`
+    : falta(`${d.ficheiro} (depois de o pôr na pasta, muda downloadRover.disponivel para true em site.json)`);
+};
+
 /* ───────── Sobre este projeto ───────── */
 const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 export function renderSobre() {
@@ -111,9 +119,8 @@ export function renderSobre() {
         <p class="sobre-txt rv">${bold(o.texto)}</p>
         <p class="sobre-uc rv mono">${esc(o.uc)}</p>
       </div>
-      <a class="sobre-img rv" href="#${r.rota}" aria-label="Ver o rover final no M2"><img src="${asset(r.imagem.file)}" alt="${esc(r.imagem.alt)}" width="1920" height="1080" loading="lazy" /></a>
+      <a class="sobre-img rv" href="#${r.rota}" aria-label="Ver o rover final"><img src="${asset(r.imagem.file)}" alt="${esc(r.imagem.alt)}" width="1920" height="1080" loading="lazy" /></a>
     </div>
-    <div class="m2-numeros m2-numeros-3 rv">${figs(r.numeros)}</div>
   </div>`;
 }
 
@@ -263,7 +270,7 @@ const metodoCard = (mt) => `<article class="metodo rv" id="metodo-${esc(mt.id)}"
   <p class="mt-van">${esc(mt.vantagem)}</p>
 </article>`;
 
-export const m0Head = () => `${titleblock('PRV-M00-004', '4/8')}${msHead('m0', m0, 'Ato II — modelação e montagem')}`;
+export const m0Head = () => `${titleblock('PRV-M00-004', '4/8')}${msHead('m0', m0, 'Ato II — modelação e montagem')}<div class="m1-botoes rv">${downloadButton('ghost')}</div>`;
 
 export const m0Semanas = () => `<div class="block"><h3 class="rv">${esc(m0.semanasTitulo)}</h3>${weeksOf('M0')}</div>`;
 
@@ -637,11 +644,10 @@ export function renderViagem() {
 }
 
 /* M2 */
-export const m2Head = () => `${titleblock('PRV-M02-006', '6/8')}${msHead('m2', m2, 'Ato IV — otimização')}${botoes(m2.transferencias)}`;
+export const m2Head = () => `${titleblock('PRV-M02-006', '6/8')}${msHead('m2', m2, 'Ato IV — otimização')}<div class="m1-botoes rv">${roverButton(site.botoes.descarregarFusion)}</div>`;
 
-const fluxo = (f) => `${subt(f.titulo)}<ol class="flow" style="list-style:none;padding:0">${f.passos.map(([n, r]) => `<li><span class="n">${esc(n)}</span><span class="r">${esc(r)}</span></li>`).join('')}</ol>`;
+const fluxo = (f) => `<ol class="flow" style="list-style:none;padding:0">${f.passos.map(([n, r]) => `<li><span class="n">${esc(n)}</span><span class="r">${esc(r)}</span></li>`).join('')}</ol>`;
 
-const capaM2 = (g, x) => `<div class="m2-capa">${fig(g, x.file, x.alt, x.legenda)}</div>`;
 const videoM2 = (v) => `<figure class="m1-fig rv"><video controls muted playsinline preload="none" poster="${asset(v.poster)}" src="${asset(v.file)}" aria-label="${esc(v.alt)}"></video><figcaption>${rico(v.legenda)}</figcaption></figure>`;
 
 /** Cursor de comparação: duas imagens com a mesma câmara, uma por cima da outra. */
@@ -652,8 +658,6 @@ const comparar = (c) => `<figure class="m1-fig rv"><div class="comparar" data-co
     <i class="cmp-linha" aria-hidden="true"></i>
     <input type="range" min="0" max="100" value="50" aria-label="Comparar ${esc(c.antes.rotulo)} com ${esc(c.depois.rotulo)}" />
   </div><figcaption>${rico(c.legenda)}</figcaption></figure>`;
-
-const equipaM2 = (e) => `<div class="m1-equipa">${e.map((m) => `<article><h4>${esc(m.parte)}</h4><p class="m1-quem">${esc(m.nome)}</p><p class="m1-ferr">${esc(m.ferramenta)}</p><ul>${m.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>`;
 
 /** Conteúdo de um bloco do M2 (secção ou parte técnica), a partir de m2.json. */
 function m2Bloco(g, x) {
@@ -667,13 +671,12 @@ function m2Bloco(g, x) {
   ].join('');
   const decisao = x.decisao ? decisaoBox({ texto: x.decisao }) : '';
   const lado = x.lado || x.formula;
-  return `${lado ? `<div class="m1-duas m1-duas-topo"><div>${texto}${decisao}</div>${f(lado)}</div>` : texto}
+  return `${lado ? (texto || decisao ? `<div class="m1-duas m1-duas-topo"><div>${texto}${decisao}</div>${f(lado)}</div>` : `<div class="m2-so">${f(lado)}</div>`) : texto}
     ${x.numeros ? `<div class="m2-numeros">${figs(x.numeros)}</div>` : ''}
-    ${x.video ? `<div class="m1-grade m1-grade-det">${comparar(x.comparar)}${videoM2(x.video)}</div>` : figuras(x.figuras)}
+    ${figuras(x.figuras)}
     ${figuras(x.figuras2)}
     ${x.tabela ? tabela(x.tabela.legenda, x.tabela.colunas, x.tabela.linhas.map((l) => l.map(rico))) : ''}
     ${x.nota ? `<p class="note">${rico(x.nota)}</p>` : ''}
-    ${x.equipa ? equipaM2(x.equipa) : ''}
     ${(x.fluxos || []).map(fluxo).join('')}
     ${x.limites ? `<div class="m1-limites">${lista(x.limites.itens)}</div>` : ''}
     ${lado ? '' : decisao}
@@ -690,18 +693,18 @@ const m2Media = (grupo, x) =>
     ? `<figure class="m1-fig m2-video rv"><video src="${asset(x.file)}" poster="${asset(x.poster)}" muted loop playsinline controls preload="none" data-auto aria-label="${esc(x.alt)}"></video><figcaption>${esc(x.legenda)}</figcaption></figure>`
     : fig(grupo, x.file, x.alt, x.legenda);
 
-/** Um passo da suspensão do Nuno: abre com a seta; os pormenores continuam em «Ver detalhe». */
-function passoM2(n, x, { meio = '', aberto = false } = {}) {
+/** Um passo da suspensão do Nuno, à vista; os pormenores ficam em «Ver detalhe». */
+function passoM2(n, x, { meio = '' } = {}) {
   const [princ, ...resto] = x.media || [];
   const g = `m2-${x.id}`;
   const texto = `<p>${esc(x.resumo)}</p>${x.simples ? simplesBox(x.simples) : ''}${x.decisao ? decisaoBox(x.decisao) : ''}`;
-  return `<details class="m2-abre" id="m2-${x.id}"${aberto ? ' open' : ''}><summary>${n} · ${esc(x.titulo)}</summary><div class="m2-dentro">
+  return `<li class="m1-passo" id="m2-${x.id}">${pilula(n, x.titulo)}
     ${princ ? `<div class="m1-duas m1-duas-topo"><div>${texto}</div>${m2Media(g, princ)}</div>` : texto}
     ${meio}
     <details class="m1-det"><summary>${esc(m2s.detalheBotao)}</summary>
       <ul>${x.detalhe.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
       ${resto.length ? `<div class="m1-grade m1-grade-det">${resto.map((f) => m2Media(g, f)).join('')}</div>` : ''}
-    </details></div></details>`;
+    </details></li>`;
 }
 
 function m2Suspensao(sec) {
@@ -729,60 +732,113 @@ function m2Suspensao(sec) {
         <input type="range" min="0" max="100" value="50" aria-label="${esc(f.comparadorTexto)}" /></div></div>
     ${tabela(f.titulo, f.colunas, [...f.pecas.map((p) => [esc(p.nome), kg(p.massaM1), kg(p.massa), fmt(p.fs50, 2), fmt(p.fs150, 2)]), ['Total por lado', kg(f.total.massaM1), kg(f.total.massa), '', '']])}`;
   const nP = s.passos.length;
-  return `<div class="block" data-m2-suspensao>${parteHead(s.titulo, s.responsavel, sec.botoes)}
+  return `<div data-m2-suspensao>${pessoaHead(sec)}
     <p class="m1-destaque m1-apoio rv">${esc(s.apoio)}</p>
     <p class="rv">${esc(s.m1m2)} <a href="#/m1/suspensao">${esc(s.m1m2Link)}</a>.</p>
     ${figs(s.numeros)}
     <div class="m2-minuto rv"><h4 class="m1-lista-t">${esc(s.minuto.titulo)}</h4><p>${esc(s.minuto.texto)}</p>
       <ol class="m1-fluxo m2-fluxo">${s.minuto.passos.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
       <details class="m1-det"><summary>${esc(s.glossarioTitulo)}</summary><dl class="m2-gloss">${s.glossario.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></details></div>
-    <div class="m2-partes">
+    <ol class="m1-passos">
       ${s.passos.map((x, i) => passoM2(i + 1, x, { meio: meio(x) })).join('')}
-      ${passoM2(nP + 1, f, { meio: seletor, aberto: true })}
+      ${passoM2(nP + 1, f, { meio: seletor })}
       ${passoM2(nP + 2, s.fabrico, { meio: meio(s.fabrico) })}
       ${passoM2(nP + 3, s.revisao, { meio: meio(s.revisao) })}
-      <details class="m2-abre" id="m2-conclusoes"><summary>${nP + 4} · ${esc(c.titulo)}</summary><div class="m2-dentro"><p>${esc(c.resumo)}</p>
+      <li class="m1-passo" id="m2-conclusoes">${pilula(nP + 4, c.titulo)}<p>${esc(c.resumo)}</p>
         <ul class="m1-conc">${c.itens.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>
-        <div class="m1-limites"><h5>${esc(c.limitesTitulo)}</h5><ul>${c.limites.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></details>
-    </div></div>`;
+        <div class="m1-limites"><h5>${esc(c.limitesTitulo)}</h5><ul>${c.limites.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></li>
+    </ol></div>`;
 }
 
 /* ───────── M2 · Suspensão do David: o texto e as imagens dele, pela ordem original ───────── */
+const foto = (i) => `<figure><button type="button" class="gal-t" data-gal="m2-david" data-full="${esc(i.file)}" data-alt="${esc(i.legenda || i.alt)}" aria-label="Ampliar: ${esc(i.legenda || i.alt)}"><img src="${asset(i.file)}" alt="${esc(i.legenda || i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async" /></button>${i.legenda ? `<figcaption>${esc(i.legenda)}</figcaption>` : ''}</figure>`;
 const relato = (blocos) =>
   blocos
-    .map((b) =>
-      b.imagens
-        ? `<div class="m2-fotos">${b.imagens.map((i) => `<button type="button" class="gal-t" data-gal="m2-david" data-full="${esc(i.file)}" data-alt="${esc(i.alt)}" aria-label="Ampliar: ${esc(i.alt)}"><img src="${asset(i.file)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async" /></button>`).join('')}</div>`
-        : b.itens
-          ? `<ul class="m1-marcas">${b.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
-          : p(esc(b.p)),
-    )
+    .map((b) => (b.imagens ? `<div class="m2-fotos">${b.imagens.map(foto).join('')}</div>` : b.itens ? `<ul class="m1-marcas">${b.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : p(esc(b.p))))
     .join('');
-const m2Relato = (r) => `<div class="m2-geral">${relato(r.abertura)}</div>
-  <div class="m2-partes">${r.partes.map((q) => `<details class="m2-abre"><summary>${esc(q.titulo)}</summary><div class="m2-dentro">${relato(q.blocos)}</div></details>`).join('')}</div>
-  <div class="m2-geral m2-fecho">${relato(r.fecho)}</div>`;
 
-/** As duas estratégias, lado a lado (texto do Nuno). */
-const m2Duas = (c) => `<div class="m2-duas"><h4 class="m1-lista-t">${esc(c.titulo)}</h4><p>${esc(c.texto)}</p>
-  <div class="m1-duas">${c.imagens.map((i) => fig('m2-comparacao', i.file, i.alt, i.legenda)).join('')}</div>
-  ${tabela(c.titulo, c.colunas, c.linhas.map((l) => l.map(esc)))}<p class="note">${esc(c.nota)}</p><p class="m1-fecho">${esc(c.fecho)}</p></div>`;
+/* ───────── M2 · Secções da página ───────── */
+const m2Sub = (t) => `<h4 class="m2-sub">${esc(t)}</h4>`;
+const cabeca = (s) => `<header class="m1-parte rv"><h3>${esc(s.titulo)}</h3>${s.responsavel ? `<p class="m1-quem">${esc(s.responsavel)}</p>` : ''}${s.botoes ? botoes(s.botoes) : ''}</header>`;
 
-/** Uma secção do M2: o geral fica à vista; a parte técnica abre com as setas. */
-function m2Parte(s) {
-  const g = `m2-${s.id}`;
-  return `<div class="block">${falta(s.falta)}
-    ${s.botoes ? parteHead(s.titulo, s.responsavel, s.botoes) : `<header class="m1-parte rv"><h3>${esc(s.titulo)}</h3><p class="m1-quem">${esc(s.responsavel)}</p></header>`}
-    ${s.capa ? capaM2(g, s.capa) : ''}
-    ${s.relato ? m2Relato(s.relato) : `<div class="m2-geral">${m2Bloco(g, s)}</div>`}
-    ${s.duas ? m2Duas(s.duas) : ''}
-    ${(s.partes || [])
-      .map((q) => `<div class="m2-partes"><h4 class="m1-lista-t">${esc(q.titulo)}</h4>${q.itens.map((x) => `<details class="m2-abre"><summary>${esc(x.titulo)}</summary><div class="m2-dentro">${m2Bloco(g, x)}</div></details>`).join('')}</div>`)
-      .join('')}</div>`;
+/** Início de cada suspensão: igual nas três (nome, ferramentas, downloads e o render com a mesma câmara). */
+const pessoaHead = (x) => `<header class="m1-parte"><h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<p class="m2-subtitulo">${esc(x.subtitulo)}</p>` : ''}<p class="m1-quem">${esc(x.responsavel)}</p>${botoes(x.botoes)}</header>
+  <div class="m2-render">${fig(`m2-${x.id}`, x.render.file, x.render.alt, x.render.legenda)}</div>`;
+
+/** Um único bloco que abre, com subtítulos lá dentro (nunca outro bloco). */
+const m2Detalhe = (g, d) => `<details class="m2-abre"><summary>${esc(d.titulo)}</summary><div class="m2-dentro">${d.itens.map((x) => `<section class="m2-tema">${m2Sub(x.titulo)}${m2Bloco(g, x)}</section>`).join('')}</div></details>`;
+const m2Tab = (t) => tabela(t.legenda, t.colunas, t.linhas.map((l) => l.map(rico)));
+
+const m2Rafael = (x, g) => `${pessoaHead(x)}
+  <div class="m2-geral">${x.destaque ? `<p class="m1-destaque">${esc(x.destaque)}</p>` : ''}${x.texto.map((t) => p(rico(t))).join('')}
+    <div class="m2-numeros">${figs(x.numeros)}</div>
+    ${m2Sub(x.comoTitulo)}
+    <ol class="m2-como">${x.passos.map((q, i) => `<li>${pilula(i + 1, q.titulo)}${fig(g, q.figura.file, q.figura.alt, q.figura.legenda)}<p>${rico(q.texto)}</p></li>`).join('')}</ol>
+    ${x.tabelas.map((q) => `<div>${m2Sub(q.titulo)}${m2Tab(q.tabela)}${q.nota ? `<p class="note">${rico(q.nota)}</p>` : ''}</div>`).join('')}
+    <div>${m2Detalhe(g, x.detalhe)}</div></div>`;
+
+const m2David = (x) => `${pessoaHead(x)}
+  <div class="m2-geral"><p class="m1-destaque">${esc(x.destaque)}</p>
+    <div class="m2-numeros">${figs(x.numeros)}</div>
+    ${m2Sub(x.comoTitulo)}
+    ${relato(x.relato.abertura)}
+    ${x.relato.partes.map((q) => `${m2Sub(q.titulo)}${relato(q.blocos)}`).join('')}
+    ${m2Sub(x.relato.fechoTitulo)}${relato(x.relato.fecho)}</div>`;
+
+function m2Rover(s) {
+  const c = s.configurador;
+  const grupo = (rot, attr, itens) => `<div class="cfg-grupo"><h4 id="cfg-${attr}">${esc(rot)}</h4><div class="m2-chips" role="group" aria-labelledby="cfg-${attr}">${itens.map((x) => `<button type="button" data-${attr}="${x.id}" aria-pressed="false">${esc(x.nome)}</button>`).join('')}</div></div>`;
+  return `<div class="block">${cabeca(s)}
+    <div class="cfg" data-configurador>
+      <div class="cfg-3d"><div class="cfg-palco"><canvas tabindex="0" role="img"></canvas><img class="cfg-img" alt="" width="1920" height="1080" />
+        <div class="cfg-ferr" role="toolbar" aria-label="Vista do rover">
+          <button type="button" class="icon-btn" data-act="repor" aria-label="Repor a vista" title="Repor a vista (0)">${icon.reset}</button>
+          <button type="button" class="icon-btn" data-act="mais" aria-label="Ampliar" title="Ampliar (+)">${icon.plus}</button>
+          <button type="button" class="icon-btn" data-act="menos" aria-label="Afastar" title="Afastar (−)">${icon.minus}</button>
+        </div>
+        <p class="cfg-estado" role="status" hidden>A carregar a peça…</p></div>
+        <p class="cfg-ajuda">${esc(c.ajuda)}</p></div>
+      <div class="cfg-lado">${grupo('Chassis', 'chassis', c.chassis)}${grupo('Suspensão', 'susp', c.suspensoes)}
+        <div class="cfg-dados" aria-live="polite"></div></div>
+    </div>
+    <div class="m2-cursor">${comparar(s.comparar)}</div></div>`;
+}
+
+function m2Suspensoes(s) {
+  return `<div class="block">${cabeca(s)}${s.texto.map((t) => `<p>${rico(t)}</p>`).join('')}
+    <div class="m2-pessoas" data-pessoas>
+      <div class="m2-escolha" role="tablist" aria-label="Escolher a suspensão">${s.pessoas
+        .map((x, i) => `<button type="button" role="tab" id="tab-${x.id}" aria-controls="m2-${x.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-rota="#/m2/${x.id}"><b>${esc(x.nome)}</b><span>${esc(x.resumo)}</span></button>`)
+        .join('')}</div>
+      ${s.pessoas
+        .map((x, i) => `<div role="tabpanel" id="m2-${x.id}" aria-labelledby="tab-${x.id}"${i ? ' hidden' : ''}>${x.modulo === 'nuno' ? m2Suspensao(x) : x.relato ? m2David(x) : m2Rafael(x, `m2-${x.id}`)}</div>`)
+        .join('')}
+    </div></div>`;
+}
+
+const m2Chassis = (s) => `<div class="block">${cabeca(s)}
+  <div class="m2-geral">${m2Bloco('m2-chassis', { ...s, nota: '' })}
+    <p class="note">${rico(s.nota)}</p>
+    <div class="m1-duas m1-duas-topo">${s.metodos.map((x) => `<div>${m2Sub(x.titulo)}${fig('m2-chassis', x.figura.file, x.figura.alt, x.figura.legenda)}${x.texto.map((t) => p(rico(t))).join('')}</div>`).join('')}</div>
+    <div>${s.detalhes.map((d) => m2Detalhe('m2-chassis', d)).join('')}</div></div></div>`;
+
+function m2Comparacao(s) {
+  const tres = (l, g) => `<div class="m1-grade m1-grade-3">${l.map((i) => fig(g, i.file, i.alt, i.legenda)).join('')}</div>`;
+  return `<div class="block">${cabeca(s)}
+    <div class="m2-geral">${s.texto.map((t) => p(rico(t))).join('')}${tres(s.suspensoes, 'm2-comp-susp')}
+      ${m2Sub(s.joelhosTitulo)}${tres(s.joelhos, 'm2-comp-joelhos')}
+      <div>${m2Sub(s.tabelaTitulo)}${m2Tab(s.tabela)}</div>
+      <div>${m2Sub(s.massasTitulo)}${m2Tab(s.massas)}<p class="note">${esc(s.massasNota)}</p></div>
+      <div>${m2Sub(s.pecasTitulo)}${m2Tab(s.pecas)}<p class="note">${esc(s.nota)}</p></div>
+      <div class="m2-escolhida"><h4>${esc(s.escolha.titulo)}</h4><p>${esc(s.escolha.texto)}</p>
+        <ul class="m1-conc">${s.escolha.itens.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>
+      </div></div></div>`;
 }
 
 /** Secções da página M2, pela ordem de m2.json, e as semanas no fim. */
+const M2_TIPOS = { rover: m2Rover, suspensoes: m2Suspensoes, chassis: m2Chassis, comparacao: m2Comparacao };
 export const m2Secs = [
-  ...m2.seccoes.map((s) => ({ id: s.id, rotulo: s.rotulo, render: () => (s.modulo === 'nuno' ? m2Suspensao(s) : m2Parte(s)) })),
+  ...m2.seccoes.map((s) => ({ id: s.id, rotulo: s.rotulo, render: () => M2_TIPOS[s.tipo](s) })),
   { id: 'semanas', rotulo: 'Semana a semana', render: () => `<div class="block"><h3 class="rv">M2 · semana a semana</h3>${weeksOf('M2')}</div>` },
 ];
 
@@ -809,17 +865,26 @@ function renderViewer() {
   </div>`;
 }
 
-/* ───────── Balanço ───────── */
-export function renderBalanco() {
-  const b = balanco;
+/* ───────── Rover final ───────── */
+export function renderRoverFinal() {
+  const r = roverFinal;
+  const v = r.marte;
   return `<div class="wrap">
-    ${titleblock('PRV-BAL-007', '7/8')}
-    ${sectionHead('balanco', 'O nosso projeto', b.titulo, b.texto)}
-    <div class="bal-fases rv">${b.fases
-      .map((f) => `<a href="#${f.rota}"><img src="${asset(f.imagem)}" alt="${esc(f.alt)}" width="1920" height="1080" loading="lazy" /><span class="hc-code mono">${esc(f.codigo)}</span><span class="hc-t">${esc(f.titulo)}</span><span class="hc-p">${esc(f.texto)}</span></a>`)
-      .join('')}</div>
-    ${falta(b.falta)}
-    ${b.blocos.map((x) => `<div class="block bal-bloco rv"><h3>${esc(x.titulo)}</h3><ul class="m1-conc">${x.itens.map(([t, y]) => `<li><b>${esc(t)}</b> ${esc(y)}</li>`).join('')}</ul></div>`).join('')}
+    ${titleblock('PRV-RVF-007', '7/8')}
+    ${sectionHead('rover-final', 'O nosso projeto', r.titulo, r.texto)}
+  </div>
+    <div class="rf" data-rover-final>
+      <div class="rf-palco"><canvas role="img" aria-label="${esc(r.alt)}"></canvas><img src="${asset(r.reserva.file)}" alt="${esc(r.reserva.alt)}" width="1600" height="900" loading="lazy" /></div>
+      <ol class="rf-passos">${r.passos
+        .map((x) => `<li data-passo><div class="rf-ficha"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>
+          ${x.dados.length ? `<dl>${x.dados.map(([k, y]) => `<div><dt>${esc(k)}</dt><dd>${esc(y)}</dd></div>`).join('')}</dl>` : ''}
+          ${x.botoes ? roverButton(site.botoes.descarregarFusion) : ''}
+          <a class="rf-link" href="#${x.link.rota}">${esc(x.link.rotulo)} →</a></div></li>`)
+        .join('')}</ol>
+    </div>
+  <div class="wrap">
+    <div class="block"><h3 class="rv">${esc(v.titulo)}</h3>
+      <div class="m1-grade m1-grade-det">${fig('rover-final', v.imagem.file, v.imagem.alt, v.imagem.legenda)}${videoM2(v.video)}</div></div>
   </div>`;
 }
 

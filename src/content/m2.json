@@ -2,257 +2,130 @@
   "codigo": "M2",
   "titulo": "Otimização",
   "periodo": "12 nov — 17 dez 2026 · peso 40 %",
-  "intro": "O M2 é só otimização, e as peças são a suspensão e o chassis. Partimos do mesmo rover e do mesmo planeta, e seguimos duas estratégias: uma evolutiva, em que um algoritmo escolhe as medidas das peças, e uma topológica, em que o software decide onde fica o material.",
+  "intro": "No M2 otimizámos a suspensão e o chassis do rover de Marte. Cada um de nós otimizou a suspensão à sua maneira, e fizemos também dois chassis novos.",
   "wip": {
     "ativo": false
   },
-  "transferencias": [
-    {
-      "tipo": "ficheiro",
-      "rotulo": "Descarregar a apresentação do M2",
-      "destino": "downloads/M2_apresentacao_17_12.pdf",
-      "meta": "PDF · 4,9 MB"
-    }
-  ],
   "seccoes": [
     {
-      "id": "geral",
-      "rotulo": "Rover final",
-      "titulo": "O rover final",
-      "responsavel": "Suspensão e chassis otimizados para Marte",
-      "capa": {
-        "file": "media/m2/rover_marte.webp",
-        "alt": "Render do rover final do M2 em Marte, com o chassis em tubos.",
-        "legenda": "Rover final do M2, com o chassis em tubos."
+      "id": "rover",
+      "rotulo": "Rover",
+      "tipo": "rover",
+      "titulo": "Monta o rover",
+      "responsavel": "Escolhe um chassis e uma suspensão. São 9 combinações.",
+      "configurador": {
+        "inicial": [
+          "solidworks",
+          "nuno"
+        ],
+        "chassis": [
+          {
+            "id": "m0",
+            "nome": "M0",
+            "texto": "Chassis original, sem otimização",
+            "dados": []
+          },
+          {
+            "id": "beegraphy",
+            "nome": "BeeGraphy",
+            "texto": "Chassis de barras",
+            "dados": [
+              [
+                "Massa",
+                "126,3 kg"
+              ],
+              [
+                "Fator de segurança",
+                "2,42"
+              ]
+            ]
+          },
+          {
+            "id": "solidworks",
+            "nome": "SolidWorks",
+            "texto": "Chassis em tubos, a partir da topologia",
+            "dados": [
+              [
+                "Massa",
+                "89,8 kg"
+              ],
+              [
+                "Fator de segurança",
+                "10,2"
+              ]
+            ]
+          }
+        ],
+        "suspensoes": [
+          {
+            "id": "rafael",
+            "nome": "Rafael",
+            "texto": "Barras em tubo e joelhos por topologia",
+            "dados": [
+              [
+                "Um joelho (titânio, peça inteira)",
+                "31,9 → 18,3 kg (−43 %)"
+              ],
+              [
+                "4 barras, por lado",
+                "24,8 → 7,0 kg (−72 %)"
+              ],
+              [
+                "Suspensão completa, dois lados",
+                "286,5 → 196,6 kg (−31 %)"
+              ],
+              [
+                "Fator de segurança mínimo",
+                "2,00"
+              ]
+            ]
+          },
+          {
+            "id": "david",
+            "nome": "David",
+            "texto": "Joelho por design generativo",
+            "dados": [
+              [
+                "Um joelho (alumínio, peça inteira)",
+                "20,3 → 11,6 kg (−43 %)"
+              ],
+              [
+                "4 barras, por lado",
+                "não otimizou: são as do Rafael"
+              ],
+              [
+                "Fator de segurança",
+                "requisito: superior a 2"
+              ]
+            ]
+          },
+          {
+            "id": "nuno",
+            "nome": "Nuno",
+            "texto": "7 peças por algoritmo evolutivo",
+            "dados": [
+              [
+                "Joelho de trás (titânio, só o braço)",
+                "2,26 → 3,08 kg"
+              ],
+              [
+                "4 barras, por lado",
+                "15,46 → 15,73 kg"
+              ],
+              [
+                "7 peças otimizadas, por lado",
+                "20,45 → 22,85 kg"
+              ],
+              [
+                "Fator de segurança na queda",
+                "1,98 (M1: 1,64)"
+              ]
+            ]
+          }
+        ],
+        "alt": "Render do rover com o chassis {chassis} e a suspensão do {suspensao}.",
+        "ajuda": "Arrasta para rodar. Clica no rover e usa a roda do rato para ampliar."
       },
-      "numeros": [
-        {
-          "valor": "−31",
-          "unidade": "%",
-          "rotulo": "massa da suspensão completa"
-        },
-        {
-          "valor": "−72",
-          "unidade": "%",
-          "rotulo": "massa das barras da suspensão"
-        },
-        {
-          "valor": "−43",
-          "unidade": "%",
-          "rotulo": "massa de cada joelho"
-        },
-        {
-          "valor": "89,8",
-          "unidade": "kg",
-          "rotulo": "chassis em tubos"
-        }
-      ],
-      "texto": [
-        "Partimos do rover do M0 e procurámos a estrutura mais leve que aguenta as quedas, as pedras e as rampas de Marte. Otimizámos a suspensão e o chassis. Os números são do trabalho do Rafael."
-      ],
-      "video": {
-        "file": "media/m2/rover_m0_m2.mp4",
-        "poster": "media/m2/rover_video.webp",
-        "alt": "Vídeo: o rover a andar em Marte, do M0 ao M2.",
-        "legenda": "Do M0 ao M2: o mesmo rover, fase a fase."
-      },
-      "partes": [
-        {
-          "titulo": "Como chegámos lá",
-          "itens": [
-            {
-              "titulo": "Um problema, duas estratégias",
-              "destaque": "Voltámos a Marte, com a suspensão e o chassis.",
-              "texto": [
-                "No M1 gerámos variantes para sete destinos. No M2 focámo-nos em Marte e no mesmo objetivo para todos: menos massa, sem perder resistência."
-              ],
-              "equipa": [
-                {
-                  "parte": "Otimização evolutiva",
-                  "nome": "Nuno Mourinha",
-                  "ferramenta": "MATLAB Simscape, Python, CadQuery e CalculiX",
-                  "itens": [
-                    "Modelo dinâmico do rover, que dá as cargas a todo o grupo",
-                    "43 genes em 7 peças e quatro algoritmos comparados",
-                    "Suspensão final preparada para fabrico"
-                  ]
-                },
-                {
-                  "parte": "Otimização topológica",
-                  "nome": "David Coelho",
-                  "ferramenta": "Generative Design no Autodesk Fusion",
-                  "itens": [
-                    "Joelho orgânico com nervuras, montado com as barras em tubo do Rafael"
-                  ]
-                },
-                {
-                  "parte": "Estrutura: suspensão e chassis",
-                  "nome": "Rafael Morais",
-                  "ferramenta": "MATLAB, CalculiX, BeeGraphy, SolidWorks e Fusion",
-                  "itens": [
-                    "Barras da suspensão: 49,5 → 13,9 kg (−72 %)",
-                    "Joelhos por topologia, redesenhados em CAD: 31,9 → 18,3 kg cada (−43 %)",
-                    "Dois chassis: de barras (126,3 kg com suportes) e de tubos, a partir da topologia (89,8 kg)"
-                  ]
-                }
-              ]
-            },
-            {
-              "titulo": "Fluxo de trabalho do Rafael",
-              "texto": [
-                "Das medidas do M0 à verificação no CalculiX."
-              ],
-              "fluxos": [
-                {
-                  "titulo": "Suspensão",
-                  "passos": [
-                    [
-                      "Fusion",
-                      "Medidas do M0"
-                    ],
-                    [
-                      "MATLAB · Nelder-Mead e HHO-GSA",
-                      "Modelo 2D"
-                    ],
-                    [
-                      "MATLAB · fmincon SQP + MultiStart",
-                      "Forma + dimensional"
-                    ],
-                    [
-                      "MATLAB",
-                      "Modelo 3D da suspensão"
-                    ],
-                    [
-                      "top3d",
-                      "Joelhos: otimização topológica"
-                    ],
-                    [
-                      "Fusion",
-                      "Joelho em CAD"
-                    ],
-                    [
-                      "CalculiX",
-                      "Validação"
-                    ]
-                  ]
-                },
-                {
-                  "titulo": "Chassis de barras (B1)",
-                  "passos": [
-                    [
-                      "Fusion",
-                      "Medidas do M0"
-                    ],
-                    [
-                      "surrogateopt + patternsearch",
-                      "Modelo de barras do BeeGraphy"
-                    ],
-                    [
-                      "16 casos",
-                      "Verificação com medidas comerciais"
-                    ]
-                  ]
-                },
-                {
-                  "titulo": "Chassis por topologia (B2), em paralelo",
-                  "passos": [
-                    [
-                      "Fusion",
-                      "Medidas do M0"
-                    ],
-                    [
-                      "top3d",
-                      "Modelo 3D da caixa"
-                    ],
-                    [
-                      "SolidWorks",
-                      "Interpretação em tubos"
-                    ],
-                    [
-                      "CalculiX",
-                      "Validação"
-                    ]
-                  ]
-                }
-              ]
-            },
-            {
-              "titulo": "Uma formulação para cada peça (Rafael)",
-              "texto": [
-                "Partimos das medidas do modelo M0 (Fusion) e otimizámos quatro peças, com formulações diferentes, porque cada peça pede um modelo diferente:"
-              ],
-              "tabela": {
-                "legenda": "Formulação de cada peça",
-                "colunas": [
-                  "Peça",
-                  "Variáveis",
-                  "Modelo",
-                  "Otimizador",
-                  "Verificação"
-                ],
-                "linhas": [
-                  [
-                    "Barras da suspensão (A3)",
-                    "forma + tubo (9)",
-                    "vigas 3D (Euler-Bernoulli)",
-                    "fmincon SQP + MultiStart",
-                    "todos os casos"
-                  ],
-                  [
-                    "Joelhos (A5)",
-                    "densidade de cada cubo",
-                    "cubos H8 de 6 mm",
-                    "OC (top3d)",
-                    "CalculiX C3D10, todos os casos"
-                  ],
-                  [
-                    "Chassis de barras (B1)",
-                    "11 contínuas + 2 inteiras",
-                    "pórtico 3D",
-                    "surrogateopt + patternsearch",
-                    "16 casos, medidas comerciais"
-                  ],
-                  [
-                    "Chassis por topologia (B2)",
-                    "densidade de cada cubo",
-                    "cubos H8 de 40 mm",
-                    "OC (top3d)",
-                    "CalculiX C3D10, 16 casos"
-                  ]
-                ]
-              },
-              "decisao": [
-                "Uma formulação por peça. As barras são vigas e chegam poucas variáveis, por isso um otimizador com gradientes (SQP) é rápido e exato. Nos joelhos e no chassis não sabemos à partida onde pôr o material, por isso usámos otimização topológica. O chassis de barras tem variáveis inteiras (o número de barras), por isso precisou de um otimizador que aceita inteiros (surrogateopt)."
-              ]
-            },
-            {
-              "titulo": "De onde vêm as cargas",
-              "texto": [
-                "As cargas vêm da simulação dinâmica do rover em Simscape (Nuno Mourinha). Escolhemos os **16 instantes mais perigosos**: quedas de 150 mm, passagem por uma pedra e rampa de 14°. Usámos só os instantes com *t* > 0,05 s, porque o pico a *t* ≈ 0 é o arranque da simulação, e excluímos a marcha-atrás."
-              ],
-              "lista": [
-                "**Princípio de d'Alembert:** em cada caso, a gravidade efetiva **g**_{ef} = **g**_{Marte} − **a** (*g*_{Marte} = 3,71 m/s²) aplica-se a todas as massas.",
-                "**Carga útil: 588 kg** = corpo 503 kg (em 12 pontos de fixação no fundo) + braço 45 kg (com o momento da consola de 897 mm) + mastro 40 kg."
-              ]
-            },
-            {
-              "titulo": "Hipóteses e limitações (Rafael)",
-              "limites": {
-                "titulo": "Hipóteses e limitações",
-                "itens": [
-                  "Materiais lineares elásticos, pequenas deformações, análise estática com as acelerações do Simscape (sem fadiga nem dinâmica).",
-                  "Pivôs como rótulas: o momento local do veio do rocker não passa para a parede do chassis.",
-                  "Rigidez de referência = a do M0 / seed 0; o cliente não deu nenhum requisito de rigidez.",
-                  "B1: o ótimo é local. Um dos 4 arranques aleatórios chegou a 72,9 kg, por isso não há garantia de ser o mínimo global.",
-                  "B2 sem peso próprio nas cargas e com cubos grossos (40 mm).",
-                  "Joelho em CAD: medidas acertadas por tentativas, com verificação no CalculiX, e não por otimização; falta verificar a encurvadura das chapas finas e a montagem.",
-                  "Os joelhos e o B2 minimizam a compliance com volume fixo; a tensão só é verificada no fim."
-                ]
-              }
-            }
-          ]
-        }
-      ],
       "comparar": {
         "antes": {
           "file": "media/m2/comparar_m0.webp",
@@ -262,263 +135,112 @@
           "file": "media/m2/comparar_m2.webp",
           "rotulo": "M2"
         },
-        "alt": "Comparação do rover do M0 com o rover final do M2, com a mesma câmara.",
+        "alt": "Comparação do rover do M0 com o rover final do M2 (chassis SolidWorks e suspensão do Nuno), com a mesma câmara.",
         "legenda": "Arrasta para comparar o rover do M0 com o do M2."
       }
     },
     {
-      "id": "suspensao-rafael",
-      "rotulo": "Suspensão · Rafael",
-      "titulo": "Suspensão do Rafael",
-      "responsavel": "Rafael Morais · MATLAB, CalculiX e Fusion",
-      "destaque": "Suspensão completa: 286,5 kg → 196,6 kg (−31 %)",
+      "id": "suspensoes",
+      "rotulo": "Suspensões",
+      "tipo": "suspensoes",
+      "titulo": "Três suspensões",
       "texto": [
-        "A suspensão foi otimizada em duas partes. Nas **barras** mudámos a forma da suspensão e o tubo ao mesmo tempo. Nos **joelhos** o algoritmo tirou o material que não faz falta, e depois redesenhámos a peça em CAD."
+        "Cada um otimizou a suspensão à sua maneira. Escolhe uma para ver como foi feita."
       ],
-      "numeros": [
+      "pessoas": [
         {
-          "valor": "13,9",
-          "unidade": "kg",
-          "rotulo": "barras, nos dois lados (eram 49,5 kg)"
-        },
-        {
-          "valor": "18,3",
-          "unidade": "kg",
-          "rotulo": "cada joelho, em CAD (eram 31,9 kg)"
-        },
-        {
-          "valor": "2,00",
-          "unidade": "",
-          "rotulo": "fator de segurança das barras"
-        },
-        {
-          "valor": "2,27",
-          "unidade": "",
-          "rotulo": "fator de segurança mínimo dos joelhos"
-        }
-      ],
-      "figuras": {
-        "cols": 1,
-        "itens": [
-          {
-            "file": "media/m2/12_a3_resultado_M0_vs_otimo.webp",
-            "alt": "Geometria do M0 (cinzento) e geometria ótima (laranja).",
-            "legenda": "Geometria do M0 (cinzento) e geometria ótima (laranja)."
-          }
-        ]
-      },
-      "figuras2": {
-        "cols": 2,
-        "itens": [
-          {
-            "file": "media/m2/27_a5_joelho_cad.webp",
-            "alt": "Joelho final em CAD.",
-            "legenda": "Joelho final em CAD."
-          },
-          {
-            "file": "media/m2/28_a5_joelho_cad_vs_top3d.webp",
-            "alt": "CAD (cinzento) por cima da malha do top3d (verde).",
-            "legenda": "CAD (cinzento) por cima da malha do top3d (verde)."
-          }
-        ]
-      },
-      "partes": [
-        {
-          "titulo": "Barras",
-          "itens": [
+          "id": "suspensao-rafael",
+          "titulo": "Suspensão do Rafael",
+          "responsavel": "Rafael Morais · MATLAB, CalculiX e Fusion",
+          "destaque": "Suspensão completa: 286,5 kg → 196,6 kg (−31 %)",
+          "texto": [
+            "A suspensão foi otimizada em duas partes. Nas **barras** mudámos a forma da suspensão e o tubo ao mesmo tempo. Nos **joelhos** o algoritmo tirou o material que não faz falta, e depois redesenhámos a peça em CAD."
+          ],
+          "numeros": [
             {
-              "titulo": "O problema e as condições de fronteira",
-              "texto": [
-                "As barras do rocker e do bogie são tubos de Al 7075-T6, modelados como vigas 3D. Otimizámos ao mesmo tempo a forma da suspensão (posições dos pinos e pivôs) e o tubo (diâmetro *D* e espessura *t*): 9 variáveis."
-              ],
-              "lado": {
-                "file": "media/m2/11_a3_esquema_cf.webp",
-                "alt": "Esquema: pivô P (rocker) e pino B (bogie) encastrados; forças e momentos das 3 rodas.",
-                "legenda": "Esquema: pivô P (rocker) e pino B (bogie) encastrados; forças e momentos das 3 rodas."
-              }
+              "valor": "13,9",
+              "unidade": "kg",
+              "rotulo": "barras, nos dois lados (eram 49,5 kg)"
             },
             {
-              "titulo": "Formulação e otimizador",
-              "formula": {
-                "file": "media/m2/10_a3_formulacao.webp",
-                "alt": "Formulação: procurar as 9 variáveis de forma e de tubo que minimizam a massa das barras, sujeito ao equilíbrio de vigas 3D em todos os casos do Simscape, tensão de von Mises até metade da cedência, deslocamento até ao do M0, altura ao solo pelo menos igual à do M0, encurvadura local do tubo e limites de ±20 % na forma, D de 40 a 120 mm e t de 4 a 8 mm.",
-                "legenda": "",
-                "formula": true
-              },
-              "decisao": [
-                "Antes do 3D, testámos o problema num modelo 2D com Nelder-Mead (com penalização) e com o HHO-GSA. No modelo 3D passámos para o fmincon (SQP), que usa gradientes e respeita as restrições com exatidão. O MultiStart corre-o a partir de 20 pontos para não ficar preso num mínimo local."
-              ]
+              "valor": "18,3",
+              "unidade": "kg",
+              "rotulo": "cada joelho, em CAD (eram 31,9 kg)"
             },
             {
-              "titulo": "Resultado, convergência e MultiStart",
-              "texto": [
-                "Massa das barras nos dois lados, com tubo Ø86,8 × 4 mm. FS = 2,00: a restrição de tensão é a que limita no ótimo."
-              ],
-              "decisao": [
-                "Alternativa mais simples: manter a forma do M0 e mudar só o tubo dá 15,5 kg (Ø89,8 × 4 mm). Encaixa sem mexer nas juntas."
-              ],
-              "detalhe": [
-                {
-                  "file": "media/m2/13_a3_convergencia.webp",
-                  "alt": "Convergência.",
-                  "legenda": "Convergência."
-                },
-                {
-                  "file": "media/m2/14_a3_multistart.webp",
-                  "alt": "MultiStart: 20 pontos iniciais, 10 mínimos locais; o melhor é 13,92 kg.",
-                  "legenda": "MultiStart: 20 pontos iniciais, 10 mínimos locais; o melhor é 13,92 kg."
-                },
-                {
-                  "file": "media/m2/15_a3_mapa_D_t.webp",
-                  "alt": "Mapa da massa em função de *D* e *t*, com as restrições.",
-                  "legenda": "Mapa da massa em função de *D* e *t*, com as restrições."
-                }
-              ]
+              "valor": "2,00",
+              "unidade": "",
+              "rotulo": "fator de segurança das barras"
+            },
+            {
+              "valor": "2,27",
+              "unidade": "",
+              "rotulo": "fator de segurança mínimo dos joelhos"
             }
-          ]
-        },
-        {
-          "titulo": "Joelhos",
-          "itens": [
+          ],
+          "botoes": [
             {
-              "titulo": "O problema e as condições de fronteira",
-              "texto": [
-                "Os joelhos de trás e da frente são peças maciças de Ti-6Al-4V (31,9 kg cada no M0). Usámos otimização topológica (top3d) dentro da forma do M0: as zonas verdes (ligação à barra em cima, ligação à roda em baixo) ficam sempre maciças e o algoritmo só tira material da zona amarela."
-              ],
-              "figuras": {
-                "cols": 2,
-                "itens": [
-                  {
-                    "file": "media/m2/21_a5_cf_joelho_tras.webp",
-                    "alt": "Joelho de trás. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda.",
-                    "legenda": "Joelho de trás. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda."
-                  },
-                  {
-                    "file": "media/m2/22_a5_cf_joelho_frente.webp",
-                    "alt": "Joelho da frente. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda.",
-                    "legenda": "Joelho da frente. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda."
-                  }
-                ]
-              },
-              "figuras2": {
-                "cols": 2,
-                "itens": [
-                  {
-                    "file": "media/m2/04_cargas_joelho_tras_componentes.webp",
-                    "alt": "Joelho de trás: componentes das forças e dos momentos no pior caso.",
-                    "legenda": "Joelho de trás: componentes das forças e dos momentos no pior caso."
-                  },
-                  {
-                    "file": "media/m2/05_cargas_joelho_frente_componentes.webp",
-                    "alt": "Joelho da frente: componentes das forças e dos momentos no pior caso.",
-                    "legenda": "Joelho da frente: componentes das forças e dos momentos no pior caso."
-                  }
-                ]
-              },
-              "lista": [
-                "**Joelhos:** presos à barra pelo colar de cima (todas as direções). Forças e momentos da roda aplicados no cubo de baixo. Joelho de trás: 14 casos, pior |**F**| = 4,4 kN e |**M**| = 583 N·m. Joelho da frente: 12 casos, pior |**F**| = 4,9 kN e |**M**| = 831 N·m."
-              ]
+              "tipo": "ficheiro",
+              "rotulo": "Descarregar o código MATLAB",
+              "destino": "downloads/M2_codigo_MATLAB.zip",
+              "meta": "ZIP · código, cargas, scripts do CalculiX e README · 22 MB"
             },
             {
-              "titulo": "Formulação e otimizador",
-              "formula": {
-                "file": "media/m2/20_a5_formulacao_top3d.webp",
-                "alt": "Formulação: procurar a densidade de cada cubo da zona amarela que minimiza a soma pesada das compliances de todos os casos, sujeito ao equilíbrio em todos os casos e a 55 % do volume. Interpolação SIMP com expoente 3, filtro de 12 mm, cubos H8 de 6 mm e verificação em C3D10 com tensão até metade da cedência.",
-                "legenda": "",
-                "formula": true
-              },
-              "texto": [
-                "Minimizar a compliance (o trabalho das forças a deformar a peça) é o mesmo que maximizar a rigidez. Como há vários casos de carga, somamos as compliances, cada uma dividida pelo seu valor inicial, para nenhum caso dominar. O expoente 3 (SIMP) penaliza densidades intermédias. O filtro e a projeção Heaviside (*β* de 1 a 16) dão uma peça nítida, sem material «cinzento». O otimizador é o OC (critérios de otimalidade), em 300 iterações."
-              ],
-              "decisao": [
-                "**Tensão verificada depois, não otimizada.** Restrições de tensão na topologia são locais (uma por elemento) e instáveis. Fixámos o volume em 55 % e confirmámos no fim que o FS é ≥ 2 em todos os casos."
-              ]
-            },
+              "tipo": "ficheiro",
+              "rotulo": "Descarregar o CAD do joelho",
+              "destino": "downloads/M2_CAD_joelho.zip",
+              "meta": "ZIP · STEP e Fusion F3D · 0,6 MB"
+            }
+          ],
+          "nome": "Rafael",
+          "resumo": "Barras em tubo e joelhos por topologia",
+          "render": {
+            "file": "media/m2/susp_rafael.webp",
+            "alt": "Render da suspensão do Rafael em Marte, lado direito, com as 4 barras e os joelhos de trás e da frente a laranja.",
+            "legenda": "A laranja, as peças otimizadas: as 4 barras e os joelhos de trás e da frente."
+          },
+          "comoTitulo": "Como foi feita a suspensão",
+          "passos": [
             {
-              "titulo": "Resultado da topologia e verificação no CalculiX",
-              "texto": [
-                "Ti-6Al-4V: *σ*_{y} = 880 MPa; admissível com FS 2 = 440 MPa. Nenhum nó acima de 440 MPa em nenhum caso."
-              ],
-              "tabela": {
-                "legenda": "Verificação do resultado da topologia no CalculiX",
-                "colunas": [
-                  "Joelho",
-                  "Casos",
-                  "Massa",
-                  "*σ* máx",
-                  "FS (máx)",
-                  "p99,9 (pior caso)",
-                  "FS (p99,9)"
-                ],
-                "linhas": [
-                  [
-                    "Trás",
-                    "14",
-                    "17,36 kg",
-                    "380 MPa",
-                    "2,32",
-                    "200 MPa",
-                    "4,4"
-                  ],
-                  [
-                    "Frente",
-                    "12",
-                    "17,36 kg",
-                    "300 MPa",
-                    "2,94",
-                    "156 MPa",
-                    "5,6"
-                  ]
-                ]
-              },
-              "figuras": {
-                "cols": 2,
-                "itens": [
-                  {
-                    "file": "media/m2/23_a5_joelho_tras_top3d.webp",
-                    "alt": "Joelho de trás otimizado: verde maciço, amarelo otimizado, M0 em transparência.",
-                    "legenda": "Joelho de trás otimizado: verde maciço, amarelo otimizado, M0 em transparência."
-                  },
-                  {
-                    "file": "media/m2/24_a5_joelho_frente_top3d.webp",
-                    "alt": "Joelho da frente otimizado.",
-                    "legenda": "Joelho da frente otimizado."
-                  }
-                ]
-              },
-              "decisao": [
-                "**Cubos H8 na otimização, tetraedros C3D10 na verificação.** Os cubos são todos iguais, por isso a matriz de rigidez calcula-se uma vez e o cálculo é rápido. Mas dão tensões em degraus. O C3D10 é quadrático e dá tensões fiáveis.",
-                "**Porquê o p99,9:** o máximo absoluto pode vir de um único nó numa aresta da malha (pico numérico). Mostramos os dois valores."
-              ],
-              "destaque": "31,9 kg → 17,4 kg por joelho (−46 %)",
-              "figuras2": {
-                "cols": 2,
-                "itens": [
-                  {
-                    "file": "media/m2/25_a5_tensoes_tras_top3d_C3D10.webp",
-                    "alt": "Joelho de trás. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos.",
-                    "legenda": "Joelho de trás. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos."
-                  },
-                  {
-                    "file": "media/m2/26_a5_tensoes_frente_top3d_C3D10.webp",
-                    "alt": "Joelho da frente. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos.",
-                    "legenda": "Joelho da frente. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos."
-                  }
-                ],
-                "nota": "O p99,9 da figura é o da envolvente (216 e 160 MPa); na tabela está o do pior caso individual (200 e 156 MPa)."
+              "titulo": "Cargas",
+              "texto": "As cargas vêm da simulação dinâmica do rover em Simscape (Nuno Mourinha). Escolhemos os **16 instantes mais perigosos**: quedas de 150 mm, passagem por uma pedra e rampa de 14°.",
+              "figura": {
+                "file": "media/m2/04_cargas_joelho_tras_componentes.webp",
+                "alt": "Joelho de trás: componentes das forças e dos momentos no pior caso.",
+                "legenda": "Joelho de trás: componentes das forças e dos momentos no pior caso."
               }
             },
             {
-              "titulo": "Do resultado da topologia ao CAD",
-              "destaque": "31,9 kg → 18,3 kg por joelho (−43 %)",
-              "texto": [
-                "A malha da topologia mostra onde pôr o material, mas não se edita nem se fabrica bem. Por isso redesenhámos o joelho no Fusion. Não é uma cópia da malha: os banzos ficam onde o top3d os deixou, as diagonais ficam direitas e duas mesas finas fecham o braço em caixão, para resistir à torção. O colar e o cubo da roda são os originais, e a mesma peça serve atrás e à frente."
-              ],
-              "lado": {
-                "file": "media/m2/29_a5_joelho_cad_sketch.webp",
-                "alt": "Sketch do painel: contorno e janelas. Extrude-se, espelha-se e fecha-se com duas mesas.",
-                "legenda": "Sketch do painel: contorno e janelas. Extrude-se, espelha-se e fecha-se com duas mesas."
-              },
+              "titulo": "Barras: forma e tubo",
+              "texto": "As barras do rocker e do bogie são tubos de Al 7075-T6, modelados como vigas 3D. Otimizámos ao mesmo tempo a forma da suspensão (posições dos pinos e pivôs) e o tubo (diâmetro *D* e espessura *t*): 9 variáveis.",
+              "figura": {
+                "file": "media/m2/12_a3_resultado_M0_vs_otimo.webp",
+                "alt": "Geometria do M0 (cinzento) e geometria ótima (laranja).",
+                "legenda": "Geometria do M0 (cinzento) e geometria ótima (laranja)."
+              }
+            },
+            {
+              "titulo": "Joelhos: topologia",
+              "texto": "Os joelhos de trás e da frente são peças maciças de Ti-6Al-4V (31,9 kg cada no M0). Usámos otimização topológica (top3d) dentro da forma do M0: as zonas verdes (ligação à barra em cima, ligação à roda em baixo) ficam sempre maciças e o algoritmo só tira material da zona amarela.",
+              "figura": {
+                "file": "media/m2/23_a5_joelho_tras_top3d.webp",
+                "alt": "Joelho de trás otimizado: verde maciço, amarelo otimizado, M0 em transparência.",
+                "legenda": "Joelho de trás otimizado: verde maciço, amarelo otimizado, M0 em transparência."
+              }
+            },
+            {
+              "titulo": "Joelhos: da topologia ao CAD",
+              "texto": "A malha da topologia mostra onde pôr o material, mas não se edita nem se fabrica bem. Por isso redesenhámos o joelho no Fusion.",
+              "figura": {
+                "file": "media/m2/28_a5_joelho_cad_vs_top3d.webp",
+                "alt": "CAD (cinzento) por cima da malha do top3d (verde).",
+                "legenda": "CAD (cinzento) por cima da malha do top3d (verde)."
+              }
+            }
+          ],
+          "tabelas": [
+            {
+              "titulo": "Joelhos em CAD: verificação no CalculiX",
               "tabela": {
                 "legenda": "Verificação do joelho em CAD no CalculiX",
                 "colunas": [
@@ -550,18 +272,10 @@
                     "3,58"
                   ]
                 ]
-              },
-              "decisao": [
-                "**Secção fechada em vez de aberta.** A primeira versão tinha só os dois painéis ligados por barras e dava FS 1,63 à frente, porque um braço aberto é fraco à torção. Com as duas mesas de 2,5 mm o FS passou para 2,27, com praticamente a mesma massa."
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Suspensão completa",
-          "itens": [
+              }
+            },
             {
-              "titulo": "Massas antes e depois",
+              "titulo": "Suspensão: massas antes e depois",
               "tabela": {
                 "legenda": "Massas da suspensão",
                 "colunas": [
@@ -576,9 +290,19 @@
                     "13,9 kg"
                   ],
                   [
+                    "Barras, um lado",
+                    "24,8 kg",
+                    "7,0 kg (−72 %)"
+                  ],
+                  [
                     "Joelhos de trás + frente, em CAD (2 lados)",
                     "127,5 kg",
                     "73,2 kg"
+                  ],
+                  [
+                    "Um joelho, em CAD",
+                    "31,9 kg",
+                    "18,3 kg (−43 %)"
                   ],
                   [
                     "Suspensão completa (2 lados)",
@@ -589,382 +313,576 @@
               },
               "nota": "A suspensão completa inclui os suportes e o joelho do meio, que não foram otimizados (ficam iguais ao M0). As articulações e as dobradiças não entram na conta. É por isso que a massa do M0 é aqui mais baixa do que os 352,2 kg do M1. A apresentação de 17/12 mostra 192,8 kg, porque ainda usava a massa da malha da topologia."
             }
-          ]
-        }
-      ],
-      "botoes": [
-        {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o código MATLAB",
-          "destino": "downloads/M2_codigo_MATLAB.zip",
-          "meta": "ZIP · código, cargas, scripts do CalculiX e README · 22 MB"
+          ],
+          "detalhe": {
+            "titulo": "Suspensão do Rafael: detalhe técnico",
+            "itens": [
+              {
+                "titulo": "Suspensão: fluxo de trabalho",
+                "texto": [
+                  "Das medidas do M0 à verificação no CalculiX."
+                ],
+                "fluxos": [
+                  {
+                    "titulo": "",
+                    "passos": [
+                      [
+                        "Fusion",
+                        "Medidas do M0"
+                      ],
+                      [
+                        "MATLAB · Nelder-Mead e HHO-GSA",
+                        "Modelo 2D"
+                      ],
+                      [
+                        "MATLAB · fmincon SQP + MultiStart",
+                        "Forma + dimensional"
+                      ],
+                      [
+                        "MATLAB",
+                        "Modelo 3D da suspensão"
+                      ],
+                      [
+                        "top3d",
+                        "Joelhos: otimização topológica"
+                      ],
+                      [
+                        "Fusion",
+                        "Joelho em CAD"
+                      ],
+                      [
+                        "CalculiX",
+                        "Validação"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "titulo": "Suspensão: de onde vêm as cargas",
+                "texto": [
+                  "Usámos só os instantes com *t* > 0,05 s, porque o pico a *t* ≈ 0 é o arranque da simulação, e excluímos a marcha-atrás."
+                ],
+                "lista": [
+                  "**Princípio de d'Alembert:** em cada caso, a gravidade efetiva **g**_{ef} = **g**_{Marte} − **a** (*g*_{Marte} = 3,71 m/s²) aplica-se a todas as massas."
+                ]
+              },
+              {
+                "titulo": "Barras e joelhos: que formulação usámos",
+                "texto": [
+                  "Partimos das medidas do modelo M0 (Fusion). Cada peça tem a sua formulação, porque cada peça pede um modelo diferente:"
+                ],
+                "tabela": {
+                  "legenda": "Formulação das barras e dos joelhos",
+                  "colunas": [
+                    "Peça",
+                    "Variáveis",
+                    "Modelo",
+                    "Otimizador",
+                    "Verificação"
+                  ],
+                  "linhas": [
+                    [
+                      "Barras da suspensão (A3)",
+                      "forma + tubo (9)",
+                      "vigas 3D (Euler-Bernoulli)",
+                      "fmincon SQP + MultiStart",
+                      "todos os casos"
+                    ],
+                    [
+                      "Joelhos (A5)",
+                      "densidade de cada cubo",
+                      "cubos H8 de 6 mm",
+                      "OC (top3d)",
+                      "CalculiX C3D10, todos os casos"
+                    ]
+                  ]
+                },
+                "decisao": [
+                  "Uma formulação por peça. As barras são vigas e chegam poucas variáveis, por isso um otimizador com gradientes (SQP) é rápido e exato. Nos joelhos e no chassis não sabemos à partida onde pôr o material, por isso usámos otimização topológica."
+                ]
+              },
+              {
+                "titulo": "Barras: condições de fronteira",
+                "lado": {
+                  "file": "media/m2/11_a3_esquema_cf.webp",
+                  "alt": "Esquema: pivô P (rocker) e pino B (bogie) encastrados; forças e momentos das 3 rodas.",
+                  "legenda": "Esquema: pivô P (rocker) e pino B (bogie) encastrados; forças e momentos das 3 rodas."
+                }
+              },
+              {
+                "titulo": "Barras: formulação",
+                "formula": {
+                  "file": "media/m2/10_a3_formulacao.webp",
+                  "alt": "Formulação: procurar as 9 variáveis de forma e de tubo que minimizam a massa das barras, sujeito ao equilíbrio de vigas 3D em todos os casos do Simscape, tensão de von Mises até metade da cedência, deslocamento até ao do M0, altura ao solo pelo menos igual à do M0, encurvadura local do tubo e limites de ±20 % na forma, D de 40 a 120 mm e t de 4 a 8 mm.",
+                  "legenda": "",
+                  "formula": true
+                },
+                "decisao": [
+                  "Antes do 3D, testámos o problema num modelo 2D com Nelder-Mead (com penalização) e com o HHO-GSA. No modelo 3D passámos para o fmincon (SQP), que usa gradientes e respeita as restrições com exatidão. O MultiStart corre-o a partir de 20 pontos para não ficar preso num mínimo local."
+                ]
+              },
+              {
+                "titulo": "Barras: resultado, convergência e MultiStart",
+                "texto": [
+                  "Massa das barras nos dois lados, com tubo Ø86,8 × 4 mm. FS = 2,00: a restrição de tensão é a que limita no ótimo."
+                ],
+                "decisao": [
+                  "Alternativa mais simples: manter a forma do M0 e mudar só o tubo dá 15,5 kg (Ø89,8 × 4 mm). Encaixa sem mexer nas juntas."
+                ],
+                "detalhe": [
+                  {
+                    "file": "media/m2/13_a3_convergencia.webp",
+                    "alt": "Convergência.",
+                    "legenda": "Convergência."
+                  },
+                  {
+                    "file": "media/m2/14_a3_multistart.webp",
+                    "alt": "MultiStart: 20 pontos iniciais, 10 mínimos locais; o melhor é 13,92 kg.",
+                    "legenda": "MultiStart: 20 pontos iniciais, 10 mínimos locais; o melhor é 13,92 kg."
+                  },
+                  {
+                    "file": "media/m2/15_a3_mapa_D_t.webp",
+                    "alt": "Mapa da massa em função de *D* e *t*, com as restrições.",
+                    "legenda": "Mapa da massa em função de *D* e *t*, com as restrições."
+                  }
+                ]
+              },
+              {
+                "titulo": "Joelhos: condições de fronteira",
+                "figuras": {
+                  "cols": 2,
+                  "itens": [
+                    {
+                      "file": "media/m2/21_a5_cf_joelho_tras.webp",
+                      "alt": "Joelho de trás. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda.",
+                      "legenda": "Joelho de trás. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda."
+                    },
+                    {
+                      "file": "media/m2/22_a5_cf_joelho_frente.webp",
+                      "alt": "Joelho da frente. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda.",
+                      "legenda": "Joelho da frente. Condições de fronteira: preso à barra (azul); força e momento resultantes da roda."
+                    }
+                  ]
+                },
+                "lista": [
+                  "**Joelhos:** presos à barra pelo colar de cima (todas as direções). Forças e momentos da roda aplicados no cubo de baixo. Joelho de trás: 14 casos, pior |**F**| = 4,4 kN e |**M**| = 583 N·m. Joelho da frente: 12 casos, pior |**F**| = 4,9 kN e |**M**| = 831 N·m."
+                ],
+                "figuras2": {
+                  "cols": 1,
+                  "itens": [
+                    {
+                      "file": "media/m2/05_cargas_joelho_frente_componentes.webp",
+                      "alt": "Joelho da frente: componentes das forças e dos momentos no pior caso.",
+                      "legenda": "Joelho da frente: componentes das forças e dos momentos no pior caso."
+                    }
+                  ]
+                }
+              },
+              {
+                "titulo": "Joelhos: formulação",
+                "formula": {
+                  "file": "media/m2/20_a5_formulacao_top3d.webp",
+                  "alt": "Formulação: procurar a densidade de cada cubo da zona amarela que minimiza a soma pesada das compliances de todos os casos, sujeito ao equilíbrio em todos os casos e a 55 % do volume. Interpolação SIMP com expoente 3, filtro de 12 mm, cubos H8 de 6 mm e verificação em C3D10 com tensão até metade da cedência.",
+                  "legenda": "",
+                  "formula": true
+                },
+                "texto": [
+                  "Minimizar a compliance (o trabalho das forças a deformar a peça) é o mesmo que maximizar a rigidez. Como há vários casos de carga, somamos as compliances, cada uma dividida pelo seu valor inicial, para nenhum caso dominar. O expoente 3 (SIMP) penaliza densidades intermédias. O filtro e a projeção Heaviside (*β* de 1 a 16) dão uma peça nítida, sem material «cinzento». O otimizador é o OC (critérios de otimalidade), em 300 iterações."
+                ],
+                "decisao": [
+                  "**Tensão verificada depois, não otimizada.** Restrições de tensão na topologia são locais (uma por elemento) e instáveis. Fixámos o volume em 55 % e confirmámos no fim que o FS é ≥ 2 em todos os casos."
+                ]
+              },
+              {
+                "titulo": "Joelhos: resultado da topologia e tensões",
+                "texto": [
+                  "Ti-6Al-4V: *σ*_{y} = 880 MPa; admissível com FS 2 = 440 MPa. Nenhum nó acima de 440 MPa em nenhum caso."
+                ],
+                "tabela": {
+                  "legenda": "Verificação do resultado da topologia no CalculiX",
+                  "colunas": [
+                    "Joelho",
+                    "Casos",
+                    "Massa",
+                    "*σ* máx",
+                    "FS (máx)",
+                    "p99,9 (pior caso)",
+                    "FS (p99,9)"
+                  ],
+                  "linhas": [
+                    [
+                      "Trás",
+                      "14",
+                      "17,36 kg",
+                      "380 MPa",
+                      "2,32",
+                      "200 MPa",
+                      "4,4"
+                    ],
+                    [
+                      "Frente",
+                      "12",
+                      "17,36 kg",
+                      "300 MPa",
+                      "2,94",
+                      "156 MPa",
+                      "5,6"
+                    ]
+                  ]
+                },
+                "figuras": {
+                  "cols": 1,
+                  "itens": [
+                    {
+                      "file": "media/m2/24_a5_joelho_frente_top3d.webp",
+                      "alt": "Joelho da frente otimizado.",
+                      "legenda": "Joelho da frente otimizado."
+                    }
+                  ]
+                },
+                "decisao": [
+                  "**Cubos H8 na otimização, tetraedros C3D10 na verificação.** Os cubos são todos iguais, por isso a matriz de rigidez calcula-se uma vez e o cálculo é rápido. Mas dão tensões em degraus. O C3D10 é quadrático e dá tensões fiáveis.",
+                  "**Porquê o p99,9:** o máximo absoluto pode vir de um único nó numa aresta da malha (pico numérico). Mostramos os dois valores."
+                ],
+                "destaque": "31,9 kg → 17,4 kg por joelho (−46 %)",
+                "figuras2": {
+                  "cols": 2,
+                  "itens": [
+                    {
+                      "file": "media/m2/25_a5_tensoes_tras_top3d_C3D10.webp",
+                      "alt": "Joelho de trás. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos.",
+                      "legenda": "Joelho de trás. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos."
+                    },
+                    {
+                      "file": "media/m2/26_a5_tensoes_frente_top3d_C3D10.webp",
+                      "alt": "Joelho da frente. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos.",
+                      "legenda": "Joelho da frente. Verificação no CalculiX (tetraedros C3D10): tensão de von Mises, envolvente de todos os casos."
+                    }
+                  ],
+                  "nota": "O p99,9 da figura é o da envolvente (216 e 160 MPa); na tabela está o do pior caso individual (200 e 156 MPa)."
+                }
+              },
+              {
+                "titulo": "Joelhos: desenho em CAD",
+                "destaque": "31,9 kg → 18,3 kg por joelho (−43 %)",
+                "texto": [
+                  "Não é uma cópia da malha: os banzos ficam onde o top3d os deixou, as diagonais ficam direitas e duas mesas finas fecham o braço em caixão, para resistir à torção. O colar e o cubo da roda são os originais, e a mesma peça serve atrás e à frente."
+                ],
+                "lado": {
+                  "file": "media/m2/29_a5_joelho_cad_sketch.webp",
+                  "alt": "Sketch do painel: contorno e janelas. Extrude-se, espelha-se e fecha-se com duas mesas.",
+                  "legenda": "Sketch do painel: contorno e janelas. Extrude-se, espelha-se e fecha-se com duas mesas."
+                },
+                "decisao": [
+                  "**Secção fechada em vez de aberta.** A primeira versão tinha só os dois painéis ligados por barras e dava FS 1,63 à frente, porque um braço aberto é fraco à torção. Com as duas mesas de 2,5 mm o FS passou para 2,27, com praticamente a mesma massa."
+                ],
+                "figuras": {
+                  "cols": 1,
+                  "itens": [
+                    {
+                      "file": "media/m2/27_a5_joelho_cad.webp",
+                      "alt": "Joelho final em CAD.",
+                      "legenda": "Joelho final em CAD."
+                    }
+                  ]
+                }
+              },
+              {
+                "titulo": "Suspensão: hipóteses e limitações",
+                "limites": {
+                  "itens": [
+                    "Materiais lineares elásticos, pequenas deformações, análise estática com as acelerações do Simscape (sem fadiga nem dinâmica).",
+                    "Rigidez de referência = a do M0; o cliente não deu nenhum requisito de rigidez.",
+                    "Joelho em CAD: medidas acertadas por tentativas, com verificação no CalculiX, e não por otimização; falta verificar a encurvadura das chapas finas e a montagem.",
+                    "Os joelhos minimizam a compliance com volume fixo; a tensão só é verificada no fim."
+                  ]
+                }
+              }
+            ]
+          }
         },
         {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o CAD do joelho",
-          "destino": "downloads/M2_CAD_joelho.zip",
-          "meta": "ZIP · STEP e Fusion F3D · 0,6 MB"
-        }
-      ]
-    },
-    {
-      "id": "suspensao-david",
-      "rotulo": "Suspensão · David",
-      "titulo": "Suspensão do David",
-      "responsavel": "David Coelho · Autodesk Fusion",
-      "botoes": [
-        {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o design generativo do joelho",
-          "destino": "downloads/M2_design_generativo_David.zip",
-          "meta": "ZIP · ficheiros do Fusion e ReadMe · 13 MB"
-        }
-      ],
-      "relato": {
-        "abertura": [
-          {
-            "imagens": [
-              {
-                "file": "media/m2/david/david_01.webp",
-                "alt": "A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0.",
-                "w": 668,
-                "h": 351
-              },
-              {
-                "file": "media/m2/david/david_02.webp",
-                "alt": "A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0.",
-                "w": 424,
-                "h": 442
-              }
-            ]
-          },
-          {
-            "p": "Na fase M2 utilizaram-se as ferramentas de Design Generativo e Otimização topológica do Fusion para otimizar a suspensão do Rover, em específico o garfo da direção. A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0."
-          },
-          {
-            "p": "O objetivo deste processo foi criar uma solução de garfo otimizada com menor massa, sem deixar de respeitar a função e um coeficiente de segurança superior a 2."
-          }
-        ],
-        "partes": [
-          {
-            "titulo": "Cargas, fabrico e materiais",
-            "blocos": [
-              {
-                "p": "Nas diversas análises de design generativo utilizaram-se 5 condições de carga, considerando o peso do Rover em Marte e forças resultantes de possíveis impactos."
-              },
-              {
-                "itens": [
-                  "Estático: Peso (650N, direção -Z)",
-                  "Impacto Vertical: Força (1625N, direção -Z)",
-                  "Impacto Horizontal: Força (650N, direção Y)",
-                  "Impacto Lateral p/ fora: (650N, direção X)",
-                  "Impacto Lateral p/ dentro: (650N, direção -X)"
-                ]
-              },
-              {
-                "p": "Consideraram-se também 3 condições de fabrico:"
-              },
-              {
-                "itens": [
-                  "Sem restrições de fabrico",
-                  "Maquinagem a 5 eixos",
-                  "Fabrico Aditivo"
-                ]
-              },
-              {
-                "p": "E 3 materiais diferentes:"
-              },
-              {
-                "itens": [
-                  "Liga de Alumínio 7075",
-                  "Liga de Titânio 6Al-4V",
-                  "Aço Inoxidável AISI 304"
-                ]
-              }
-            ]
-          },
-          {
-            "titulo": "Os quatro estudos de design generativo",
-            "blocos": [
-              {
-                "p": "Para realizar um estudo de design generativo foi necessário definir as geometrias a preservar (verde), geometrias de obstáculo (vermelho) e a geometria de referência (amarelo)."
-              },
-              {
-                "p": "1 estudo: Sem geometria de referência. Não foi possível concluir este estudo devido ao software não conseguir criar soluções."
-              },
+          "id": "suspensao-david",
+          "titulo": "Suspensão do David",
+          "responsavel": "David Coelho · Autodesk Fusion",
+          "botoes": [
+            {
+              "tipo": "ficheiro",
+              "rotulo": "Descarregar o design generativo do joelho",
+              "destino": "downloads/M2_design_generativo_David.zip",
+              "meta": "ZIP · ficheiros do Fusion e ReadMe · 13 MB"
+            }
+          ],
+          "relato": {
+            "abertura": [
               {
                 "imagens": [
                   {
-                    "file": "media/m2/david/david_03.webp",
-                    "alt": "1 estudo: Sem geometria de referência. Não foi possível concluir este estudo devido ao software não conseguir criar soluções.",
-                    "w": 302,
-                    "h": 363
+                    "file": "media/m2/david/david_01.webp",
+                    "alt": "A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0.",
+                    "w": 668,
+                    "h": 351,
+                    "legenda": "Ponto de partida: a suspensão do M0"
+                  },
+                  {
+                    "file": "media/m2/david/david_02.webp",
+                    "alt": "A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0.",
+                    "w": 424,
+                    "h": 442
                   }
                 ]
               },
               {
-                "p": "2 estudo: Com a geometria de referência original."
+                "p": "Na fase M2 utilizaram-se as ferramentas de Design Generativo e Otimização topológica do Fusion para otimizar a suspensão do Rover, em específico o garfo da direção. A geometria inicial a otimizar foi retirada do modelo CAD criado na fase M0."
               },
               {
-                "imagens": [
+                "p": "O objetivo deste processo foi criar uma solução de garfo otimizada com menor massa, sem deixar de respeitar a função e um coeficiente de segurança superior a 2."
+              }
+            ],
+            "partes": [
+              {
+                "titulo": "Joelho: cargas, fabrico e materiais",
+                "blocos": [
                   {
-                    "file": "media/m2/david/david_04.webp",
-                    "alt": "2 estudo: Com a geometria de referência original.",
-                    "w": 626,
-                    "h": 678
+                    "p": "Nas diversas análises de design generativo utilizaram-se 5 condições de carga, considerando o peso do Rover em Marte e forças resultantes de possíveis impactos."
                   },
                   {
-                    "file": "media/m2/david/david_05.webp",
-                    "alt": "2 estudo: Com a geometria de referência original.",
-                    "w": 237,
-                    "h": 271
+                    "itens": [
+                      "Estático: Peso (650N, direção -Z)",
+                      "Impacto Vertical: Força (1625N, direção -Z)",
+                      "Impacto Horizontal: Força (650N, direção Y)",
+                      "Impacto Lateral p/ fora: (650N, direção X)",
+                      "Impacto Lateral p/ dentro: (650N, direção -X)"
+                    ]
                   },
                   {
-                    "file": "media/m2/david/david_06.webp",
-                    "alt": "2 estudo: Com a geometria de referência original.",
-                    "w": 243,
-                    "h": 283
+                    "p": "Consideraram-se também 3 condições de fabrico:"
+                  },
+                  {
+                    "itens": [
+                      "Sem restrições de fabrico",
+                      "Maquinagem a 5 eixos",
+                      "Fabrico Aditivo"
+                    ]
+                  },
+                  {
+                    "p": "E 3 materiais diferentes:"
+                  },
+                  {
+                    "itens": [
+                      "Liga de Alumínio 7075",
+                      "Liga de Titânio 6Al-4V",
+                      "Aço Inoxidável AISI 304"
+                    ]
                   }
                 ]
               },
               {
-                "p": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida."
-              },
-              {
-                "imagens": [
+                "titulo": "Joelho: os quatro estudos de design generativo",
+                "blocos": [
                   {
-                    "file": "media/m2/david/david_07.webp",
-                    "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
-                    "w": 336,
-                    "h": 305
+                    "p": "Para realizar um estudo de design generativo foi necessário definir as geometrias a preservar (verde), geometrias de obstáculo (vermelho) e a geometria de referência (amarelo)."
                   },
                   {
-                    "file": "media/m2/david/david_08.webp",
-                    "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
-                    "w": 265,
-                    "h": 288
+                    "p": "1 estudo: Sem geometria de referência. Não foi possível concluir este estudo devido ao software não conseguir criar soluções."
                   },
                   {
-                    "file": "media/m2/david/david_09.webp",
-                    "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
-                    "w": 247,
-                    "h": 296
+                    "imagens": [
+                      {
+                        "file": "media/m2/david/david_03.webp",
+                        "alt": "1 estudo: Sem geometria de referência. Não foi possível concluir este estudo devido ao software não conseguir criar soluções.",
+                        "w": 302,
+                        "h": 363
+                      }
+                    ]
                   },
                   {
-                    "file": "media/m2/david/david_10.webp",
-                    "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
-                    "w": 267,
-                    "h": 292
+                    "p": "2 estudo: Com a geometria de referência original."
+                  },
+                  {
+                    "imagens": [
+                      {
+                        "file": "media/m2/david/david_04.webp",
+                        "alt": "2 estudo: Com a geometria de referência original.",
+                        "w": 626,
+                        "h": 678
+                      },
+                      {
+                        "file": "media/m2/david/david_05.webp",
+                        "alt": "2 estudo: Com a geometria de referência original.",
+                        "w": 237,
+                        "h": 271
+                      },
+                      {
+                        "file": "media/m2/david/david_06.webp",
+                        "alt": "2 estudo: Com a geometria de referência original.",
+                        "w": 243,
+                        "h": 283
+                      }
+                    ]
+                  },
+                  {
+                    "p": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida."
+                  },
+                  {
+                    "imagens": [
+                      {
+                        "file": "media/m2/david/david_07.webp",
+                        "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
+                        "w": 336,
+                        "h": 305
+                      },
+                      {
+                        "file": "media/m2/david/david_08.webp",
+                        "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
+                        "w": 265,
+                        "h": 288
+                      },
+                      {
+                        "file": "media/m2/david/david_09.webp",
+                        "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
+                        "w": 247,
+                        "h": 296
+                      },
+                      {
+                        "file": "media/m2/david/david_10.webp",
+                        "alt": "3 estudo: Geometria de referência de grande volume e zona preservada superior reduzida.",
+                        "w": 267,
+                        "h": 292
+                      }
+                    ]
+                  },
+                  {
+                    "p": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida."
+                  },
+                  {
+                    "imagens": [
+                      {
+                        "file": "media/m2/david/david_11.webp",
+                        "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
+                        "w": 256,
+                        "h": 307
+                      },
+                      {
+                        "file": "media/m2/david/david_12.webp",
+                        "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
+                        "w": 210,
+                        "h": 300
+                      },
+                      {
+                        "file": "media/m2/david/david_13.webp",
+                        "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
+                        "w": 193,
+                        "h": 299
+                      }
+                    ]
                   }
                 ]
               },
               {
-                "p": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida."
-              },
-              {
-                "imagens": [
+                "titulo": "Joelho: otimização topológica",
+                "blocos": [
                   {
-                    "file": "media/m2/david/david_11.webp",
-                    "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
-                    "w": 256,
-                    "h": 307
+                    "p": "Em paralelo, testou-se uma abordagem de otimização topológica com o objetivo de maximizar a rigidez em Alumínio 7075 (5 casos de carga). Os ensaios a 20% da massa geraram ligações demasiado estreitas, enquanto a 40% da massa se manteve a continuidade estrutural, mas com aberturas irregulares. Estes testes confirmaram que a otimização topológica exige maior pós-processamento geométrico face às soluções obtidas via Design Generativo."
                   },
                   {
-                    "file": "media/m2/david/david_12.webp",
-                    "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
-                    "w": 210,
-                    "h": 300
-                  },
-                  {
-                    "file": "media/m2/david/david_13.webp",
-                    "alt": "4 estudo: Geometria de referência de mínimo volume e zona preservada superior reduzida.",
-                    "w": 193,
-                    "h": 299
+                    "imagens": [
+                      {
+                        "file": "media/m2/david/david_14.webp",
+                        "alt": "Em paralelo, testou-se uma abordagem de otimização topológica com o objetivo de maximizar a rigidez em Alumínio 7075 (5 casos de carga). Os ensaios a 20% da massa geraram ligações demasiado estreitas, enquanto a 40% da massa se manteve a continuidade estrutural, mas com aberturas irregulares. Estes testes confirmaram que a otimização topológica exige maior pós-processamento geométrico face às soluções obtidas via Design Generativo.",
+                        "w": 1301,
+                        "h": 720
+                      }
+                    ]
                   }
                 ]
               }
-            ]
-          },
-          {
-            "titulo": "Otimização topológica",
-            "blocos": [
+            ],
+            "fecho": [
               {
-                "p": "Em paralelo, testou-se uma abordagem de otimização topológica com o objetivo de maximizar a rigidez em Alumínio 7075 (5 casos de carga). Os ensaios a 20% da massa geraram ligações demasiado estreitas, enquanto a 40% da massa se manteve a continuidade estrutural, mas com aberturas irregulares. Estes testes confirmaram que a otimização topológica exige maior pós-processamento geométrico face às soluções obtidas via Design Generativo."
+                "p": "Resultado Selecionado a partir do estudo 3:"
               },
               {
                 "imagens": [
                   {
-                    "file": "media/m2/david/david_14.webp",
-                    "alt": "Em paralelo, testou-se uma abordagem de otimização topológica com o objetivo de maximizar a rigidez em Alumínio 7075 (5 casos de carga). Os ensaios a 20% da massa geraram ligações demasiado estreitas, enquanto a 40% da massa se manteve a continuidade estrutural, mas com aberturas irregulares. Estes testes confirmaram que a otimização topológica exige maior pós-processamento geométrico face às soluções obtidas via Design Generativo.",
-                    "w": 1301,
-                    "h": 720
+                    "file": "media/m2/david/david_15.webp",
+                    "alt": "Resultado Selecionado a partir do estudo 3:",
+                    "w": 488,
+                    "h": 574
                   }
                 ]
-              }
-            ]
-          }
-        ],
-        "fecho": [
-          {
-            "p": "Resultado Selecionado a partir do estudo 3:"
-          },
-          {
-            "imagens": [
+              },
               {
-                "file": "media/m2/david/david_15.webp",
-                "alt": "Resultado Selecionado a partir do estudo 3:",
-                "w": 488,
-                "h": 574
+                "p": "A geometria original em Al 7075 pesava 20.3kg. A solução apresentada no mesmo material e fabricável por maquinagem em cnc de 5 eixos pesa 11.6 kg. Houve uma redução de 43% da massa em relação à geometria original. Entre os materiais estudados, o Alumínio 7075 destacou-se como o compromisso mais eficaz: o Titânio 6Al-4V oferecia margens de segurança acima do necessário sem vantagem prática, e o Aço Inoxidável AISI 304 penalizava o peso devido à sua maior densidade."
+              },
+              {
+                "p": "Esta foi a opção selecionada por apresentar a melhor integridade estrutural global no conjunto dos cenários de carga. Embora as alternativas mais leves (estudos 2 e 4) cumprissem o critério nominal de fator de segurança, exibiam secções demasiado delgadas e zonas de transição muito estreitas na ligação ao cubo da roda. Estes são pontos críticos onde a acumulação de esforços e os efeitos de concentração de tensão tornariam provável uma rotura do material."
               }
-            ]
+            ],
+            "fechoTitulo": "Joelho: resultado selecionado"
           },
-          {
-            "p": "A geometria original em Al 7075 pesava 20.3kg. A solução apresentada no mesmo material e fabricável por maquinagem em cnc de 5 eixos pesa 11.6 kg. Houve uma redução de 43% da massa em relação à geometria original. Entre os materiais estudados, o Alumínio 7075 destacou-se como o compromisso mais eficaz: o Titânio 6Al-4V oferecia margens de segurança acima do necessário sem vantagem prática, e o Aço Inoxidável AISI 304 penalizava o peso devido à sua maior densidade."
+          "nome": "David",
+          "resumo": "Joelho por design generativo",
+          "destaque": "Joelho por design generativo: 20,3 kg → 11,6 kg (−43 %)",
+          "render": {
+            "file": "media/m2/susp_david.webp",
+            "alt": "Render da suspensão do David em Marte, lado direito, com os joelhos de trás e da frente a laranja e as barras em metal claro.",
+            "legenda": "A laranja, as peças otimizadas: os joelhos de trás e da frente. As barras em tubo são da otimização do Rafael."
           },
-          {
-            "p": "Esta foi a opção selecionada por apresentar a melhor integridade estrutural global no conjunto dos cenários de carga. Embora as alternativas mais leves (estudos 2 e 4) cumprissem o critério nominal de fator de segurança, exibiam secções demasiado delgadas e zonas de transição muito estreitas na ligação ao cubo da roda. Estes são pontos críticos onde a acumulação de esforços e os efeitos de concentração de tensão tornariam provável uma rotura do material."
-          }
-        ]
-      }
-    },
-    {
-      "id": "suspensao-nuno",
-      "rotulo": "Suspensão · Nuno",
-      "titulo": "Suspensão do Nuno",
-      "modulo": "nuno",
-      "botoes": [
-        {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o CAD e os dados da suspensão",
-          "destino": "downloads/suspensao_m2_nuno.zip",
-          "meta": "ZIP · STEP, resultados e LEIA-ME · 7 MB"
+          "numeros": [
+            {
+              "valor": "11,6",
+              "unidade": "kg",
+              "rotulo": "por joelho (eram 20,3 kg)"
+            },
+            {
+              "valor": "−43",
+              "unidade": "%",
+              "rotulo": "massa do joelho"
+            },
+            {
+              "valor": "4",
+              "unidade": "",
+              "rotulo": "estudos de design generativo"
+            },
+            {
+              "valor": "5",
+              "unidade": "",
+              "rotulo": "casos de carga"
+            }
+          ],
+          "comoTitulo": "Como foi feito o joelho"
         },
         {
-          "tipo": "ficheiro",
-          "rotulo": "Ver a apresentação da suspensão",
-          "destino": "downloads/apresentacao_M2_Nuno.pdf",
-          "meta": "PDF · 6 slides"
+          "id": "suspensao-nuno",
+          "titulo": "Suspensão do Nuno",
+          "modulo": "nuno",
+          "botoes": [
+            {
+              "tipo": "ficheiro",
+              "rotulo": "Descarregar o CAD e os dados da suspensão",
+              "destino": "downloads/suspensao_m2_nuno.zip",
+              "meta": "ZIP · STEP, resultados e LEIA-ME · 7 MB"
+            },
+            {
+              "tipo": "ficheiro",
+              "rotulo": "Ver a apresentação da suspensão",
+              "destino": "downloads/apresentacao_M2_Nuno.pdf",
+              "meta": "PDF · 6 slides"
+            }
+          ],
+          "nome": "Nuno",
+          "resumo": "7 peças por algoritmo evolutivo",
+          "responsavel": "Nuno Mourinha · MATLAB Simscape, Python, CadQuery e CalculiX",
+          "subtitulo": "Darwin em Marte",
+          "render": {
+            "file": "media/m2/susp_nuno.webp",
+            "alt": "Render da suspensão do Nuno em Marte, lado direito, com as 7 peças otimizadas a laranja.",
+            "legenda": "A laranja, as 7 peças otimizadas: 3 joelhos e 4 barras."
+          }
         }
       ]
-    },
-    {
-      "id": "comparacao",
-      "rotulo": "Comparação",
-      "titulo": "As três suspensões",
-      "responsavel": "Rafael, David e Nuno",
-      "texto": [
-        "Cada um otimizou a suspensão à sua maneira."
-      ],
-      "tabela": {
-        "legenda": "Comparação das três suspensões",
-        "colunas": [
-          "",
-          "Rafael",
-          "David",
-          "Nuno"
-        ],
-        "linhas": [
-          [
-            "O que foi otimizado",
-            "barras e joelhos",
-            "joelho (garfo da direção)",
-            "3 joelhos e 4 barras de cada lado"
-          ],
-          [
-            "Método",
-            "forma e tubo (fmincon SQP) + topologia (top3d)",
-            "design generativo no Fusion",
-            "algoritmos evolutivos (NSGA-II)"
-          ],
-          [
-            "Materiais",
-            "Al 7075-T6 nas barras, Ti-6Al-4V nos joelhos",
-            "Al 7075",
-            "Ti-6Al-4V nos joelhos de trás e da frente, Al 7075-T6 no resto"
-          ],
-          [
-            "Cargas",
-            "16 casos do Simscape",
-            "5 casos, de 650 a 1625 N",
-            "50 missões e queda de 150 mm no Simscape"
-          ],
-          [
-            "Ponto de partida",
-            "M0",
-            "M0",
-            "suspensão de Marte do M1"
-          ],
-          [
-            "Massa antes e depois",
-            "286,5 → **196,6 kg** (suspensão completa, 2 lados)",
-            "20,3 → **11,6 kg** (um joelho)",
-            "20,45 → **22,85 kg** (7 peças, 1 lado)"
-          ],
-          [
-            "Variação da massa",
-            "**−31 %**",
-            "**−43 %**",
-            "**+11,7 %**, com mais resistência"
-          ],
-          [
-            "Fator de segurança mínimo",
-            "2,00 nas barras, 2,27 nos joelhos",
-            "requisito: superior a 2",
-            "3,28 nas missões, 1,98 na queda (M1: 3,11 e 1,64)"
-          ]
-        ]
-      },
-      "nota": "As massas não se comparam diretamente: cada um otimizou peças diferentes, com cargas diferentes, e o Nuno partiu da suspensão de Marte do M1.",
-      "duas": {
-        "titulo": "As duas estratégias, lado a lado",
-        "texto": "As duas suspensões no mesmo cenário e com a mesma câmara. A laranja, as peças otimizadas.",
-        "imagens": [
-          {
-            "file": "media/m2/suspensao/comparacao_evolutiva_Nuno.webp",
-            "alt": "Suspensão da otimização evolutiva em Marte, com as peças a laranja.",
-            "legenda": "Evolutiva (Nuno): joelhos ocos e barras de secção variável."
-          },
-          {
-            "file": "media/m2/suspensao/comparacao_topologica_David.webp",
-            "alt": "Suspensão da otimização topológica em Marte, com as peças a laranja.",
-            "legenda": "Topológica (David): joelhos com nervuras. As barras em tubo são da otimização do Rafael (Ø89,8 × 4 mm, com os pivôs do M0)."
-          }
-        ],
-        "colunas": [
-          "Critério",
-          "Evolutiva",
-          "Topológica"
-        ],
-        "linhas": [
-          [
-            "Secção a meio do joelho de trás",
-            "10 cm², tubo fechado",
-            "45 cm², maciço com nervuras"
-          ],
-          [
-            "Flexão e torção",
-            "melhor: o material está longe do centro",
-            "menos eficiente por quilograma"
-          ],
-          [
-            "Saída do pó na impressão",
-            "só com furos",
-            "livre: a peça é aberta"
-          ],
-          [
-            "Barras",
-            "secção variável",
-            "melhor: tubo redondo, fácil de comprar e cortar"
-          ],
-          [
-            "Inspeção",
-            "interior escondido",
-            "melhor: tudo à vista"
-          ]
-        ],
-        "nota": "Comparação qualitativa, por observação das peças. As duas não foram verificadas com as mesmas cargas nem com a mesma análise, por isso não comparamos fatores de segurança.",
-        "fecho": "A nossa escolha seria juntar as duas: os joelhos ocos da evolutiva, com os furos, e as barras em tubo redondo do Rafael."
-      }
     },
     {
       "id": "chassis",
@@ -1026,13 +944,76 @@
           ]
         ]
       },
-      "partes": [
+      "botoes": [
         {
-          "titulo": "Cargas e apoios",
+          "tipo": "ficheiro",
+          "rotulo": "Descarregar o código MATLAB",
+          "destino": "downloads/M2_codigo_MATLAB.zip",
+          "meta": "ZIP · código, cargas, scripts do CalculiX e README · 22 MB"
+        },
+        {
+          "tipo": "ficheiro",
+          "rotulo": "Descarregar o CAD do chassis",
+          "destino": "downloads/M2_CAD_chassis.zip",
+          "meta": "ZIP · STEP do B1 e do B2, SLDPRT e STL · 7,3 MB"
+        }
+      ],
+      "nota": "A apresentação de 17/12 mostra 319 e 283 kg, porque ainda usava a massa da malha da topologia nos joelhos.",
+      "tipo": "chassis",
+      "metodos": [
+        {
+          "titulo": "Chassis de barras (B1): como foi feito",
+          "texto": [
+            "O chassis do BeeGraphy (M1) foi transformado num pórtico 3D de barras de Al 7075-T6: longarinas, costelas (anéis) e varões até aos suportes. É uma otimização de forma e dimensional com 2 variáveis inteiras (o número de longarinas e o número de costelas): 13 variáveis no total."
+          ],
+          "figura": {
+            "file": "media/m2/31_b1_modelo_barras.webp",
+            "alt": "Modelo de barras: longarinas (laranja), costelas (azul) e varões até aos suportes (amarelo).",
+            "legenda": "Modelo de barras: longarinas (laranja), costelas (azul) e varões até aos suportes (amarelo)."
+          }
+        },
+        {
+          "titulo": "Chassis em tubos (B2): como foi feito",
+          "texto": [
+            "Segundo caminho para o chassis: em vez de impormos barras, deixámos o algoritmo decidir onde pôr o material. O domínio é uma casca de 80 mm junto à superfície da caixa do chassis do Fusion. O interior fica livre para o equipamento."
+          ],
+          "figura": {
+            "file": "media/m2/41_b2_topologia_20pct.webp",
+            "alt": "Resultado da topologia com 20 % do volume: os caminhos de carga.",
+            "legenda": "Resultado da topologia com 20 % do volume: os caminhos de carga."
+          }
+        }
+      ],
+      "detalhes": [
+        {
+          "titulo": "Chassis de barras (B1): detalhe técnico",
           "itens": [
             {
-              "titulo": "Cargas e apoios do chassis",
+              "titulo": "B1: fluxo de trabalho",
+              "fluxos": [
+                {
+                  "titulo": "",
+                  "passos": [
+                    [
+                      "Fusion",
+                      "Medidas do M0"
+                    ],
+                    [
+                      "surrogateopt + patternsearch",
+                      "Modelo de barras do BeeGraphy"
+                    ],
+                    [
+                      "16 casos",
+                      "Verificação com medidas comerciais"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "titulo": "B1 e B2: cargas e apoios do chassis",
               "lista": [
+                "**Carga útil: 588 kg** = corpo 503 kg (em 12 pontos de fixação no fundo) + braço 45 kg (com o momento da consola de 897 mm) + mastro 40 kg.",
                 "**Apoios do chassis:** os 2 pivôs da suspensão são rótulas (*u*_{x} = *u*_{y} = *u*_{z} = 0, rotação livre) e o diferencial é um apoio vertical (*u*_{z} = 0)."
               ],
               "lado": {
@@ -1043,30 +1024,42 @@
               "decisao": [
                 "Carga em 12 pontos e não no fundo todo. Num chassis real o equipamento é aparafusado em pontos de fixação. Se a carga estivesse espalhada pelo fundo inteiro, a otimização teria de pôr material no fundo todo."
               ]
-            }
-          ]
-        },
-        {
-          "titulo": "B1 · chassis de barras",
-          "itens": [
+            },
             {
-              "titulo": "O problema e as 13 variáveis",
-              "texto": [
-                "O chassis do BeeGraphy (M1) foi transformado num pórtico 3D de barras de Al 7075-T6: longarinas, costelas (anéis) e varões até aos suportes. É uma otimização de forma e dimensional com 2 variáveis inteiras (o número de longarinas e o número de costelas): 13 variáveis no total."
-              ],
+              "titulo": "B1: as 13 variáveis",
               "lista": [
                 "**Forma:** comprimento; larguras à frente, ao meio e atrás; alturas à frente, ao meio e atrás.",
                 "**Dimensionais:** raio das longarinas, espessura das costelas, largura do anel, raio dos varões de ligação.",
                 "**Inteiras:** n.º de longarinas (3–6) e n.º de costelas."
-              ],
-              "lado": {
-                "file": "media/m2/31_b1_modelo_barras.webp",
-                "alt": "Modelo de barras: longarinas (laranja), costelas (azul) e varões até aos suportes (amarelo).",
-                "legenda": "Modelo de barras: longarinas (laranja), costelas (azul) e varões até aos suportes (amarelo)."
-              }
+              ]
             },
             {
-              "titulo": "Formulação e otimizador",
+              "titulo": "B1: que formulação usámos",
+              "tabela": {
+                "legenda": "Formulação do chassis de barras",
+                "colunas": [
+                  "Peça",
+                  "Variáveis",
+                  "Modelo",
+                  "Otimizador",
+                  "Verificação"
+                ],
+                "linhas": [
+                  [
+                    "Chassis de barras (B1)",
+                    "11 contínuas + 2 inteiras",
+                    "pórtico 3D",
+                    "surrogateopt + patternsearch",
+                    "16 casos, medidas comerciais"
+                  ]
+                ]
+              },
+              "decisao": [
+                "O chassis de barras tem variáveis inteiras (o número de barras), por isso precisou de um otimizador que aceita inteiros (surrogateopt)."
+              ]
+            },
+            {
+              "titulo": "B1: formulação e otimizador",
               "formula": {
                 "file": "media/m2/30_b1_formulacao.webp",
                 "alt": "Formulação: procurar 11 variáveis contínuas e 2 inteiras que minimizam a massa das barras, sujeito ao equilíbrio do pórtico 3D nos 16 casos, FS de pelo menos 2, deslocamento até ao da seed 0, volume interior de pelo menos 0,46 m³, largura de 900 a 1400 mm, altura de 450 a 700 mm e condição de viga-coluna.",
@@ -1078,7 +1071,7 @@
               ]
             },
             {
-              "titulo": "Resultado, convergência e MultiStart",
+              "titulo": "B1: resultado, convergência e MultiStart",
               "destaque": "205 kg → 75,3 kg de barras",
               "texto": [
                 "São 126,3 kg com os blocos dos suportes. FS = 2,42, *u*_{máx} = 3,79 mm."
@@ -1115,7 +1108,7 @@
               ]
             },
             {
-              "titulo": "Valores finais (medidas comerciais)",
+              "titulo": "B1: valores finais (medidas comerciais)",
               "tabela": {
                 "legenda": "Valores finais do chassis de barras",
                 "colunas": [
@@ -1152,14 +1145,72 @@
               "decisao": [
                 "**Medidas de stock:** no fim arredondámos para secções comerciais e confirmámos que todas as restrições continuam cumpridas (+0,4 % de massa)."
               ]
+            },
+            {
+              "titulo": "B1: hipóteses e limitações",
+              "limites": {
+                "itens": [
+                  "Pivôs como rótulas: o momento local do veio do rocker não passa para a parede do chassis.",
+                  "Rigidez de referência = a da seed 0; o cliente não deu nenhum requisito de rigidez.",
+                  "B1: o ótimo é local. Um dos 4 arranques aleatórios chegou a 72,9 kg, por isso não há garantia de ser o mínimo global."
+                ]
+              }
             }
           ]
         },
         {
-          "titulo": "B2 · chassis por topologia",
+          "titulo": "Chassis em tubos (B2): detalhe técnico",
           "itens": [
             {
-              "titulo": "O problema e a formulação",
+              "titulo": "B2: fluxo de trabalho, em paralelo com o B1",
+              "fluxos": [
+                {
+                  "titulo": "",
+                  "passos": [
+                    [
+                      "Fusion",
+                      "Medidas do M0"
+                    ],
+                    [
+                      "top3d",
+                      "Modelo 3D da caixa"
+                    ],
+                    [
+                      "SolidWorks",
+                      "Interpretação em tubos"
+                    ],
+                    [
+                      "CalculiX",
+                      "Validação"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "titulo": "B2: que formulação usámos",
+              "tabela": {
+                "legenda": "Formulação do chassis por topologia",
+                "colunas": [
+                  "Peça",
+                  "Variáveis",
+                  "Modelo",
+                  "Otimizador",
+                  "Verificação"
+                ],
+                "linhas": [
+                  [
+                    "Chassis por topologia (B2)",
+                    "densidade de cada cubo",
+                    "cubos H8 de 40 mm",
+                    "OC (top3d)",
+                    "CalculiX C3D10, 16 casos"
+                  ]
+                ]
+              }
+            },
+            {
+              "titulo": "B2: formulação da topologia",
               "formula": {
                 "file": "media/m2/40_b2_formulacao.webp",
                 "alt": "Formulação: procurar a densidade de cada cubo na casca de 80 mm que minimiza a soma pesada das compliances dos 16 casos, sujeito ao equilíbrio e a 10, 15 ou 20 % do volume, com material fixo nos pivôs, no diferencial e nas bases. Interpolação SIMP com expoente 3 e cubos H8 de 40 mm.",
@@ -1168,13 +1219,10 @@
               },
               "decisao": [
                 "**Cubos de 40 mm pela rapidez:** cerca de 8 minutos por corrida com o solver direto."
-              ],
-              "texto": [
-                "Segundo caminho para o chassis: em vez de impormos barras, deixámos o algoritmo decidir onde pôr o material. O domínio é uma casca de 80 mm junto à superfície da caixa do chassis do Fusion. O interior fica livre para o equipamento."
               ]
             },
             {
-              "titulo": "Da topologia aos tubos",
+              "titulo": "B2: da topologia aos tubos",
               "texto": [
                 "Topologia: 20 % → 289 kg; 15 % → 212 kg; com 10 % a peça desfaz-se (as barras ficam com 1 cubo de espessura).",
                 "Usámos duas secções de tubo: Ø80 × 5 mm e Ø60 × 4 mm."
@@ -1193,15 +1241,10 @@
                   "alt": "Massa vs. deslocamento: B1 e B2 com 10, 15 e 20 %.",
                   "legenda": "Massa vs. deslocamento: B1 e B2 com 10, 15 e 20 %."
                 }
-              ],
-              "lado": {
-                "file": "media/m2/41_b2_topologia_20pct.webp",
-                "alt": "Resultado da topologia com 20 % do volume: os caminhos de carga.",
-                "legenda": "Resultado da topologia com 20 % do volume: os caminhos de carga."
-              }
+              ]
             },
             {
-              "titulo": "Verificação no CalculiX",
+              "titulo": "B2: verificação no CalculiX",
               "texto": [
                 "FS 10,2 (máx) / 27 (p99,9), *u*_{máx} = 0,75 mm."
               ],
@@ -1213,25 +1256,214 @@
               "decisao": [
                 "O FS de 10 mostra que ainda há margem: a secção dos tubos não foi otimizada. Seria o passo seguinte."
               ]
+            },
+            {
+              "titulo": "B2: hipóteses e limitações",
+              "limites": {
+                "itens": [
+                  "B2 sem peso próprio nas cargas e com cubos grossos (40 mm).",
+                  "O B2 minimiza a compliance com volume fixo; a tensão só é verificada no fim."
+                ]
+              }
             }
           ]
         }
+      ]
+    },
+    {
+      "id": "comparacao",
+      "rotulo": "Comparação",
+      "tipo": "comparacao",
+      "titulo": "As três suspensões",
+      "responsavel": "Rafael, David e Nuno",
+      "texto": [
+        "As três suspensões no mesmo cenário, com a mesma câmara e a mesma escala. A laranja, as peças otimizadas."
       ],
-      "botoes": [
+      "suspensoes": [
         {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o código MATLAB",
-          "destino": "downloads/M2_codigo_MATLAB.zip",
-          "meta": "ZIP · código, cargas, scripts do CalculiX e README · 22 MB"
+          "file": "media/m2/susp_rafael.webp",
+          "alt": "Render da suspensão do Rafael em Marte, lado direito, com as 4 barras e os joelhos de trás e da frente a laranja.",
+          "legenda": "**Rafael.** 4 barras e joelhos de trás e da frente."
         },
         {
-          "tipo": "ficheiro",
-          "rotulo": "Descarregar o CAD do chassis",
-          "destino": "downloads/M2_CAD_chassis.zip",
-          "meta": "ZIP · STEP do B1 e do B2, SLDPRT e STL · 7,3 MB"
+          "file": "media/m2/susp_david.webp",
+          "alt": "Render da suspensão do David em Marte, lado direito, com os joelhos de trás e da frente a laranja e as barras em metal claro.",
+          "legenda": "**David.** Joelhos de trás e da frente. As barras em tubo são da otimização do Rafael."
+        },
+        {
+          "file": "media/m2/susp_nuno.webp",
+          "alt": "Render da suspensão do Nuno em Marte, lado direito, com as 7 peças otimizadas a laranja.",
+          "legenda": "**Nuno.** 3 joelhos e 4 barras."
         }
       ],
-      "nota": "A apresentação de 17/12 mostra 319 e 283 kg, porque ainda usava a massa da malha da topologia nos joelhos."
+      "joelhosTitulo": "Os três joelhos de trás",
+      "joelhos": [
+        {
+          "file": "media/m2/joelho_rafael.webp",
+          "alt": "Joelho de trás do Rafael: caixão com janelas triangulares.",
+          "legenda": "**Rafael.** Caixão com janelas."
+        },
+        {
+          "file": "media/m2/joelho_david.webp",
+          "alt": "Joelho de trás do David: forma orgânica maciça com nervuras.",
+          "legenda": "**David.** Maciço com nervuras."
+        },
+        {
+          "file": "media/m2/joelho_nuno.webp",
+          "alt": "Joelho de trás do Nuno: tubo fechado, com o colar e o cubo da roda em metal claro.",
+          "legenda": "**Nuno.** Tubo fechado. O colar e o cubo, em metal claro, são peças fixas."
+        }
+      ],
+      "tabelaTitulo": "Suspensões: o que cada um fez",
+      "tabela": {
+        "legenda": "Comparação das três suspensões",
+        "colunas": [
+          "",
+          "Rafael",
+          "David",
+          "Nuno"
+        ],
+        "linhas": [
+          [
+            "O que foi otimizado",
+            "barras e joelhos",
+            "joelho (garfo da direção)",
+            "3 joelhos e 4 barras de cada lado"
+          ],
+          [
+            "Método",
+            "forma e tubo (fmincon SQP) + topologia (top3d)",
+            "design generativo no Fusion",
+            "algoritmos evolutivos (NSGA-II)"
+          ],
+          [
+            "Materiais",
+            "Al 7075-T6 nas barras, Ti-6Al-4V nos joelhos",
+            "Al 7075",
+            "Ti-6Al-4V nos joelhos de trás e da frente, Al 7075-T6 no resto"
+          ],
+          [
+            "Cargas",
+            "16 instantes do Simscape, até 4,9 kN na roda",
+            "5 casos, de 650 a 1625 N",
+            "50 missões e queda de 150 mm no Simscape"
+          ],
+          [
+            "Ponto de partida",
+            "M0",
+            "M0",
+            "suspensão de Marte do M1"
+          ],
+          [
+            "Fator de segurança mínimo",
+            "2,00 nas barras, 2,27 nos joelhos",
+            "requisito: superior a 2",
+            "3,28 nas missões, 1,98 na queda (M1: 3,11 e 1,64)"
+          ]
+        ]
+      },
+      "massasTitulo": "Massas: peça a peça, antes e depois",
+      "massas": {
+        "legenda": "Massas das três suspensões, peça a peça",
+        "colunas": [
+          "",
+          "Rafael",
+          "David",
+          "Nuno"
+        ],
+        "linhas": [
+          [
+            "Um joelho de trás",
+            "31,9 → **18,3 kg** (−43 %)",
+            "20,3 → **11,6 kg** (−43 %)",
+            "2,26 → **3,08 kg** (+36 %)"
+          ],
+          [
+            "O que conta no joelho",
+            "peça inteira, em titânio",
+            "peça inteira, em alumínio",
+            "só o braço, em titânio, sem colar nem cubo"
+          ],
+          [
+            "4 barras, um lado",
+            "24,8 → **7,0 kg** (−72 %)",
+            "não otimizou",
+            "15,46 → **15,73 kg** (+1,7 %)"
+          ],
+          [
+            "Joelho do meio",
+            "não otimizou",
+            "não otimizou",
+            "0,48 → **0,75 kg**"
+          ]
+        ]
+      },
+      "massasNota": "O joelho do Rafael e o do David têm quase o mesmo volume, cerca de 4130 cm³: a diferença de massa vem do material. O Nuno partiu da suspensão de Marte do M1, que já era mais leve, por isso as percentagens não se comparam.",
+      "pecasTitulo": "Joelhos e barras: diferenças",
+      "pecas": {
+        "legenda": "Comparação das peças das três suspensões",
+        "colunas": [
+          "Critério",
+          "Rafael",
+          "David",
+          "Nuno"
+        ],
+        "linhas": [
+          [
+            "Joelho de trás",
+            "caixão: dois painéis com janelas e duas mesas de 2,5 mm",
+            "45 cm² a meio, maciço com nervuras",
+            "10 cm² a meio, tubo fechado"
+          ],
+          [
+            "Flexão e torção",
+            "bom: a secção fechada resiste à torção",
+            "menos eficiente por quilograma",
+            "bom: o material está longe do centro"
+          ],
+          [
+            "Saída do pó na impressão",
+            "pelas janelas",
+            "livre: a peça é aberta",
+            "só com furos"
+          ],
+          [
+            "Barras",
+            "tubo redondo, fácil de comprar e cortar",
+            "as barras em tubo do Rafael",
+            "secção variável"
+          ],
+          [
+            "Inspeção",
+            "interior visível pelas janelas",
+            "tudo à vista",
+            "interior escondido"
+          ]
+        ]
+      },
+      "nota": "A comparação das peças é qualitativa, por observação. As três suspensões não foram verificadas com as mesmas cargas nem com a mesma análise, por isso os fatores de segurança não se comparam diretamente.",
+      "escolha": {
+        "titulo": "A nossa escolha: a suspensão do Nuno",
+        "texto": "É a que usamos no rover final, por ser a otimização mais completa das três.",
+        "itens": [
+          [
+            "Mais peças e mais medidas.",
+            "Otimizou 3 joelhos e 4 barras de cada lado, com 43 medidas variáveis. O Rafael otimizou as barras e dois joelhos; o David, o joelho."
+          ],
+          [
+            "Mais situações.",
+            "Foi testada em 50 missões, com desgaste e fadiga, e depois na queda de 150 mm. Os casos de carga do Rafael vêm do mesmo modelo dinâmico."
+          ],
+          [
+            "Métodos comparados.",
+            "Quatro algoritmos testaram 320 suspensões, e ficou a mais leve que cumpria os requisitos."
+          ],
+          [
+            "Fabrico estudado.",
+            "Os joelhos de titânio têm furos para sair o pó e passaram na triagem de impressão."
+          ]
+        ]
+      }
     }
   ]
 }

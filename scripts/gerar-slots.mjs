@@ -30,14 +30,15 @@ for (const f of readdirSync(join(C, 'semanas')).sort()) {
   if (w.fase === 'M2') (w.galeria || []).forEach((x) => add(`Semana ${w.semana} (M2)`, x));
 }
 
-// M2: figuras de cada secção
-for (const s of m2.seccoes) {
-  const blocos = [s, ...(s.partes || []).flatMap((q) => q.itens)];
-  for (const p of blocos) [p.capa, p.formula, p.lado, ...(p.figuras?.itens || []), ...(p.figuras2?.itens || []), ...(p.detalhe || [])].forEach((f) => f && add(`M2 · ${s.rotulo}`, { file: f.file, desc: f.alt.replace(/\*|_\{|\}/g, '') }));
-  for (const b of s.relato ? [...s.relato.abertura, ...s.relato.partes.flatMap((q) => q.blocos), ...s.relato.fecho] : []) (b.imagens || []).forEach((i) => add(`M2 · ${s.rotulo}`, { file: i.file, desc: i.alt }));
-  (s.duas?.imagens || []).forEach((i) => add(`M2 · ${s.rotulo}`, { file: i.file, desc: i.alt }));
-  if (s.video) add(`M2 · ${s.rotulo}`, { kind: 'video', file: s.video.file, desc: s.video.alt });
-}
+// M2: figuras e vídeos de cada secção, estejam onde estiverem dentro de m2.json
+const figurasDe = (o, f) => {
+  if (Array.isArray(o)) o.forEach((x) => figurasDe(x, f));
+  else if (o && typeof o === 'object') {
+    if (o.file) f(o);
+    Object.values(o).forEach((x) => figurasDe(x, f));
+  }
+};
+for (const s of m2.seccoes) figurasDe(s, (f) => add(`M2 · ${s.rotulo}`, { kind: f.poster ? 'video' : 'image', file: f.file, desc: (f.alt || f.rotulo || '').replace(/\*|_\{|\}/g, '') }));
 
 // Equipa
 read('equipa.json').membros.forEach((m) => add(`Equipa · ${m.nome}`, m.foto));

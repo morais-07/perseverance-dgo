@@ -8,7 +8,9 @@
   "docentes": "Docentes: João Dias-de-Oliveira (regente) e António Gil d'Orey Andrade Campos",
   "botoes": {
     "explorar": "Ver o rover final",
-    "descarregar": "Descarregar o CAD do M0"
+    "descarregar": "Descarregar o CAD do M0",
+    "descarregarRover": "Descarregar o rover do M2",
+    "descarregarFusion": "Descarregar o rover no Fusion"
   },
   "nav": [
     {
@@ -54,9 +56,9 @@
       "rotulo": "M2"
     },
     {
-      "id": "balanco",
-      "rota": "/balanco",
-      "rotulo": "Balanço"
+      "id": "rover-final",
+      "rota": "/rover-final",
+      "rotulo": "Rover final"
     }
   ],
   "telemetria": {
@@ -105,27 +107,39 @@
         "codigo": "M0",
         "titulo": "Modelação e montagem",
         "texto": "Semana a semana, os métodos, os subsistemas e o modelo 3D do rover.",
-        "estado": "m0"
+        "estado": "m0",
+        "imagem": {
+          "file": "media/m2/comparar_m0.webp",
+          "alt": "Rover do M0, com o chassis em caixa."
+        }
       },
       {
         "rota": "/m1",
         "codigo": "M1",
         "titulo": "Parametrização",
         "texto": "O braço, o chassis e a suspensão adaptados a sete destinos. Escolhe a próxima viagem do rover.",
-        "estado": "m1"
+        "estado": "m1",
+        "imagem": {
+          "file": "media/m2/comparar_m1.webp",
+          "alt": "Rover do M1 na versão de Marte, com o chassis paramétrico a laranja."
+        }
       },
       {
         "rota": "/m2",
         "codigo": "M2",
         "titulo": "Otimização",
         "texto": "Otimização da suspensão e do chassis.",
-        "estado": "m2"
+        "estado": "m2",
+        "imagem": {
+          "file": "media/m2/comparar_m2.webp",
+          "alt": "Rover do M2, com o chassis em tubos e a suspensão do Nuno."
+        }
       },
       {
-        "rota": "/balanco",
+        "rota": "/rover-final",
         "codigo": "03",
-        "titulo": "Balanço",
-        "texto": "O que mudou do M0 ao M2, o que aprendemos e o que ficou por fazer."
+        "titulo": "Rover final",
+        "texto": "O rover montado peça a peça, com o chassis em tubos e a suspensão do Nuno."
       },
       {
         "rota": "/equipa",
@@ -149,7 +163,7 @@
     "m0": "M0 · Modelação e montagem",
     "m1": "M1 · Parametrização",
     "m2": "M2 · Otimização",
-    "balanco": "Balanço do projeto",
+    "rover-final": "O rover final",
     "equipa": "Equipa"
   },
   "modeloRotulo": "Modelo da equipa · DGO",
@@ -157,25 +171,13 @@
   "resultados": {
     "imagem": {
       "file": "media/m2/rover_marte.webp",
-      "alt": "Render do rover final em Marte, com o chassis em tubos."
+      "alt": "Render do rover final em Marte, com o chassis em tubos e a suspensão do Nuno."
     },
-    "rota": "/m2",
-    "numeros": [
-      {
-        "valor": "7",
-        "unidade": "",
-        "rotulo": "destinos no M1, de Mercúrio a Titã"
-      },
-      {
-        "valor": "−31",
-        "unidade": "%",
-        "rotulo": "massa da suspensão do Rafael, no M2"
-      },
-      {
-        "valor": "89,8",
-        "unidade": "kg",
-        "rotulo": "chassis em tubos, no M2"
-      }
-    ]
+    "rota": "/rover-final"
+  },
+  "downloadRover": {
+    "ficheiro": "downloads/Rover_M2_configuravel.f3z",
+    "meta": "F3Z · 9 configurações · 72 MB",
+    "disponivel": true
   }
 }

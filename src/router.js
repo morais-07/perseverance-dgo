@@ -5,7 +5,7 @@ import site from './content/site.json';
 import m1 from './content/m1.json';
 import m2 from './content/m2.json';
 import * as R from './render.js';
-import { esc, hydrateSlots, icon, reducedMotion, revealOnScroll } from './lib/util.js';
+import { asset, esc, hydrateSlots, icon, reducedMotion, revealOnScroll } from './lib/util.js';
 import { onLeave, runCleanups } from './lib/lifecycle.js';
 import { initCounters, initMarsVsEarth, initTimeline, paintSol, initDownloadButtons } from './modules/ui.js';
 import { initHero } from './modules/hero.js';
@@ -16,6 +16,9 @@ import { initComparar } from './modules/comparar.js';
 import { initSuspensao } from './modules/suspensao.js';
 import { initM2Suspensao } from './modules/m2suspensao.js';
 import { initVideos } from './modules/videos.js';
+import { initConfigurador } from './modules/configurador.js';
+import { initRoverFinal } from './modules/roverfinal.js';
+import { initPessoas, revelar } from './modules/pessoas.js';
 import m2s from './content/m2_suspensao.json';
 import m2Aval from './content/m2_avaliacoes.json';
 
@@ -63,20 +66,19 @@ const estado = (k) => (k === 'm0' || !{ m1, m2 }[k].wip?.ativo ? site.inicio.est
 
 function homePage() {
   const h = site.inicio;
+  const cartao = (c) => `<a class="home-card rv" href="#${c.rota}">
+      ${c.imagem ? `<img src="${asset(c.imagem.file)}" alt="${esc(c.imagem.alt)}" width="1920" height="1080" loading="lazy" />` : ''}
+      <span class="hc-code mono">${esc(c.codigo)}</span><span class="hc-t">${esc(c.titulo)}</span><span class="hc-p">${esc(c.texto)}</span>
+      ${c.estado ? `<span class="hc-state ${estado(c.estado) === h.estadoConcluido ? 'ok' : ''}">${esc(estado(c.estado))}</span>` : ''}
+      <span class="hc-go" aria-hidden="true">→</span></a>`;
   return {
     html: `<section id="inicio" class="hero dark" aria-label="Início">${R.renderHero()}</section>
       <section id="sobre" class="sec dark sobre-sec" aria-label="Sobre este projeto">${R.renderSobre()}</section>
       ${raw(
         'dark home-map',
         wrap(`<header class="sec-head rv"><p class="eyebrow">${esc(h.eyebrow)}</p><h2 id="mapa-t">${esc(h.titulo)}</h2><p class="lead">${esc(h.texto)}</p></header>
-        <div class="home-cards">${h.cartoes
-          .map(
-            (c) => `<a class="home-card rv" href="#${c.rota}"><span class="hc-code mono">${esc(c.codigo)}</span>
-              <span class="hc-t">${esc(c.titulo)}</span><span class="hc-p">${esc(c.texto)}</span>
-              ${c.estado ? `<span class="hc-state ${estado(c.estado) === h.estadoConcluido ? 'ok' : ''}">${esc(estado(c.estado))}</span>` : ''}
-              <span class="hc-go" aria-hidden="true">→</span></a>`,
-          )
-          .join('')}</div>`),
+        <div class="home-cards home-fases">${h.cartoes.filter((c) => c.imagem).map(cartao).join('')}</div>
+        <div class="home-cards">${h.cartoes.filter((c) => !c.imagem).map(cartao).join('')}</div>`),
         'mapa-t',
       )}
       ${raw('dark home-ia', R.renderIA(), 'ia-t')}`,
@@ -101,12 +103,12 @@ const PAGES = {
   m0: { id: 'm0', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', wrap(`${R.m0Head()}${indice('/m0', M0_SECS, 'fixa')}${M0_SECS.map((t) => bloco('/m0', t)).join('')}`), 'm0-t') }) },
   m1: { id: 'm1', nav: 'projeto', sub: true, render: m1Page },
   m2: { id: 'm2', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', wrap(`${R.m2Head()}${indice('/m2', R.m2Secs, 'fixa')}${R.m2Secs.map((t) => bloco('/m2', t)).join('')}`), 'm2-t') }) },
-  balanco: { id: 'balanco', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', R.renderBalanco(), 'balanco-t') }) },
+  'rover-final': { id: 'rover-final', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', R.renderRoverFinal(), 'rover-final-t') }) },
   equipa: { id: 'equipa', nav: 'equipa', render: () => ({ html: raw('light grid-mm', R.renderEquipa(), 'equipa-t') }) },
 };
 
 /** Ordem de leitura do relatório. */
-const ORDEM = ['', 'historia', 'projeto', 'm0', 'm1', 'm2', 'balanco', 'equipa'];
+const ORDEM = ['', 'historia', 'projeto', 'm0', 'm1', 'm2', 'rover-final', 'equipa'];
 
 /** Botões «Anterior» e «Seguinte» no fim de cada página. */
 function pager(def) {
@@ -135,13 +137,14 @@ function parse() {
     history.replaceState(null, '', h);
   }
   // Páginas que passaram a fazer parte de «O nosso projeto».
-  const antiga = { objetivo: '/projeto/objetivo', porque: '/projeto/porque' }[h.slice(2).split('/')[0]];
+  const antiga = { objetivo: '/projeto/objetivo', porque: '/projeto/porque', balanco: '/rover-final' }[h.slice(2).split('/')[0]];
   if (antiga) {
     h = `#${antiga}`;
     history.replaceState(null, '', h);
   }
   let [page = '', tab, extra] = h.slice(2).split('/').map(decodeURIComponent);
   if (page === 'm2' && tab === 'suspensao') tab = 'suspensao-nuno'; // endereço usado no material do Nuno
+  if (page === 'm2' && tab === 'geral') tab = 'rover'; // endereço antigo
   return { page: PAGES[page] ? page : '', tab, extra };
 }
 
@@ -254,11 +257,15 @@ function mount(def, tab, extra, firstLoad) {
   initSuspensao(el.querySelector('[data-suspensao]'));
   initM2Suspensao(el.querySelector('[data-m2-suspensao]'), m2s, m2Aval);
   initVideos(el);
+  initRoverFinal(el.querySelector('[data-rover-final]'));
+  initPessoas(el.querySelector('[data-pessoas]'));
+  initConfigurador(el.querySelector('[data-configurador]'), m2.seccoes[0].configurador, tab === 'rover' ? extra : '');
   out.init?.(el);
   initIndice(el);
 
   // Posição: topo da página, ou a secção pedida.
   const anchor = alvo(el.dataset.page, tab, extra);
+  revelar(anchor);
   scrollTo({ top: 0, behavior: 'instant' });
   if (anchor) requestAnimationFrame(() => irPara(anchor));
   ScrollTrigger.refresh();
@@ -275,6 +282,8 @@ export function startRouter() {
     // Dentro da mesma página basta ir à secção: não se volta a carregar nada.
     if (page === atual) {
       const a = alvo(PAGES[page].id, tab, extra);
+      revelar(a);
+      if (tab === 'rover') document.querySelector('[data-configurador]')?.dispatchEvent(new CustomEvent('configurar', { detail: extra }));
       if (a) irPara(a, true);
       else if (!tab) scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
       return;

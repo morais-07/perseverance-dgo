@@ -1,31 +1,14 @@
 {
   "titulo": "Declaração de utilização de IA",
-  "texto": "O guião da UC define o regime «IA condicionada» para as fases M0 a M2: apoio à pesquisa, exploração de metodologias, copiloto na aplicação de ferramentas e, nas memórias descritivas, revisão linguística, organização de informação e feedback preliminar. Declaramos aqui, de forma transparente, o que foi usado.",
+  "texto": "Ferramentas de IA que usámos ao longo do ano e no website.",
   "itens": [
     {
       "rotulo": "Ferramentas utilizadas",
-      "valor": "Claude Code (modelo Claude Sonnet 5.5), com a skill de design ui-ux-pro-max."
+      "valor": "Ao longo do ano usámos várias ferramentas de IA para nos ajudar no trabalho: Claude e Claude Code (Anthropic), Codex (OpenAI) e Gemini (Google). O website foi feito com o Claude Code e a skill de design ui-ux-pro-max."
     },
     {
       "rotulo": "Tarefas apoiadas",
-      "valor": "No website: estrutura e código, organização do conteúdo e geração de texto (redação dos textos de contexto sobre a missão). O apoio no trabalho do M1 está descrito nos itens seguintes."
-    },
-    {
-      "rotulo": "M1 · suspensão (Nuno)",
-      "valor": "Claude (Anthropic) como copiloto na escrita dos scripts Python (leitura do STEP, calibração, gerador de variantes, análise de esforços, figuras) e na preparação dos slides. A definição do problema, a escolha dos planetas, critérios e materiais, a modelação no Rhino/Grasshopper, as simulações no Intact e a validação dos resultados foram feitas pelo Nuno."
-    },
-    {
-      "rotulo": "M1 · chassis no Fusion (Rafael)",
-      "valor": "Claude (Anthropic), através do Claude Code, na auditoria dos parâmetros, nos testes de robustez, em correções do modelo e na criação do painel de sliders. A modelação do chassis e as decisões de projeto foram feitas pelo Rafael."
-    },
-    {
-      "rotulo": "M2 · suspensão evolutiva (Nuno)",
-      "valor": "Claude (Anthropic) na discussão da formulação, na revisão de cálculos, sinais e unidades, nos slides e nas figuras e animações desta página. Codex (OpenAI), no VS Code, na escrita e execução do código Python: geração das peças, elementos finitos, fadiga e algoritmos. O modelo dinâmico em Simscape, a escolha do problema, dos critérios e dos algoritmos a comparar e a decisão final foram do Nuno. A revisão das cargas depois da apresentação foi calculada com o Claude, a partir dos dados do projeto."
-    },
-    {
-      "rotulo": "M2 · estrutura (Rafael)",
-      "valor": "Claude (Anthropic), através do Claude Code, como copiloto: apoio nas formulações, escrita e revisão dos scripts MATLAB e Python, corridas e verificações no CalculiX, modelação do joelho em CAD no Fusion, figuras, textos e preparação dos slides e deste site. As decisões de projeto, a análise crítica e o conteúdo final são da responsabilidade do Rafael.",
-      "falta": "item do David"
+      "valor": "Estrutura e código do website, organização do conteúdo e geração de texto (redação dos textos de contexto sobre a missão)."
     },
     {
       "rotulo": "Prompts",
