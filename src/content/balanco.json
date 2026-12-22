@@ -1,0 +1,107 @@
+{
+  "titulo": "Balanço do projeto",
+  "texto": "O que mudou do M0 ao M2, o que aprendemos e o que ficou por fazer.",
+  "fases": [
+    {
+      "rota": "/m0",
+      "codigo": "M0",
+      "titulo": "Modelar",
+      "imagem": "media/m2/comparar_m0.webp",
+      "alt": "Rover do M0, com o chassis em caixa.",
+      "texto": "O rover completo em CAD, a partir de engenharia inversa."
+    },
+    {
+      "rota": "/m1",
+      "codigo": "M1",
+      "titulo": "Parametrizar",
+      "imagem": "media/m2/comparar_m1.webp",
+      "alt": "Rover do M1 na versão de Marte, com o chassis paramétrico a laranja.",
+      "texto": "O mesmo rover adaptado a sete destinos. Na imagem, o de Marte."
+    },
+    {
+      "rota": "/m2",
+      "codigo": "M2",
+      "titulo": "Otimizar",
+      "imagem": "media/m2/comparar_m2.webp",
+      "alt": "Rover final do M2, com o chassis em tubos.",
+      "texto": "De volta a Marte, com a suspensão e o chassis otimizados."
+    }
+  ],
+  "blocos": [
+    {
+      "titulo": "O que aprendemos",
+      "itens": [
+        [
+          "Parametrizar antes de otimizar.",
+          "Deixámos a otimização para o M2 e usámos o M1 para justificar cada parâmetro."
+        ],
+        [
+          "Explorar barato, validar caro.",
+          "No M1, milhares de variantes passaram por um filtro 2D e só as melhores foram simuladas em 3D."
+        ],
+        [
+          "Um objetivo de cada vez.",
+          "No M2 deixámos de otimizar tudo ao mesmo tempo e passámos a resolver um problema de cada vez."
+        ],
+        [
+          "A formulação pesa tanto como o algoritmo.",
+          "No joelho de trás, trocar a formulação de tensão pela de rigidez subiu o fator de segurança de 1,24 para 2,32, com praticamente a mesma massa."
+        ],
+        [
+          "O que decide é a queda.",
+          "No modelo dinâmico do Nuno, a queda de 150 mm pede 6 vezes mais força do que uma encosta."
+        ],
+        [
+          "Fabricar faz parte da otimização.",
+          "Dois furos de 6 mm chegam para os joelhos ocos do Nuno passarem na triagem de impressão. O joelho do Rafael teve de ser redesenhado em CAD."
+        ],
+        [
+          "A solução mais leve nem sempre é a melhor.",
+          "No design generativo, o David rejeitou as alternativas mais leves, porque tinham secções demasiado delgadas junto ao cubo da roda."
+        ]
+      ]
+    },
+    {
+      "titulo": "O que não resultou",
+      "itens": [
+        [
+          "Topologia com pouco material.",
+          "Com 10 % do volume, o chassis desfaz-se: as barras ficam com um só cubo de espessura."
+        ],
+        [
+          "Ótimo local no chassis de barras.",
+          "Um dos 4 arranques aleatórios chegou a 72,9 kg, abaixo dos 75,0 kg do nosso ótimo."
+        ],
+        [
+          "Um erro nas cargas, corrigido depois da apresentação.",
+          "Nas missões de encosta, o maior esforço era um efeito do arranque da simulação. O Nuno recalculou tudo e mostra os dois resultados."
+        ],
+        [
+          "Design generativo sem geometria de referência.",
+          "O Fusion não conseguiu criar soluções no primeiro estudo do David."
+        ]
+      ]
+    },
+    {
+      "titulo": "O que ficou por fazer",
+      "itens": [
+        [
+          "Fadiga e dinâmica.",
+          "As análises são estáticas, com as acelerações da simulação do rover."
+        ],
+        [
+          "Interferências na montagem.",
+          "No M1 não verificámos se as peças novas chocam umas com as outras."
+        ],
+        [
+          "Malha mais fina no chassis por topologia.",
+          "Os cubos têm 40 mm e o peso próprio não entrou nas cargas."
+        ],
+        [
+          "Repetir a evolução com as cargas certas.",
+          "Falta otimizar com a queda de 150 mm e correr cada algoritmo várias vezes."
+        ]
+      ]
+    }
+  ]
+}

@@ -2,19 +2,50 @@
   "semana": 9,
   "data": "12 nov",
   "fase": "M2",
-  "titulo": "Fundamentos de otimização",
+  "titulo": "Formular o problema",
   "tema": "Fundamentos de otimização.",
   "texto": [
-    "[A CONFIRMAR: definição do problema de engenharia — peça, objetivo, restrições]",
-    "[A CONFIRMAR: o que fez cada elemento da equipa]"
+    "Nuno: definição do problema de otimização da suspensão (variáveis, função objetivo e restrições). O grupo decidiu trabalhar na suspensão e no chassis. Sem acesso ao Intact, a análise estrutural passou para o CalculiX.",
+    "Rafael: objetivos do M2: uma nova abordagem, com parâmetros e condições de fronteira bem definidos, várias formas de otimizar e uma comparação no fim."
   ],
   "etiqueta": null,
   "apresentacao": false,
-  "slot": {
-    "kind": "image",
-    "file": "media/m2/semana_09.webp",
-    "desc": "Imagem, GIF ou captura da semana 9: fundamentos de otimização. Pode ser CAD, esboço, simulação ou foto de trabalho.",
-    "size": "1600×900",
-    "alt": "Trabalho da equipa na semana 9: fundamentos de otimização."
-  }
+  "galeria": [
+    {
+      "file": "media/m2/semana9/slide_01.webp",
+      "alt": "Formulação do problema de otimização — slide 1 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_02.webp",
+      "alt": "Formulação do problema de otimização — slide 2 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_03.webp",
+      "alt": "Formulação do problema de otimização — slide 3 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_04.webp",
+      "alt": "Formulação do problema de otimização — slide 4 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_05.webp",
+      "alt": "Formulação do problema de otimização — slide 5 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_06.webp",
+      "alt": "Formulação do problema de otimização — slide 6 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_07.webp",
+      "alt": "Formulação do problema de otimização — slide 7 de 8."
+    },
+    {
+      "file": "media/m2/semana9/slide_08.webp",
+      "alt": "Formulação do problema de otimização — slide 8 de 8."
+    },
+    {
+      "file": "media/m2/semanas/s09_1_objetivos.webp",
+      "alt": "Objetivos do M2."
+    }
+  ]
 }

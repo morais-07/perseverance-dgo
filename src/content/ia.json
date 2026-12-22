@@ -19,6 +19,15 @@
       "valor": "Claude (Anthropic), através do Claude Code, na auditoria dos parâmetros, nos testes de robustez, em correções do modelo e na criação do painel de sliders. A modelação do chassis e as decisões de projeto foram feitas pelo Rafael."
     },
     {
+      "rotulo": "M2 · suspensão evolutiva (Nuno)",
+      "valor": "Claude (Anthropic) na discussão da formulação, na revisão de cálculos, sinais e unidades, nos slides e nas figuras e animações desta página. Codex (OpenAI), no VS Code, na escrita e execução do código Python: geração das peças, elementos finitos, fadiga e algoritmos. O modelo dinâmico em Simscape, a escolha do problema, dos critérios e dos algoritmos a comparar e a decisão final foram do Nuno. A revisão das cargas depois da apresentação foi calculada com o Claude, a partir dos dados do projeto."
+    },
+    {
+      "rotulo": "M2 · estrutura (Rafael)",
+      "valor": "Claude (Anthropic), através do Claude Code, como copiloto: apoio nas formulações, escrita e revisão dos scripts MATLAB e Python, corridas e verificações no CalculiX, modelação do joelho em CAD no Fusion, figuras, textos e preparação dos slides e deste site. As decisões de projeto, a análise crítica e o conteúdo final são da responsabilidade do Rafael.",
+      "falta": "item do David"
+    },
+    {
       "rotulo": "Prompts",
       "valor": "Prompt de arranque do website e prompt com as alterações pedidas, ambos usados com o Claude Code.",
       "links": [

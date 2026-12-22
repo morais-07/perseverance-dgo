@@ -1,16 +1,16 @@
 {
-  "titulo": "O que pretendemos fazer",
-  "texto": "Modelar o Perseverance em CAD, parametrizar o chassis, a suspensão e as rodas, otimizar a suspensão e contar tudo aqui, como num relatório. O rover é o pretexto; o processo é o resultado.",
+  "titulo": "O que quisemos fazer",
+  "texto": "Modelar o Perseverance em CAD, parametrizar o chassis, a suspensão e as rodas, otimizar a suspensão e o chassis e contar tudo aqui, como num relatório. O rover é o pretexto; o processo é o resultado.",
   "criteriosTitulo": "Como sabemos que lá chegámos",
   "cartoes": [
     {
       "codigo": "OBJ-01",
       "fase": "M0",
       "titulo": "Modelar",
-      "texto": "Cada elemento do grupo modela um ou mais subsistemas e, no final, montamos tudo numa assemblagem completa do rover.",
+      "texto": "Cada elemento do grupo modelou um ou mais subsistemas e, no final, montámos tudo numa assemblagem completa do rover.",
       "criterios": [
         "Todos os subsistemas modelados e o rover completo montado no fim do M0.",
-        "Detalhes ou peças em falta podem ser acrescentados no M1 e no M2.",
+        "Detalhes ou peças em falta podiam ser acrescentados no M1 e no M2.",
         "A fidelidade não foi fixada com os docentes: a UC é muito aberta (podíamos até desenhar o rover para impressão 3D)."
       ]
     },
@@ -28,8 +28,8 @@
     {
       "codigo": "OBJ-03",
       "fase": "M2",
-      "titulo": "Otimizar a suspensão",
-      "texto": "Mais à frente, otimizar a suspensão com design generativo: reduzir massa mantendo a resistência.",
+      "titulo": "Otimizar a suspensão e o chassis",
+      "texto": "Otimizar a suspensão e o chassis: reduzir massa mantendo a resistência.",
       "criterios": [
         "Problema formulado: espaço de projeto, cargas, restrições e objetivo.",
         "Resultado da otimização apresentado e comparado com o ponto de partida."

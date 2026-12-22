@@ -281,5 +281,10 @@
       "size": "1200×800",
       "descPrefix": "Captura da árvore de operações (feature tree) do subsistema"
     }
+  },
+  "modeloInicio": {
+    "ficheiro": "models/rover_final.glb",
+    "rotacaoY": 0,
+    "nota": "Rover final do M2, simplificado para a web."
   }
 }

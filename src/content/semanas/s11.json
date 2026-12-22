@@ -2,19 +2,18 @@
   "semana": 11,
   "data": "26 nov",
   "fase": "M2",
-  "titulo": "Otimização topológica",
+  "titulo": "O rover no chão de Jezero",
   "tema": "Otimização topológica.",
   "texto": [
-    "[A CONFIRMAR: otimização topológica da peça escolhida; primeiras gerações]",
-    "[A CONFIRMAR: o que fez cada elemento da equipa]"
+    "Nuno: rover completo no Simscape, com a suspensão do M1, assente num recorte real de 30 × 30 m. O diferencial liga os dois lados.",
+    "Rafael: na suspensão, o modelo 2D ficou validado. As variáveis passaram a ser independentes e a distância entre eixos ficou fixa. Em vez de tudo ao mesmo tempo, resolvemos um objetivo de cada vez, de A1 (só a secção) a A4 (frente de Pareto massa-rigidez), com o fminsearch e penalização. No chassis, as barras do BeeGraphy passaram para um pórtico 3D em MATLAB e a caixa ficou em voxels, pronta para o top3d."
   ],
   "etiqueta": null,
   "apresentacao": false,
-  "slot": {
-    "kind": "image",
-    "file": "media/m2/semana_11.webp",
-    "desc": "Imagem, GIF ou captura da semana 11: otimização topológica. Pode ser CAD, esboço, simulação ou foto de trabalho.",
-    "size": "1600×900",
-    "alt": "Trabalho da equipa na semana 11: otimização topológica."
-  }
+  "galeria": [
+    {
+      "file": "media/m2/semana11/slide_01.webp",
+      "alt": "O rover no terreno de Jezero, em Simscape — slide 1 de 1."
+    }
+  ]
 }

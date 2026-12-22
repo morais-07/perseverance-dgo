@@ -2,19 +2,35 @@
   "semana": 10,
   "data": "19 nov",
   "fase": "M2",
-  "titulo": "Otimização estrutural",
+  "titulo": "De onde vêm as cargas",
   "tema": "Otimização estrutural em engenharia.",
   "texto": [
-    "[A CONFIRMAR: otimização dimensional, de forma ou paramétrica; resultados]",
-    "[A CONFIRMAR: o que fez cada elemento da equipa]"
+    "Nuno: decisão de medir as cargas num modelo dinâmico em Simscape Multibody, sobre o relevo real de Jezero. Primeiro ensaio com otimização: o NSGA-II no joelho traseiro.",
+    "David: o objetivo é reduzir a massa da suspensão com o Design Generativo do Fusion, com FS > 2, em Al 7075 e Ti-6Al-4V, e comparar a maquinagem com o fabrico aditivo.",
+    "Rafael: workflow em MATLAB para a suspensão e para o chassis, com duas formulações: forma e dimensional (massa e deslocamento) e topologia (top3d)."
   ],
-  "etiqueta": null,
+  "etiqueta": "Decisão",
   "apresentacao": false,
-  "slot": {
-    "kind": "image",
-    "file": "media/m2/semana_10.webp",
-    "desc": "Imagem, GIF ou captura da semana 10: otimização estrutural. Pode ser CAD, esboço, simulação ou foto de trabalho.",
-    "size": "1600×900",
-    "alt": "Trabalho da equipa na semana 10: otimização estrutural."
-  }
+  "galeria": [
+    {
+      "file": "media/m2/semana10/slide_01.webp",
+      "alt": "Formulação da otimização da suspensão e do joelho — slide 1 de 1."
+    },
+    {
+      "file": "media/m2/semanas/s10_3_fusion_generativo.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s10_4_rafael_workflow.webp",
+      "alt": "Workflow do Rafael para a suspensão e o chassis."
+    },
+    {
+      "file": "media/m2/semanas/s10_5_rafael_formulacoes.webp",
+      "alt": "As duas formulações: forma e dimensional, e topologia."
+    },
+    {
+      "file": "media/m2/semanas/s10_6_rafael_esquema.webp",
+      "alt": "Esquema da suspensão com as variáveis da formulação."
+    }
+  ]
 }

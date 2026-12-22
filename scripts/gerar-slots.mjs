@@ -27,14 +27,16 @@ for (const f of readdirSync(join(C, 'semanas')).sort()) {
   const w = read(join('semanas', f));
   if ((w.fase === 'M1' && wipM1) || (w.fase === 'M2' && wipM2)) continue;
   add(`Semana ${w.semana} (${w.fase})`, w.slot);
+  if (w.fase === 'M2') (w.galeria || []).forEach((x) => add(`Semana ${w.semana} (M2)`, x));
 }
 
-// M2 completo (só se «wip» estiver desligado)
-if (!wipM2) {
-  m2.otimizacao.iteracoes.forEach((g) => add(`M2 · Otimização, geração ${g.gen}`, { kind: 'image', file: g.slotFile, desc: `Geração ${g.gen}: forma obtida e mapa de tensões.`, size: '1600×900' }));
-  add('M2 · Pós-processamento', m2.otimizacao.posProcessamento.slot);
-  m2.renders.slots.forEach((s) => add('M2 · Renders finais', s));
-  add('M2 · Turntable', m2.renders.video);
+// M2: figuras de cada secção
+for (const s of m2.seccoes) {
+  const blocos = [s, ...(s.partes || []).flatMap((q) => q.itens)];
+  for (const p of blocos) [p.capa, p.formula, p.lado, ...(p.figuras?.itens || []), ...(p.figuras2?.itens || []), ...(p.detalhe || [])].forEach((f) => f && add(`M2 · ${s.rotulo}`, { file: f.file, desc: f.alt.replace(/\*|_\{|\}/g, '') }));
+  for (const b of s.relato ? [...s.relato.abertura, ...s.relato.partes.flatMap((q) => q.blocos), ...s.relato.fecho] : []) (b.imagens || []).forEach((i) => add(`M2 · ${s.rotulo}`, { file: i.file, desc: i.alt }));
+  (s.duas?.imagens || []).forEach((i) => add(`M2 · ${s.rotulo}`, { file: i.file, desc: i.alt }));
+  if (s.video) add(`M2 · ${s.rotulo}`, { kind: 'video', file: s.video.file, desc: s.video.alt });
 }
 
 // Equipa

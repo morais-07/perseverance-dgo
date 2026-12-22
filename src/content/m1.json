@@ -663,7 +663,7 @@
       }
     },
     "conclusoes": {
-      "titulo": "Conclusões e próxima fase",
+      "titulo": "Conclusões",
       "resumo": "O mesmo rover pode ter uma suspensão até 51 % mais leve num corpo de baixa gravidade. Onde a gravidade e a temperatura são altas (Vénus), a peça tem de ficar mais pesada do que a original.",
       "itens": [
         [
@@ -698,7 +698,7 @@
         "As falhas de simulação do Intact contam como chumbo, por isso algumas variantes podem ter sido rejeitadas sem razão física.",
         "A licença do Intact ficou suspensa a meio (04/11) e foi preciso reativá-la."
       ],
-      "proximo": "Ver o plano do M2"
+      "proximo": "Ver a otimização no M2"
     }
   },
   "transferencias": {

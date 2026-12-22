@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { buildRover, createStage, loadRoverModel, onModelProgress, SUBS } from '../lib/rover.js';
+import { buildRover, createStage, loadRoverModel, MODELO_INICIO, onModelProgress, SUBS } from '../lib/rover.js';
 import { hasWebGL, reducedMotion } from '../lib/util.js';
 import { onLeave } from '../lib/lifecycle.js';
 
@@ -63,7 +63,7 @@ export async function initHero(hero) {
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: hero, start: 'top top', end: '+=260%', scrub: 0.9, pin: true, anticipatePin: 1 },
     });
-    tl.to(hs, { rot: 0.55 + Math.PI * 1.9, duration: 1 }, 0)
+    tl.to(hs, { rot: 0.55 + Math.PI * 2.1, duration: 1 }, 0)
       .to(hs, { dist: 7.2, elev: 0.22, duration: 0.5, ease: 'power1.inOut' }, 0)
       .to(hs, { shiftX: 0, duration: 0.55, ease: 'power2.inOut' }, 0.2)
       .to(hs, { ex: 1, duration: 0.4, ease: 'power2.inOut' }, 0.58)
@@ -81,11 +81,11 @@ export async function initHero(hero) {
     dizer(txt);
   };
 
-  const pararProgresso = onModelProgress((p) => dizer(p < 1 ? `A carregar o modelo 3D… ${Math.round(p * 100)} %` : ''));
+  const pararProgresso = onModelProgress((p) => dizer(p < 1 ? `A carregar o modelo 3D… ${Math.round(p * 100)} %` : ''), MODELO_INICIO);
   onLeave(pararProgresso);
   let model;
   try {
-    model = await loadRoverModel();
+    model = await loadRoverModel(MODELO_INICIO);
   } catch (err) {
     console.warn('[hero] modelo 3D indisponível — a manter a imagem estática', err);
     pararProgresso();
@@ -117,10 +117,10 @@ export async function initHero(hero) {
   });
 
   // etiquetas dos subsistemas (aparecem na vista explodida)
-  const labels = SUBS.map((s) => {
+  const labels = SUBS.filter((s) => rover.hasNodes(s.id)).map((s) => {
     const el = document.createElement('div');
     el.className = 'hero-label';
-    el.innerHTML = `<b>${String(s.n).padStart(2, '0')}</b>${s.nome}`;
+    el.innerHTML = `<span><b>${String(s.n).padStart(2, '0')}</b>${s.nome}</span>`;
     labelsHost.appendChild(el);
     return { id: s.id, el };
   });

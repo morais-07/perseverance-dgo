@@ -1,10 +1,10 @@
 {
-  "titulo": "Quem constrói o rover",
+  "titulo": "Quem construiu o rover",
   "texto": "Três pessoas, cinco subsistemas e um semestre.",
   "membros": [
     {
       "nome": "David Coelho",
-      "funcao": "Modelação",
+      "funcao": "Modelação e otimização",
       "mec": "102612",
       "email": "david.coelho@ua.pt",
       "subsistemas": [
@@ -21,7 +21,7 @@
     },
     {
       "nome": "Nuno Mourinha",
-      "funcao": "Modelação",
+      "funcao": "Modelação e otimização",
       "mec": "119610",
       "email": "nuno.mourinha@ua.pt",
       "subsistemas": [
@@ -37,7 +37,7 @@
     },
     {
       "nome": "Rafael Morais",
-      "funcao": "Modelação e website",
+      "funcao": "Modelação, otimização e website",
       "mec": "112731",
       "email": "rafaelbarretomorais@ua.pt",
       "subsistemas": [
@@ -55,7 +55,7 @@
     }
   ],
   "matrizTitulo": "Matriz de contribuições",
-  "matrizNota": "● responsável. Cada elemento modelou sozinho os seus subsistemas.",
+  "matrizNota": "● responsável. No M0 e no M1, cada elemento trabalhou nos seus subsistemas. No M2, cada um otimizou a suspensão à sua maneira e o Rafael otimizou também o chassis.",
   "matrizColunas": [
     "Mastro (câmara)",
     "Chassis",
@@ -65,13 +65,19 @@
     "Website",
     "M1 · braço",
     "M1 · chassis",
-    "M1 · suspensão por planeta"
+    "M1 · suspensão por planeta",
+    "M2 · suspensão",
+    "M2 · chassis",
+    "M2 · modelo dinâmico e cargas"
   ],
   "matriz": [
     [
       "",
       "",
       "●",
+      "●",
+      "",
+      "",
       "●",
       "",
       "",
@@ -88,6 +94,9 @@
       "",
       "",
       "",
+      "●",
+      "●",
+      "",
       "●"
     ],
     [
@@ -98,6 +107,9 @@
       "",
       "●",
       "",
+      "●",
+      "",
+      "●",
       "●",
       ""
     ]

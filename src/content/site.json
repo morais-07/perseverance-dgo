@@ -7,8 +7,8 @@
   "ano": "2026/27",
   "docentes": "Docentes: João Dias-de-Oliveira (regente) e António Gil d'Orey Andrade Campos",
   "botoes": {
-    "explorar": "Explorar o modelo 3D",
-    "descarregar": "Descarregar CAD"
+    "explorar": "Ver o rover final",
+    "descarregar": "Descarregar o CAD do M0"
   },
   "nav": [
     {
@@ -52,6 +52,11 @@
       "id": "m2",
       "rota": "/m2",
       "rotulo": "M2"
+    },
+    {
+      "id": "balanco",
+      "rota": "/balanco",
+      "rotulo": "Balanço"
     }
   ],
   "telemetria": {
@@ -74,7 +79,7 @@
   },
   "sobre": {
     "rotulo": "Sobre este projeto",
-    "texto": "Este website é o relatório do nosso projeto de grupo na unidade curricular **Design Generativo e Otimização** (Mestrado em Engenharia Aeroespacial, Universidade de Aveiro). Vamos modelar em CAD o rover Perseverance, da NASA, parametrizar o chassis, a suspensão e as rodas, e otimizar a suspensão. Aqui contamos, semana a semana, como lá chegámos.",
+    "texto": "Este website é o relatório do nosso projeto de grupo na unidade curricular **Design Generativo e Otimização** (Mestrado em Engenharia Aeroespacial, Universidade de Aveiro). Modelámos em CAD o rover Perseverance, da NASA, parametrizámos o braço, o chassis, a suspensão e as rodas, e otimizámos a suspensão e o chassis. Aqui contamos, semana a semana, como lá chegámos.",
     "uc": "UC 43449 · Design Generativo e Otimização"
   },
   "inicio": {
@@ -93,7 +98,7 @@
         "rota": "/projeto",
         "codigo": "02",
         "titulo": "O nosso projeto",
-        "texto": "O que queremos fazer, como contamos o semestre e porque escolhemos o Perseverance."
+        "texto": "O que quisemos fazer, como contamos o semestre e porque escolhemos o Perseverance."
       },
       {
         "rota": "/m0",
@@ -106,19 +111,25 @@
         "rota": "/m1",
         "codigo": "M1",
         "titulo": "Parametrização",
-        "texto": "Parametrizar a suspensão e escolher a próxima viagem do rover.",
+        "texto": "O braço, o chassis e a suspensão adaptados a sete destinos. Escolhe a próxima viagem do rover.",
         "estado": "m1"
       },
       {
         "rota": "/m2",
         "codigo": "M2",
         "titulo": "Otimização",
-        "texto": "Otimizar a suspensão com design generativo.",
+        "texto": "Otimização da suspensão e do chassis.",
         "estado": "m2"
       },
       {
-        "rota": "/equipa",
+        "rota": "/balanco",
         "codigo": "03",
+        "titulo": "Balanço",
+        "texto": "O que mudou do M0 ao M2, o que aprendemos e o que ficou por fazer."
+      },
+      {
+        "rota": "/equipa",
+        "codigo": "04",
         "titulo": "Equipa",
         "texto": "Quem somos e quem fez o quê."
       }
@@ -138,7 +149,33 @@
     "m0": "M0 · Modelação e montagem",
     "m1": "M1 · Parametrização",
     "m2": "M2 · Otimização",
+    "balanco": "Balanço do projeto",
     "equipa": "Equipa"
   },
-  "modeloRotulo": "Modelo da equipa · DGO"
+  "modeloRotulo": "Modelo da equipa · DGO",
+  "modeloInicio": "Rover final · M2",
+  "resultados": {
+    "imagem": {
+      "file": "media/m2/rover_marte.webp",
+      "alt": "Render do rover final em Marte, com o chassis em tubos."
+    },
+    "rota": "/m2",
+    "numeros": [
+      {
+        "valor": "7",
+        "unidade": "",
+        "rotulo": "destinos no M1, de Mercúrio a Titã"
+      },
+      {
+        "valor": "−31",
+        "unidade": "%",
+        "rotulo": "massa da suspensão do Rafael, no M2"
+      },
+      {
+        "valor": "89,8",
+        "unidade": "kg",
+        "rotulo": "chassis em tubos, no M2"
+      }
+    ]
+  }
 }

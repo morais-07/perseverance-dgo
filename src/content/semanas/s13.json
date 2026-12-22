@@ -2,19 +2,47 @@
   "semana": 13,
   "data": "10 dez",
   "fase": "M2",
-  "titulo": "Pós-processamento de soluções",
+  "titulo": "Darwin em Marte",
   "tema": "Pós-processamento de soluções.",
   "texto": [
-    "[A CONFIRMAR: da malha otimizada a geometria CAD fabricável]",
-    "[A CONFIRMAR: o que fez cada elemento da equipa]"
+    "Nuno: nova direção, um algoritmo evolutivo próprio a correr sobre o modelo dinâmico. As 7 peças passam a nascer de 43 genes e ficam prontas 50 missões em Marte.",
+    "David: testou duas novas geometrias de referência. A de grande volume deu fatores de segurança entre 30 e 160, e a de volume mínimo entre 0,5 e 2,4.",
+    "Rafael: as cargas passaram a ser os 16 casos de carga do Simscape do Nuno. As barras chegaram ao valor final (49,5 → 13,9 kg). Os joelhos foram refeitos com zonas fixas (verde) e zonas a otimizar (amarelo), em malha de 6 mm. No chassis por topologia, 15 % do volume deu a primeira peça praticamente inteira (215 kg). A 12/12 simplificámos: os mesmos apoios nos dois chassis e medidas comerciais no chassis de barras (75,3 kg de barras)."
   ],
-  "etiqueta": null,
+  "etiqueta": "Decisão",
   "apresentacao": false,
-  "slot": {
-    "kind": "image",
-    "file": "media/m2/semana_13.webp",
-    "desc": "Imagem, GIF ou captura da semana 13: pós-processamento de soluções. Pode ser CAD, esboço, simulação ou foto de trabalho.",
-    "size": "1600×900",
-    "alt": "Trabalho da equipa na semana 13: pós-processamento de soluções."
-  }
+  "galeria": [
+    {
+      "file": "media/m2/semana13/slide_01.webp",
+      "alt": "Darwin em Marte e banco de 50 missões — slide 1 de 2."
+    },
+    {
+      "file": "media/m2/semana13/slide_02.webp",
+      "alt": "Darwin em Marte e banco de 50 missões — slide 2 de 2."
+    },
+    {
+      "file": "media/m2/semanas/s13_1_fusion_setup.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s13_2_fusion_resultados.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s13_3_rafael_barras.webp",
+      "alt": "Barras da suspensão: M0 e ótimo."
+    },
+    {
+      "file": "media/m2/semanas/s13_4_rafael_joelhos.webp",
+      "alt": "Joelhos com zonas fixas (verde) e zonas a otimizar (amarelo)."
+    },
+    {
+      "file": "media/m2/semanas/s13_5_rafael_beegraphy.webp",
+      "alt": "Chassis do BeeGraphy: modelo de barras e reconstrução."
+    },
+    {
+      "file": "media/m2/semanas/s13_6_rafael_top3d.webp",
+      "alt": "Chassis no top3d com 15 % e 20 % do volume."
+    }
+  ]
 }

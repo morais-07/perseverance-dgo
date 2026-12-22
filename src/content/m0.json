@@ -2,7 +2,7 @@
   "codigo": "M0",
   "titulo": "Modelação e montagem do rover",
   "periodo": "17 set — 8 out 2026 · peso 20 %",
-  "intro": "No M0 modelamos tudo e montamos o rover completo, para preparar a fase seguinte, a parametrização. A montagem completa fica no final desta fase. Detalhes ou peças em falta ainda podem ser modelados no M1 e no M2.",
+  "intro": "No M0 modelámos tudo e montámos o rover completo, para preparar a fase seguinte, a parametrização. A montagem completa está no final desta fase.",
   "semanasTitulo": "M0 · semana a semana",
   "estrategiaTitulo": "Estratégia de modelação e engenharia inversa",
   "montagemTitulo": "A montagem completa",
@@ -75,7 +75,7 @@
   },
   "estrategia": {
     "intro": [
-      "O rover foi dividido em subsistemas e cada elemento do grupo modelou os seus. Modelamos com sólidos (extrusões e cortes), sem recorrer a superfícies: demorava muito e não se justificava.",
+      "O rover foi dividido em subsistemas e cada elemento do grupo modelou os seus. Modelámos com sólidos (extrusões e cortes), sem recorrer a superfícies: demorava muito e não se justificava.",
       "Partimos de uma malha (mesh) do rover como referência: é a engenharia inversa, o levantamento de forma. Como cada pessoa seguiu o mesmo método em todas as suas peças, descrevemo-lo aqui uma só vez, e cada parte indica o método usado."
     ],
     "metodos": [
@@ -136,10 +136,10 @@
     ]
   },
   "generativo": {
-    "titulo": "Próximo passo: um rover para cada planeta",
-    "credito": "Cada elemento continua no seu subsistema: David Coelho no braço, Rafael Morais no chassis e Nuno Mourinha na suspensão e nas rodas.",
-    "intro": "Com o rover modelado e montado, o M1 passa à parametrização. Em vez de trabalhar só para Marte, vamos perguntar como teria de ser o rover se fosse para outro planeta ou lua, e adaptar cada subsistema às condições de cada destino.",
-    "pilaresTitulo": "O que vamos fazer",
+    "titulo": "O passo seguinte: um rover para cada planeta",
+    "credito": "Cada elemento continuou no seu subsistema: David Coelho no braço, Rafael Morais no chassis e Nuno Mourinha na suspensão e nas rodas.",
+    "intro": "Com o rover modelado e montado, o M1 passou à parametrização. Em vez de trabalhar só para Marte, perguntámos como teria de ser o rover se fosse para outro planeta ou lua, e adaptámos cada subsistema às condições de cada destino.",
+    "pilaresTitulo": "O que fizemos no M1",
     "pilares": [
       {
         "titulo": "Os destinos",
@@ -163,20 +163,16 @@
       }
     ],
     "reestruturacaoTitulo": "Reestruturação do fluxo",
-    "reestruturacao": "Na sequência do feedback técnico, decidimos deixar a otimização para o M2. Primeiro parametrizamos o modelo no M1, para justificar cada parâmetro antes de o otimizar.",
-    "proximosTitulo": "Depois da parametrização (M2)",
+    "reestruturacao": "Na sequência do feedback técnico, decidimos deixar a otimização para o M2. Primeiro parametrizámos o modelo no M1, para justificar cada parâmetro antes de o otimizar.",
+    "proximosTitulo": "E depois, no M2",
     "proximos": [
       {
-        "titulo": "Otimização multiobjetivo",
-        "texto": "Partir das variantes do M1 e otimizar a massa, o fator de segurança e o fabrico ao mesmo tempo."
+        "titulo": "Suspensão otimizada",
+        "texto": "Voltámos a Marte e cada um de nós otimizou a suspensão à sua maneira."
       },
       {
-        "titulo": "Otimização topológica 3D",
-        "texto": "Aplicar a otimização topológica às mesmas zonas de projeto, com as cargas de cada planeta, e comparar com as variantes do M1."
-      },
-      {
-        "titulo": "Fabrico e reticulados",
-        "texto": "Ter em conta as restrições de fabrico e introduzir estruturas reticuladas para reduzir ainda mais o peso."
+        "titulo": "Chassis otimizado",
+        "texto": "Dois caminhos com as mesmas cargas: um chassis de barras e outro por topologia, interpretado em tubos."
       }
     ]
   }

@@ -6,10 +6,13 @@ import porque from './content/porque.json';
 import m0 from './content/m0.json';
 import m1 from './content/m1.json';
 import m2 from './content/m2.json';
+import m2s from './content/m2_suspensao.json';
+import m2Aval from './content/m2_avaliacoes.json';
 import equipa from './content/equipa.json';
 import partes from './content/partes.json';
 import ia from './content/ia.json';
 import subs from './content/subsistemas.json';
+import balanco from './content/balanco.json';
 import destinos from './content/destinos.json';
 import { esc, tbc, slot, icon, asset, fmt } from './lib/util.js';
 
@@ -25,6 +28,17 @@ const sectionHead = (id, eyebrow, title, lead = '') => `
     <h2 id="${id}-t">${esc(title)}</h2>
     ${lead ? `<p class="lead">${tbc(lead)}</p>` : ''}
   </header>`;
+
+/** Texto com **negrito**, *variável* em itálico e índice_{descritivo}. */
+const rico = (t) =>
+  esc(t)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>')
+    .replace(/_\{(.+?)\}/g, '<sub>$1</sub>');
+/** O mesmo texto sem marcação, para `alt` e etiquetas. */
+const simples = (t) => String(t).replace(/\*/g, '').replace(/_\{(.+?)\}/g, '$1');
+/** O que ainda falta: fica só no código da página. */
+const falta = (t) => (t ? `<!-- FALTA: ${esc(t)} -->` : '');
 
 const titleblock = (code, folha) => `
   <div class="titleblock" aria-hidden="true"><span>DOC</span><span>${esc(code)}</span><span>FOLHA</span><span>${esc(folha)}</span><span>REV</span><span>A</span></div>`;
@@ -51,18 +65,18 @@ export function renderHero() {
   return `
     <div class="hero-pin">
       <div class="hero-grid" aria-hidden="true"></div>
-      <img class="hero-fallback" src="./media/m0/render_rover.webp" alt="Render do rover Perseverance modelado pela equipa." width="1200" height="800" fetchpriority="high" />
+      <img class="hero-fallback" src="./media/m2/rover_final.webp" alt="Render do rover final da equipa, com a suspensão e o chassis otimizados." width="1600" height="900" fetchpriority="high" />
       <canvas aria-hidden="true"></canvas>
       <div class="hero-labels" aria-hidden="true"></div>
-      <div class="hero-corner tl" aria-hidden="true">PRV-000 · ESC 1:20 · FOLHA 1/7</div>
-      <div class="hero-corner tr" aria-hidden="true">${esc(site.modeloRotulo.toUpperCase())}</div>
+      <div class="hero-corner tl" aria-hidden="true">PRV-000 · ESC 1:20 · FOLHA 1/8</div>
+      <div class="hero-corner tr" aria-hidden="true">${esc(site.modeloInicio.toUpperCase())}</div>
       <div class="hero-copy">
         <h1><span>${esc(site.titulo)}</span><span>${esc(site.tituloLinha2)}</span></h1>
         <p class="sub">${esc(site.subtitulo)}</p>
         <p class="meta"><span>${esc(site.curso)}</span><span>${esc(site.instituicao)}</span><span>${esc(site.ano)}</span></p>
       </div>
       <div class="hero-actions">
-        <a class="btn" href="#/m0/montagem/viewer-bloco">${esc(site.botoes.explorar)}</a>
+        <a class="btn" href="#/m2">${esc(site.botoes.explorar)}</a>
         ${downloadButton('ghost')}
       </div>
       <div class="hero-tele" aria-hidden="true">
@@ -89,10 +103,17 @@ export function downloadButton(variant = '') {
 const bold = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 export function renderSobre() {
   const o = site.sobre;
-  return `<div class="wrap sobre">
-    <p class="eyebrow rv">${esc(o.rotulo)}</p>
-    <p class="sobre-txt rv">${bold(o.texto)}</p>
-    <p class="sobre-uc rv mono">${esc(o.uc)}</p>
+  const r = site.resultados;
+  return `<div class="wrap">
+    <div class="sobre-duas">
+      <div class="sobre">
+        <p class="eyebrow rv">${esc(o.rotulo)}</p>
+        <p class="sobre-txt rv">${bold(o.texto)}</p>
+        <p class="sobre-uc rv mono">${esc(o.uc)}</p>
+      </div>
+      <a class="sobre-img rv" href="#${r.rota}" aria-label="Ver o rover final no M2"><img src="${asset(r.imagem.file)}" alt="${esc(r.imagem.alt)}" width="1920" height="1080" loading="lazy" /></a>
+    </div>
+    <div class="m2-numeros m2-numeros-3 rv">${figs(r.numeros)}</div>
   </div>`;
 }
 
@@ -100,7 +121,7 @@ export function renderSobre() {
 export function renderHistoria() {
   const h = historia;
   return `<div class="wrap">
-    ${titleblock('PRV-HIS-002', '2/7')}
+    ${titleblock('PRV-HIS-002', '2/8')}
     ${sectionHead('historia', 'História e contexto', h.titulo, h.intro)}
     <h3 class="rv">${esc(h.timelineTitulo)}</h3>
     <div class="tl rv" data-tl>
@@ -147,7 +168,7 @@ export const historiaNumbers = historia.numeros;
 export function renderObjetivo() {
   const o = objetivo;
   return `<div class="wrap">
-    ${titleblock('PRV-PRJ-003', '3/7')}
+    ${titleblock('PRV-PRJ-003', '3/8')}
     ${msHead('objetivo', { codigo: site.inicio.cartoes.find((c) => c.rota === '/projeto').codigo, titulo: o.titulo, intro: o.texto }, 'Objetivo')}
     <div class="obj-grid">
       ${o.cartoes.map((c) => `<article class="obj rv"><span class="code">${esc(c.codigo)} · ${esc(c.fase)}</span><h3>${esc(c.titulo)}</h3><p>${esc(c.texto)}</p>
@@ -159,12 +180,12 @@ export function renderObjetivo() {
 /* ───────── O Nosso Projeto ───────── */
 export function renderProjetoIntro() {
   return `<div class="wrap">
-    ${sectionHead('projeto', 'O nosso projeto', 'Uma história em quatro atos', 'Do problema ao resultado: a escolha do rover, a modelação e montagem, a parametrização e a otimização da suspensão. É assim que contamos o semestre.')}
+    ${sectionHead('projeto', 'O nosso projeto', 'Uma história em quatro atos', 'Do problema ao resultado: a escolha do rover, a modelação e montagem, a parametrização e a otimização da suspensão e do chassis. É assim que contamos o semestre.')}
     <div class="arc rv">
       <a href="#/projeto/porque"><span class="k">ATO I</span><span class="h">O problema</span><span class="p">Porquê o Perseverance?</span></a>
       <a href="#/m0"><span class="k">ATO II</span><span class="h">Modelação e montagem</span><span class="p">M0 · modelar tudo e montar o rover</span></a>
       <a href="#/m1"><span class="k">ATO III</span><span class="h">Parametrização</span><span class="p">M1 · estratégias computacionais</span></a>
-      <a href="#/m2"><span class="k">ATO IV</span><span class="h">Otimização</span><span class="p">M2 · otimizar a suspensão</span></a>
+      <a href="#/m2"><span class="k">ATO IV</span><span class="h">Otimização</span><span class="p">M2 · otimizar a suspensão e o chassis</span></a>
     </div>
   </div>`;
 }
@@ -193,7 +214,7 @@ export function renderPorque() {
 
 /* semanas */
 const galeria = (w) => `<div class="gal" role="group" aria-label="Slides da apresentação (${w.galeria.length})">${w.galeria
-  .map((g, i) => `<button type="button" class="gal-t" data-gal="semana-${w.semana}" data-full="${esc(g.file)}" data-alt="${esc(g.alt)}" aria-label="Ampliar slide ${i + 1}: ${esc(g.alt)}"><img src="${asset(g.file.replace('.webp', '_t.webp'))}" alt="" loading="lazy" decoding="async" width="480" height="270" /><span>${i + 1}</span></button>`)
+  .map((g, i) => `<button type="button" class="gal-t" data-gal="semana-${w.semana}" data-full="${esc(g.file)}" data-alt="${esc(g.alt)}" aria-label="Ampliar slide ${i + 1}: ${esc(g.alt)}"><img src="${asset(g.file.replace('.webp', '_t.webp'))}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="480" height="270" /><span>${i + 1}</span></button>`)
   .join('')}</div>`;
 
 function weekHtml(w) {
@@ -204,10 +225,10 @@ function weekHtml(w) {
       <div class="wk-top"><b>SEMANA ${String(w.semana).padStart(2, '0')}</b><span class="dt">${esc(w.data)} · ${esc(w.fase)}</span>${tag}${apres}</div>
       <h4>${esc(w.titulo)}</h4>
       <p class="tema">Tema da aula: ${esc(w.tema)}</p>
-      ${w.texto.map((t) => `<p>${tbc(t)}</p>`).join('')}
-      ${w.ligacao ? `<p class="ext-link"><a href="${asset(w.ligacao.ficheiro)}" target="_blank" rel="noopener noreferrer">${esc(w.ligacao.rotulo)}</a></p>` : ''}
+      ${w.texto.map((t) => `<p>${tbc(t)}</p>`).join('')}${falta(w.falta)}
+      ${(w.ligacoes || [w.ligacao]).filter(Boolean).map((l) => `<p class="ext-link"><a href="${asset(l.ficheiro)}" target="_blank" rel="noopener noreferrer">${esc(l.rotulo)}</a></p>`).join('')}
     </div>
-    ${w.galeria ? galeria(w) : w.slot ? slot(w.slot) : '<div class="noslide">Sem slide nesta semana</div>'}
+    ${w.galeria ? galeria(w) : w.slot ? slot(w.slot) : `<div class="noslide">${esc(w.semSlide || 'Sem slide nesta semana')}</div>`}
   </article>`;
 }
 const weeksOf = (fase) => `<div class="weeks">${semanas.filter((w) => w.fase === fase).map(weekHtml).join('')}</div>`;
@@ -242,7 +263,7 @@ const metodoCard = (mt) => `<article class="metodo rv" id="metodo-${esc(mt.id)}"
   <p class="mt-van">${esc(mt.vantagem)}</p>
 </article>`;
 
-export const m0Head = () => `${titleblock('PRV-M00-004', '4/7')}${msHead('m0', m0, 'Ato II — modelação e montagem')}`;
+export const m0Head = () => `${titleblock('PRV-M00-004', '4/8')}${msHead('m0', m0, 'Ato II — modelação e montagem')}`;
 
 export const m0Semanas = () => `<div class="block"><h3 class="rv">${esc(m0.semanasTitulo)}</h3>${weeksOf('M0')}</div>`;
 
@@ -299,18 +320,10 @@ export function weekRoute(n) {
 }
 
 /* M1 */
-const wipBlock = (d) => `
-  <div class="wip rv">
-    <span class="wip-badge">${esc(d.wip.estado)}</span>
-    <p>${esc(d.wip.texto)}</p>
-    <h3>${esc(d.wip.titulo)}</h3>
-    <ul class="wip-list">${d.wip.planeado.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  </div>`;
-
-export const m1Head = () => `${titleblock('PRV-M01-005', '5/7')}${msHead('m1', m1, 'Ato III — parametrização')}`;
+export const m1Head = () => `${titleblock('PRV-M01-005', '5/8')}${msHead('m1', m1, 'Ato III — parametrização')}`;
 
 /** Caixa «Decisão e porquê», para mostrar as escolhas da equipa. */
-const decisaoBox = (d) => `<aside class="m1-decisao"><h5>${esc(m1.suspensao.decisaoTitulo)}${d.data ? ` <span class="mono">${esc(d.data)}</span>` : ''}</h5><p>${esc(d.texto)}</p></aside>`;
+const decisaoBox = (d) => `<aside class="m1-decisao"><h5>${esc(m1.suspensao.decisaoTitulo)}${d.data ? ` <span class="mono">${esc(d.data)}</span>` : ''}</h5>${[].concat(d.texto).map((t) => `<p>${rico(t)}</p>`).join('')}</aside>`;
 
 /** Botões de download ou de ligação de uma secção. Sem `destino`, ficam desativados e avisam que ainda não estão disponíveis. */
 function botoes(lista) {
@@ -327,8 +340,8 @@ function botoes(lista) {
 
 /** Figura que se pode ampliar (usa a mesma caixa de luz das galerias). */
 const fig = (grupo, file, alt, legenda = '') => `<figure class="m1-fig rv">
-    <button type="button" class="gal-t" data-gal="${grupo}" data-full="${esc(file)}" data-alt="${esc(alt)}" aria-label="Ampliar: ${esc(alt)}"><img src="${asset(file)}" alt="" loading="lazy" decoding="async" /></button>
-    ${legenda ? `<figcaption>${esc(legenda)}</figcaption>` : ''}
+    <button type="button" class="gal-t" data-gal="${grupo}" data-full="${esc(file)}" data-alt="${esc(simples(alt))}" aria-label="Ampliar: ${esc(simples(alt))}"><img src="${asset(file)}" alt="${esc(simples(alt))}" loading="lazy" decoding="async" /></button>
+    ${legenda ? `<figcaption>${rico(legenda)}</figcaption>` : ''}
   </figure>`;
 
 export function m1Estrategia() {
@@ -350,7 +363,7 @@ const lista = (x) => `<ul>${x.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 const imgLeg = (i) => `<figure class="m1-slot rv">${slot(i)}<figcaption>${cod(i.legenda)}</figcaption></figure>`;
 const tabela = (legenda, colunas, linhas) => `<div class="table-wrap"><table>
     <caption class="sr">${esc(legenda)}</caption>
-    <thead><tr>${colunas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+    <thead><tr>${colunas.map((c) => `<th scope="col">${rico(c)}</th>`).join('')}</tr></thead>
     <tbody>${linhas.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>
   </table></div>`;
 const subt = (t) => `<h4 class="m1-lista-t m1-sep-p">${esc(t)}</h4>`;
@@ -624,39 +637,154 @@ export function renderViagem() {
 }
 
 /* M2 */
-export const m2Head = () => `${titleblock('PRV-M02-006', '6/7')}${msHead('m2', m2, 'Ato IV — otimização')}`;
+export const m2Head = () => `${titleblock('PRV-M02-006', '6/8')}${msHead('m2', m2, 'Ato IV — otimização')}${botoes(m2.transferencias)}`;
 
-export function m2Corpo() {
-  const d = m2;
-  const o = d.otimizacao;
-  if (d.wip?.ativo) return wipBlock(d);
-  return `<div class="block"><h3 class="rv">M2 · semana a semana</h3>${weeksOf('M2')}</div>
-    <div class="block"><h3 class="rv">${esc(o.titulo)}</h3>
-      <p class="rv"><strong>Peça em estudo:</strong> ${tbc(o.pecaCaso)}</p>
-      <div class="opt-grid rv">${o.problema.map((p) => `<div class="opt-cell"><div class="k">${esc(p.rotulo)}</div><p>${tbc(p.valor)}</p></div>`).join('')}</div>
-      <h3 class="rv" style="margin-top:var(--s7)">${esc(o.iteracoesTitulo)}</h3>
-      <div class="gens rv" data-gens>
-        <div><div class="gen-view" data-genview></div>
-          <div class="gen-ctrl"><button class="icon-btn" data-prev aria-label="Geração anterior">${icon.prev}</button>
-            <input type="range" min="1" max="${o.iteracoes.length}" value="1" aria-label="Escolher a geração" />
-            <button class="icon-btn" data-next aria-label="Geração seguinte">${icon.next}</button></div>
-          <p class="note">${esc(o.iteracoesNota)}</p></div>
-        <div class="chart" data-chart></div>
-      </div>
-      <h3 class="rv" style="margin-top:var(--s7)">${esc(o.resultadosTitulo)}</h3>
-      <div class="table-wrap rv"><table class="res-table"><thead><tr><th>Grandeza</th><th>Valor</th><th>Unidade</th></tr></thead>
-        <tbody>${o.resultados.map((r) => `<tr><th scope="row">${esc(r.rotulo)}</th><td>${tbc(r.valor)}</td><td>${esc(r.unidade)}</td></tr>`).join('')}</tbody></table></div>
-      <div class="two-col rv" style="margin-top:var(--s7)"><div><h3>${esc(o.posProcessamento.titulo)}</h3><p>${tbc(o.posProcessamento.texto)}</p></div>${slot(o.posProcessamento.slot)}</div>
-    </div>
-    <div class="block"><h3 class="rv">${esc(d.renders.titulo)}</h3>
-      <div class="render-grid rv"><div class="big">${slot(d.renders.slots[0])}</div>${slot(d.renders.slots[1])}${slot(d.renders.slots[2])}<div class="big">${slot(d.renders.video)}</div></div></div>
-    <div class="block"><h3 class="rv">${esc(d.licoes.titulo)}</h3>
-      <div class="lessons rv">
-        <div class="lesson"><h4>O que correu bem</h4><ul>${d.licoes.correu.map((x) => `<li>${tbc(x)}</li>`).join('')}</ul></div>
-        <div class="lesson"><h4>O que mudaríamos</h4><ul>${d.licoes.mudariamos.map((x) => `<li>${tbc(x)}</li>`).join('')}</ul></div>
-        <div class="lesson"><h4>Próximos passos</h4><ul>${d.licoes.proximos.map((x) => `<li>${tbc(x)}</li>`).join('')}</ul></div>
-      </div></div>`;
+const fluxo = (f) => `${subt(f.titulo)}<ol class="flow" style="list-style:none;padding:0">${f.passos.map(([n, r]) => `<li><span class="n">${esc(n)}</span><span class="r">${esc(r)}</span></li>`).join('')}</ol>`;
+
+const capaM2 = (g, x) => `<div class="m2-capa">${fig(g, x.file, x.alt, x.legenda)}</div>`;
+const videoM2 = (v) => `<figure class="m1-fig rv"><video controls muted playsinline preload="none" poster="${asset(v.poster)}" src="${asset(v.file)}" aria-label="${esc(v.alt)}"></video><figcaption>${rico(v.legenda)}</figcaption></figure>`;
+
+/** Cursor de comparação: duas imagens com a mesma câmara, uma por cima da outra. */
+const comparar = (c) => `<figure class="m1-fig rv"><div class="comparar" data-comparar>
+    <img src="${asset(c.depois.file)}" alt="${esc(c.alt)}" width="1920" height="1080" loading="lazy" />
+    <img class="cmp-antes" src="${asset(c.antes.file)}" alt="" width="1920" height="1080" loading="lazy" />
+    <span class="cmp-r esq mono" aria-hidden="true">${esc(c.antes.rotulo)}</span><span class="cmp-r dir mono" aria-hidden="true">${esc(c.depois.rotulo)}</span>
+    <i class="cmp-linha" aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar ${esc(c.antes.rotulo)} com ${esc(c.depois.rotulo)}" />
+  </div><figcaption>${rico(c.legenda)}</figcaption></figure>`;
+
+const equipaM2 = (e) => `<div class="m1-equipa">${e.map((m) => `<article><h4>${esc(m.parte)}</h4><p class="m1-quem">${esc(m.nome)}</p><p class="m1-ferr">${esc(m.ferramenta)}</p><ul>${m.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>`;
+
+/** Conteúdo de um bloco do M2 (secção ou parte técnica), a partir de m2.json. */
+function m2Bloco(g, x) {
+  const f = (i) => fig(g, i.file, i.alt, i.legenda);
+  const grade = (itens, cols) => (itens.length === 1 ? f(itens[0]) : `<div class="m1-grade ${cols === 2 ? 'm1-grade-det' : 'm1-grade-3'}">${itens.map(f).join('')}</div>`);
+  const figuras = (b) => (b ? `${grade(b.itens, b.cols)}${b.nota ? `<p class="note">${rico(b.nota)}</p>` : ''}` : '');
+  const texto = [
+    x.destaque ? `<p class="m1-destaque">${esc(x.destaque)}</p>` : '',
+    ...(x.texto || []).map((t) => p(rico(t))),
+    x.lista ? `<ul class="m1-marcas">${x.lista.map((t) => `<li>${rico(t)}</li>`).join('')}</ul>` : '',
+  ].join('');
+  const decisao = x.decisao ? decisaoBox({ texto: x.decisao }) : '';
+  const lado = x.lado || x.formula;
+  return `${lado ? `<div class="m1-duas m1-duas-topo"><div>${texto}${decisao}</div>${f(lado)}</div>` : texto}
+    ${x.numeros ? `<div class="m2-numeros">${figs(x.numeros)}</div>` : ''}
+    ${x.video ? `<div class="m1-grade m1-grade-det">${comparar(x.comparar)}${videoM2(x.video)}</div>` : figuras(x.figuras)}
+    ${figuras(x.figuras2)}
+    ${x.tabela ? tabela(x.tabela.legenda, x.tabela.colunas, x.tabela.linhas.map((l) => l.map(rico))) : ''}
+    ${x.nota ? `<p class="note">${rico(x.nota)}</p>` : ''}
+    ${x.equipa ? equipaM2(x.equipa) : ''}
+    ${(x.fluxos || []).map(fluxo).join('')}
+    ${x.limites ? `<div class="m1-limites">${lista(x.limites.itens)}</div>` : ''}
+    ${lado ? '' : decisao}
+    ${x.detalhe ? grade(x.detalhe, x.detalhe.length === 2 ? 2 : 3) : ''}`;
 }
+
+
+/* ───────── M2 · Suspensão evolutiva (Nuno) ───────── */
+const simplesBox = (t) => `<aside class="m2-simples"><h5>${esc(m2s.simplesTitulo)}</h5><p>${esc(t)}</p></aside>`;
+const m2Tabela = (t) => (t ? `<h4 class="m1-lista-t m1-sep-p">${esc(t.titulo)}</h4>${tabela(t.titulo, t.colunas, t.linhas.map((l) => l.map(esc)))}` : '');
+/** Imagem (com ampliação) ou vídeo com legenda e poster. */
+const m2Media = (grupo, x) =>
+  x.kind === 'video'
+    ? `<figure class="m1-fig m2-video rv"><video src="${asset(x.file)}" poster="${asset(x.poster)}" muted loop playsinline controls preload="none" data-auto aria-label="${esc(x.alt)}"></video><figcaption>${esc(x.legenda)}</figcaption></figure>`
+    : fig(grupo, x.file, x.alt, x.legenda);
+
+/** Um passo da suspensão do Nuno: abre com a seta; os pormenores continuam em «Ver detalhe». */
+function passoM2(n, x, { meio = '', aberto = false } = {}) {
+  const [princ, ...resto] = x.media || [];
+  const g = `m2-${x.id}`;
+  const texto = `<p>${esc(x.resumo)}</p>${x.simples ? simplesBox(x.simples) : ''}${x.decisao ? decisaoBox(x.decisao) : ''}`;
+  return `<details class="m2-abre" id="m2-${x.id}"${aberto ? ' open' : ''}><summary>${n} · ${esc(x.titulo)}</summary><div class="m2-dentro">
+    ${princ ? `<div class="m1-duas m1-duas-topo"><div>${texto}</div>${m2Media(g, princ)}</div>` : texto}
+    ${meio}
+    <details class="m1-det"><summary>${esc(m2s.detalheBotao)}</summary>
+      <ul>${x.detalhe.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      ${resto.length ? `<div class="m1-grade m1-grade-det">${resto.map((f) => m2Media(g, f)).join('')}</div>` : ''}
+    </details></div></details>`;
+}
+
+function m2Suspensao(sec) {
+  const s = m2s;
+  const f = s.final;
+  const c = s.conclusoes;
+  const formul = (x) => (x ? `<div class="m2-form"><h5>${esc(x.titulo)}</h5><dl>${x.linhas.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${bold(b)}</dd></div>`).join('')}</dl></div>` : '');
+  const explorador = (x) =>
+    x
+      ? `<div class="m2-explorador" data-explorador><h4 class="m1-lista-t">${esc(x.titulo)}</h4><p>${esc(x.texto)}</p>
+        <div class="m2-chips" role="group" aria-label="Escolher o algoritmo">${Object.entries(m2Aval).map(([k, a]) => `<button type="button" data-alg="${k}" aria-pressed="${k === 'C'}">${esc(a.nome)}</button>`).join('')}</div>
+        <div class="chart" data-grafico></div>
+        <label class="m2-range"><span>Geração</span><input type="range" min="0" max="7" step="1" value="7" aria-label="Geração" /></label>
+        <p class="note" data-info aria-live="polite"></p></div>`
+      : '';
+  const meio = (x) => `${formul(x.formulacao)}${m2Tabela(x.tabela)}${x.notaTabela ? `<p class="note">${esc(x.notaTabela)}</p>` : ''}${explorador(x.explorador)}`;
+  const kg = (x) => `${fmt(x, 2)} kg`;
+  const seletor = `<div class="m2-seletor" data-seletor-peca>
+      <div class="m2-chips" role="group" aria-label="${esc(f.seletorAria)}">${f.pecas.map((p) => `<button type="button" data-peca="${p.id}" aria-pressed="false">${esc(p.nome)}</button>`).join('')}</div>
+      <div class="m1-duas m1-duas-topo"><figure class="m1-susp-fig"><img data-peca-img alt="" width="1600" height="1000" /></figure><div data-peca-txt aria-live="polite"></div></div></div>
+    <div class="m2-comp-bloco"><h4 class="m1-lista-t m1-sep-p">${esc(f.comparadorTitulo)}</h4><p>${esc(f.comparadorTexto)}</p>
+      <div class="m2-comp" data-comparador><img src="${asset('media/m2/suspensao/comparador_depois_M2.webp')}" alt="Suspensão final do M2, com as peças a laranja." width="1600" height="900" loading="lazy" />
+        <img class="m2-antes" src="${asset('media/m2/suspensao/comparador_antes_M1.webp')}" alt="Suspensão de Marte do M1, com as peças a cinzento claro." width="1600" height="900" loading="lazy" />
+        <span class="m2-comp-l">${esc(f.comparadorRotulos[0])}</span><span class="m2-comp-r">${esc(f.comparadorRotulos[1])}</span>
+        <input type="range" min="0" max="100" value="50" aria-label="${esc(f.comparadorTexto)}" /></div></div>
+    ${tabela(f.titulo, f.colunas, [...f.pecas.map((p) => [esc(p.nome), kg(p.massaM1), kg(p.massa), fmt(p.fs50, 2), fmt(p.fs150, 2)]), ['Total por lado', kg(f.total.massaM1), kg(f.total.massa), '', '']])}`;
+  const nP = s.passos.length;
+  return `<div class="block" data-m2-suspensao>${parteHead(s.titulo, s.responsavel, sec.botoes)}
+    <p class="m1-destaque m1-apoio rv">${esc(s.apoio)}</p>
+    <p class="rv">${esc(s.m1m2)} <a href="#/m1/suspensao">${esc(s.m1m2Link)}</a>.</p>
+    ${figs(s.numeros)}
+    <div class="m2-minuto rv"><h4 class="m1-lista-t">${esc(s.minuto.titulo)}</h4><p>${esc(s.minuto.texto)}</p>
+      <ol class="m1-fluxo m2-fluxo">${s.minuto.passos.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
+      <details class="m1-det"><summary>${esc(s.glossarioTitulo)}</summary><dl class="m2-gloss">${s.glossario.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></details></div>
+    <div class="m2-partes">
+      ${s.passos.map((x, i) => passoM2(i + 1, x, { meio: meio(x) })).join('')}
+      ${passoM2(nP + 1, f, { meio: seletor, aberto: true })}
+      ${passoM2(nP + 2, s.fabrico, { meio: meio(s.fabrico) })}
+      ${passoM2(nP + 3, s.revisao, { meio: meio(s.revisao) })}
+      <details class="m2-abre" id="m2-conclusoes"><summary>${nP + 4} · ${esc(c.titulo)}</summary><div class="m2-dentro"><p>${esc(c.resumo)}</p>
+        <ul class="m1-conc">${c.itens.map(([t, x]) => `<li><b>${esc(t)}</b> ${esc(x)}</li>`).join('')}</ul>
+        <div class="m1-limites"><h5>${esc(c.limitesTitulo)}</h5><ul>${c.limites.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></details>
+    </div></div>`;
+}
+
+/* ───────── M2 · Suspensão do David: o texto e as imagens dele, pela ordem original ───────── */
+const relato = (blocos) =>
+  blocos
+    .map((b) =>
+      b.imagens
+        ? `<div class="m2-fotos">${b.imagens.map((i) => `<button type="button" class="gal-t" data-gal="m2-david" data-full="${esc(i.file)}" data-alt="${esc(i.alt)}" aria-label="Ampliar: ${esc(i.alt)}"><img src="${asset(i.file)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" decoding="async" /></button>`).join('')}</div>`
+        : b.itens
+          ? `<ul class="m1-marcas">${b.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
+          : p(esc(b.p)),
+    )
+    .join('');
+const m2Relato = (r) => `<div class="m2-geral">${relato(r.abertura)}</div>
+  <div class="m2-partes">${r.partes.map((q) => `<details class="m2-abre"><summary>${esc(q.titulo)}</summary><div class="m2-dentro">${relato(q.blocos)}</div></details>`).join('')}</div>
+  <div class="m2-geral m2-fecho">${relato(r.fecho)}</div>`;
+
+/** As duas estratégias, lado a lado (texto do Nuno). */
+const m2Duas = (c) => `<div class="m2-duas"><h4 class="m1-lista-t">${esc(c.titulo)}</h4><p>${esc(c.texto)}</p>
+  <div class="m1-duas">${c.imagens.map((i) => fig('m2-comparacao', i.file, i.alt, i.legenda)).join('')}</div>
+  ${tabela(c.titulo, c.colunas, c.linhas.map((l) => l.map(esc)))}<p class="note">${esc(c.nota)}</p><p class="m1-fecho">${esc(c.fecho)}</p></div>`;
+
+/** Uma secção do M2: o geral fica à vista; a parte técnica abre com as setas. */
+function m2Parte(s) {
+  const g = `m2-${s.id}`;
+  return `<div class="block">${falta(s.falta)}
+    ${s.botoes ? parteHead(s.titulo, s.responsavel, s.botoes) : `<header class="m1-parte rv"><h3>${esc(s.titulo)}</h3><p class="m1-quem">${esc(s.responsavel)}</p></header>`}
+    ${s.capa ? capaM2(g, s.capa) : ''}
+    ${s.relato ? m2Relato(s.relato) : `<div class="m2-geral">${m2Bloco(g, s)}</div>`}
+    ${s.duas ? m2Duas(s.duas) : ''}
+    ${(s.partes || [])
+      .map((q) => `<div class="m2-partes"><h4 class="m1-lista-t">${esc(q.titulo)}</h4>${q.itens.map((x) => `<details class="m2-abre"><summary>${esc(x.titulo)}</summary><div class="m2-dentro">${m2Bloco(g, x)}</div></details>`).join('')}</div>`)
+      .join('')}</div>`;
+}
+
+/** Secções da página M2, pela ordem de m2.json, e as semanas no fim. */
+export const m2Secs = [
+  ...m2.seccoes.map((s) => ({ id: s.id, rotulo: s.rotulo, render: () => (s.modulo === 'nuno' ? m2Suspensao(s) : m2Parte(s)) })),
+  { id: 'semanas', rotulo: 'Semana a semana', render: () => `<div class="block"><h3 class="rv">M2 · semana a semana</h3>${weeksOf('M2')}</div>` },
+];
 
 function renderViewer() {
   return `<div class="viewer rv" id="viewer" role="region" aria-label="Visualizador 3D do rover">
@@ -681,11 +809,25 @@ function renderViewer() {
   </div>`;
 }
 
+/* ───────── Balanço ───────── */
+export function renderBalanco() {
+  const b = balanco;
+  return `<div class="wrap">
+    ${titleblock('PRV-BAL-007', '7/8')}
+    ${sectionHead('balanco', 'O nosso projeto', b.titulo, b.texto)}
+    <div class="bal-fases rv">${b.fases
+      .map((f) => `<a href="#${f.rota}"><img src="${asset(f.imagem)}" alt="${esc(f.alt)}" width="1920" height="1080" loading="lazy" /><span class="hc-code mono">${esc(f.codigo)}</span><span class="hc-t">${esc(f.titulo)}</span><span class="hc-p">${esc(f.texto)}</span></a>`)
+      .join('')}</div>
+    ${falta(b.falta)}
+    ${b.blocos.map((x) => `<div class="block bal-bloco rv"><h3>${esc(x.titulo)}</h3><ul class="m1-conc">${x.itens.map(([t, y]) => `<li><b>${esc(t)}</b> ${esc(y)}</li>`).join('')}</ul></div>`).join('')}
+  </div>`;
+}
+
 /* ───────── Equipa ───────── */
 export function renderEquipa() {
   const e = equipa;
   return `<div class="wrap">
-    ${titleblock('PRV-EQP-007', '7/7')}
+    ${titleblock('PRV-EQP-008', '8/8')}
     ${sectionHead('equipa', 'Equipa', e.titulo, e.texto)}
     <div class="team">${e.membros.map((m) => `<article class="member rv">${slot(m.foto, { ar: 'ar-4-5' })}<div class="body"><span class="role">${tbc(m.funcao)}</span><h3>${tbc(m.nome)}</h3>
       <div class="meta"><span>${tbc(m.mec)}</span><span>${tbc(m.email)}</span></div><h4>Subsistemas</h4><ul class="chips">${m.subsistemas.map((s) => `<li>${tbc(s)}</li>`).join('')}</ul></div></article>`).join('')}</div>
@@ -700,7 +842,7 @@ export function renderEquipa() {
 export const renderIA = () => `<div class="wrap">
     <section class="ia rv" aria-labelledby="ia-t">
       <div><h3 id="ia-t">${esc(ia.titulo)}</h3><p>${esc(ia.texto)}</p></div>
-      <dl>${ia.itens.map((i) => `<dt>${esc(i.rotulo)}</dt><dd>${tbc(i.valor)}${i.links ? `<span class="dl-links">${i.links.map((l) => `<a href="${asset(l.ficheiro)}" download>${icon.down}${esc(l.rotulo)}</a>`).join('')}</span>` : ''}</dd>`).join('')}</dl>
+      <dl>${ia.itens.map((i) => `<dt>${esc(i.rotulo)}</dt><dd>${tbc(i.valor)}${falta(i.falta)}${i.links ? `<span class="dl-links">${i.links.map((l) => `<a href="${asset(l.ficheiro)}" download>${icon.down}${esc(l.rotulo)}</a>`).join('')}</span>` : ''}</dd>`).join('')}</dl>
     </section>
   </div>`;
 

@@ -13,14 +13,18 @@ const ALL = [...cfg.subsistemas, ...cfg.extras];
 export const NORM_SIZE = 3; // o rover é normalizado para ~3 unidades (≈ 3 m)
 
 /* ───────── Carregamento ───────── */
-let modelPromise = null;
-const listeners = new Set();
-let progress = 0;
+const modelos = new Map(); // ficheiro → { promessa, progresso, ouvintes }
+function estadoDe(m) {
+  if (!modelos.has(m.ficheiro)) modelos.set(m.ficheiro, { promessa: null, progresso: 0, ouvintes: new Set() });
+  return modelos.get(m.ficheiro);
+}
 
-export function onModelProgress(fn) {
-  listeners.add(fn);
-  fn(progress);
-  return () => listeners.delete(fn);
+/** `m` é uma entrada de subsistemas.json: `modeloFinal` (M0) ou `modeloInicio` (rover final do M2). */
+export function onModelProgress(fn, m = cfg.modeloFinal) {
+  const e = estadoDe(m);
+  e.ouvintes.add(fn);
+  fn(e.progresso);
+  return () => e.ouvintes.delete(fn);
 }
 
 function makeLoader() {
@@ -40,32 +44,35 @@ export function loadGLB(file) {
   return glbs.get(file);
 }
 
-/** Modelo da equipa (public/models/perseverance_dgo.glb). */
-export function loadRoverModel() {
-  if (modelPromise) return modelPromise;
-  modelPromise = (async () => {
-    const file = cfg.modeloFinal.ficheiro;
+export const MODELO_INICIO = cfg.modeloInicio;
+
+/** Modelo do rover, com as peças separadas por subsistema. */
+export function loadRoverModel(m = cfg.modeloFinal) {
+  const est = estadoDe(m);
+  if (est.promessa) return est.promessa;
+  est.promessa = (async () => {
+    const file = m.ficheiro;
     const { loader, draco } = makeLoader();
     const gltf = await new Promise((res, rej) =>
       loader.load(
         asset(file),
         res,
         (e) => {
-          progress = e.total ? e.loaded / e.total : Math.min(0.95, progress + 0.05);
-          listeners.forEach((fn) => fn(progress));
+          est.progresso = e.total ? e.loaded / e.total : Math.min(0.95, est.progresso + 0.05);
+          est.ouvintes.forEach((fn) => fn(est.progresso));
         },
         rej,
       ),
     );
     draco.dispose();
-    progress = 1;
-    listeners.forEach((fn) => fn(1));
-    // O modelo da equipa vem do Blender com a frente do rover em +X; o site espera a frente em +Z.
-    if (cfg.modeloFinal.rotacaoY) gltf.scene.rotation.y = THREE.MathUtils.degToRad(cfg.modeloFinal.rotacaoY);
+    est.progresso = 1;
+    est.ouvintes.forEach((fn) => fn(1));
+    // O modelo do M0 vem do Blender com a frente do rover em +X; o site espera a frente em +Z.
+    if (m.rotacaoY) gltf.scene.rotation.y = THREE.MathUtils.degToRad(m.rotacaoY);
     return { gltf };
   })();
-  modelPromise.catch(() => (modelPromise = null));
-  return modelPromise;
+  est.promessa.catch(() => (est.promessa = null));
+  return est.promessa;
 }
 
 /* ───────── Subsistema de um nó ───────── */

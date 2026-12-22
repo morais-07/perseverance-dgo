@@ -1,0 +1,831 @@
+{
+  "titulo": "Suspensão: Darwin em Marte",
+  "responsavel": "Nuno Mourinha",
+  "apoio": "A evolução natural consegue desenhar uma suspensão? No M2 criámos gerações de suspensões, pusemo-las a andar em Marte e ficámos com as mais leves que resistem.",
+  "m1m2": "Do M1 ao M2: no M1, as cargas eram estimadas a partir do peso do rover e escolhíamos entre variantes já feitas. No M2, as cargas são medidas num modelo dinâmico e é um algoritmo que procura as medidas de cada peça. O ponto de partida é a suspensão de Marte do M1.",
+  "m1m2Link": "Ver a suspensão do M1",
+  "detalheBotao": "Ver detalhe",
+  "decisaoTitulo": "Decisão e porquê",
+  "simplesTitulo": "Em linguagem simples",
+  "numeros": [
+    {
+      "valor": "43",
+      "unidade": "",
+      "rotulo": "medidas («genes») por suspensão, em 7 peças"
+    },
+    {
+      "valor": "50",
+      "unidade": "",
+      "rotulo": "missões simuladas em Marte"
+    },
+    {
+      "valor": "320",
+      "unidade": "",
+      "rotulo": "suspensões testadas por 4 algoritmos"
+    },
+    {
+      "valor": "22,85",
+      "unidade": " kg",
+      "rotulo": "por lado, a suspensão final"
+    }
+  ],
+  "minuto": {
+    "titulo": "O processo num minuto",
+    "texto": "Para quem não acompanhou o semestre: cinco ideias chegam para perceber o resto da página.",
+    "passos": [
+      [
+        "Medir",
+        "Um modelo do rover anda num terreno real de Marte e diz-nos que forças chegam a cada junta."
+      ],
+      [
+        "Descrever",
+        "Cada suspensão é uma lista de 43 números. Mudar um número muda a forma de uma peça."
+      ],
+      [
+        "Testar",
+        "Cada suspensão passa pelas missões mais duras e calculamos se as peças aguentam."
+      ],
+      [
+        "Evoluir",
+        "As mais leves e resistentes dão origem às seguintes, como na seleção natural."
+      ],
+      [
+        "Preparar",
+        "A melhor é corrigida para poder ser fabricada e volta a ser verificada."
+      ]
+    ]
+  },
+  "glossarioTitulo": "Palavras que aparecem nesta página",
+  "glossario": [
+    [
+      "Rocker-bogie",
+      "O mecanismo da suspensão do rover: dois braços articulados por lado, que mantêm as seis rodas no chão sem molas."
+    ],
+    [
+      "Fator de segurança (FS)",
+      "Quantas vezes a carga podia crescer até a peça começar a deformar de forma permanente. FS 2 significa o dobro da carga."
+    ],
+    [
+      "Elementos finitos",
+      "A peça é dividida em milhares de pedacinhos e calcula-se a tensão em cada um."
+    ],
+    [
+      "Gene",
+      "Uma medida que o algoritmo pode mudar, como uma largura ou a espessura de uma parede."
+    ],
+    [
+      "Peça gasta",
+      "A peça com menos 0,25 mm em cada face, para contar com o desgaste em Marte. A resistência é sempre calculada assim."
+    ],
+    [
+      "Algoritmo evolutivo",
+      "Um método de otimização que guarda as melhores soluções, as combina e lhes faz pequenas mudanças."
+    ],
+    [
+      "NSGA-II",
+      "Um algoritmo evolutivo muito usado em engenharia, que serviu de referência para avaliar o nosso."
+    ]
+  ],
+  "passos": [
+    {
+      "id": "modelo",
+      "titulo": "Pôr o rover a andar em Marte",
+      "resumo": "Construímos o rover completo em MATLAB Simscape: corpo, rocker, bogie e seis rodas, com 1025 kg e a gravidade de Marte (3,71 m/s²). Anda sobre um recorte real da cratera Jezero, com um sensor de força e momento em cada uma das 5 juntas de cada lado.",
+      "simples": "É como pôr uma balança em cada articulação e mandar o rover passear.",
+      "decisao": {
+        "data": "18/11",
+        "texto": "Usar o Simscape Multibody em vez de contas estáticas. Uma conta estática dá o peso em cada roda, mas não mostra o que acontece quando o rover cai de um degrau."
+      },
+      "media": [
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo1_mecanismo_juntas.webp",
+          "desc": "As cinco juntas medidas em cada lado.",
+          "size": "1600×900",
+          "alt": "Suspensão vista de lado, com o rocker a laranja, o bogie a amarelo e as cinco juntas medidas numeradas.",
+          "legenda": "As cinco juntas medidas em cada lado."
+        },
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo1_terreno_jezero.webp",
+          "desc": "O terreno: um recorte de 30 × 30 m do relevo HiRISE, com uma pedra de 150 mm no caminho.",
+          "size": "1600×900",
+          "alt": "Relevo em 3D de um recorte de 30 por 30 metros da cratera Jezero, com o caminho do rover e a pedra acrescentada.",
+          "legenda": "O terreno: um recorte de 30 × 30 m do relevo HiRISE, com uma pedra de 150 mm no caminho."
+        }
+      ],
+      "detalhe": [
+        "O terreno vem do modelo de relevo HiRISE da NASA, com cerca de 1 m por píxel. A pedra de 150 mm foi acrescentada por nós.",
+        "O contacto entre a roda e o solo usa 576 pontos por roda (3 anéis de 192), cada um com uma mola e um amortecedor, calibrados para a roda se afundar 2 cm.",
+        "O atrito é 0,6. O lado esquerdo é o espelho do direito e o diferencial é representado por uma mola de torção.",
+        "Verificação: com o rover parado, a soma das forças nas rodas dá 3803 N, o peso do rover em Marte. Nas quatro barras, as forças batem certo com o equilíbrio estático feito à parte, com erro máximo de 0,03 % na força e 0,14 % no momento.",
+        "Hipóteses: as peças são rígidas no modelo dinâmico e o solo não se deforma."
+      ]
+    },
+    {
+      "id": "forcas",
+      "titulo": "As forças em cada junta",
+      "resumo": "Simulámos quatro situações: subir uma encosta de 14°, passar uma pedra de 150 mm e cair de 150 mm, parado e a andar. Na queda, a força no pivô chega a 10,9 kN, cerca de 17 vezes o peso que cada roda suporta parada, e 6 vezes mais do que na encosta.",
+      "simples": "Andar custa pouco à suspensão. O que a põe à prova é cair.",
+      "decisao": {
+        "data": "02/12",
+        "texto": "Exportar as cargas dos quatro casos para todo o grupo, para que cada um pudesse otimizar com o seu método a partir da mesma base."
+      },
+      "media": [
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo2_forcas_queda.webp",
+          "desc": "Queda de 150 mm: a força sobe em centésimos de segundo.",
+          "size": "1600×900",
+          "alt": "Gráfico da força ao longo do tempo no pivô, no pino e no cubo da roda traseira durante a queda de 150 mm.",
+          "legenda": "Queda de 150 mm: a força sobe em centésimos de segundo."
+        },
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo2_pico_por_caso.webp",
+          "desc": "Pico no pivô em cada caso, em múltiplos do peso por roda (634 N).",
+          "size": "1600×900",
+          "alt": "Barras com o pico de força no pivô em cada um dos quatro casos simulados.",
+          "legenda": "Pico no pivô em cada caso, em múltiplos do peso por roda (634 N)."
+        }
+      ],
+      "detalhe": [
+        "Picos na queda a andar: 10,9 kN no pivô, 7,8 kN no pino e 4,4 kN no cubo da roda traseira.",
+        "Peso por roda em Marte: 1025 kg × 3,71 m/s² ÷ 6 = 634 N.",
+        "As forças medidas nas juntas são transportadas até à face de cada peça. Nas barras, o cálculo inclui a inércia do que está para lá do corte (Newton–Euler)."
+      ]
+    },
+    {
+      "id": "genes",
+      "titulo": "Dos genes às peças",
+      "resumo": "Cada suspensão é descrita por 43 números, repartidos por 7 peças: três joelhos e quatro barras. Os números vêm da parametrização do M1 e geram diretamente sólidos CAD, sem passar por uma malha.",
+      "simples": "Os genes são como sliders: mexe-se num e a peça muda de forma e de massa.",
+      "decisao": {
+        "data": "09/12",
+        "texto": "Otimizar as 7 peças ao mesmo tempo, com o joelho da frente independente do de trás. No M1 eram iguais, mas não recebem as mesmas forças."
+      },
+      "media": [
+        {
+          "kind": "video",
+          "file": "media/m2/suspensao/genes_joelho.mp4",
+          "poster": "media/m2/suspensao/genes_joelho_poster.webp",
+          "desc": "Cada gene do joelho traseiro a variar, um de cada vez.",
+          "size": "1280×720 · MP4",
+          "alt": "Animação: seis sliders mudam, um a um, a forma do joelho traseiro e a sua massa.",
+          "legenda": "Cada gene do joelho traseiro a variar, um de cada vez."
+        }
+      ],
+      "formulacao": {
+        "titulo": "O problema de otimização",
+        "linhas": [
+          [
+            "Encontrar",
+            "os 43 genes **x** da suspensão"
+          ],
+          [
+            "Minimizar",
+            "a massa m(**x**)"
+          ],
+          [
+            "Maximizar",
+            "a margem de carga λ(**x**), que é o menor FS das peças a dividir por 2"
+          ],
+          [
+            "Sujeito a",
+            "FS ≥ 2 com a peça gasta; dano de fadiga ≤ 0,25 em 20 km; missão completa; geometria válida, com parede ≥ 4 mm"
+          ]
+        ]
+      },
+      "tabela": {
+        "titulo": "Os genes de cada peça",
+        "colunas": [
+          "Peça",
+          "Genes",
+          "Material"
+        ],
+        "linhas": [
+          [
+            "Joelhos de trás e da frente",
+            "largura, profundidade, conicidade, parede, raio dos cantos, raio interior (6 cada)",
+            "Ti-6Al-4V"
+          ],
+          [
+            "Joelho do meio",
+            "largura, profundidade, conicidade, ângulo, curvatura, parede, raio dos cantos (7)",
+            "Al 7075-T6"
+          ],
+          [
+            "Barras de trás, do meio, da frente e esquerda",
+            "tamanho, aspeto, conicidade, rotação, parede, raio dos cantos (6 cada)",
+            "Al 7075-T6"
+          ]
+        ]
+      },
+      "detalhe": [
+        "As peças são geradas em CadQuery (Python), já nas coordenadas do rover. No teste, 114 de 114 sólidos saíram válidos.",
+        "Comparação de massa com os sólidos do M1: ±0,02 % nas barras e entre −0,6 % e +2,5 % no joelho traseiro.",
+        "As posições das articulações, os cubos e os encaixes não mudam. A cinemática do rover fica igual para todas as suspensões.",
+        "O limite de dano de 0,25 corresponde a um fator de vida 4 (NASA-STD-5001B)."
+      ]
+    },
+    {
+      "id": "vida",
+      "titulo": "Uma vida em Marte",
+      "resumo": "Cada suspensão é posta à prova num banco de 50 missões, com pedras, encostas, quedas e terreno rugoso. Durante a evolução usamos as 11 mais críticas. A tensão em cada peça é calculada por elementos finitos, com a peça já gasta.",
+      "simples": "Em vez de repetir o cálculo para cada instante, medimos a resposta da peça a seis cargas simples e somamos. É como saber o preço de uma maçã e de uma pera e depois fazer a conta a qualquer cesto.",
+      "decisao": {
+        "data": "09/12",
+        "texto": "Seis cargas unitárias por peça, em vez de um cálculo por instante. Um cálculo por instante levava cerca de 13 horas por peça e por missão; assim, bastam segundos."
+      },
+      "media": [
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo4_sobreposicao.webp",
+          "desc": "As seis cargas unitárias na barra esquerda e a soma no pico da queda.",
+          "size": "1600×900",
+          "alt": "Seis imagens da barra esquerda com a tensão de cada carga unitária e, à direita, a soma no pico da queda.",
+          "legenda": "As seis cargas unitárias na barra esquerda e a soma no pico da queda."
+        },
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo4_banco_missoes.webp",
+          "desc": "Encontros esperados em 20 km e missões no banco para cada obstáculo.",
+          "size": "1600×900",
+          "alt": "Barras com o número de encontros esperados em 20 km com cada tipo de obstáculo.",
+          "legenda": "Encontros esperados em 20 km e missões no banco para cada obstáculo."
+        }
+      ],
+      "detalhe": [
+        "As quantidades de pedras vêm da distribuição de Golombek e Rapp (1997), com 3 % do chão coberto por pedras. A frequência de quedas (0,01 por km) e de encostas (0,05 por km) foi assumida por nós.",
+        "Elementos finitos em CalculiX, com malha de tetraedros de 12 mm. No M1 usávamos o Intact, a que deixámos de ter acesso. Nas peças do M1, o CalculiX dá FS entre 2 % e 8 % mais baixo do que o Intact, ou seja, do lado seguro.",
+        "A posição do impacto na roda é sorteada em cada missão, porque influencia mais o resultado do que a grelha do terreno ou o solver.",
+        "A mais leve de cada corrida é ainda verificada numa vida completa de 20 km, com contagem de ciclos (rainflow) e dano acumulado (Miner).",
+        "Na suspensão final, o dano em 20 km foi 2,4 × 10⁻⁹, muito abaixo do limite de 0,25. A fadiga não é o que decide estas peças."
+      ]
+    },
+    {
+      "id": "algoritmos",
+      "titulo": "Quatro algoritmos, o mesmo problema",
+      "resumo": "Escrevemos o nosso algoritmo evolutivo e comparámo-lo com duas variantes dele e com o NSGA-II, uma referência da literatura. Todos tiveram as mesmas peças, as mesmas missões e 80 tentativas. O NSGA-II chegou à suspensão mais leve: 22,85 kg por lado, contra 24,59 kg do nosso.",
+      "simples": "O nosso algoritmo não ganhou. Mas foi a comparação que nos deu a melhor peça, e tudo o que construímos à volta dele serviu para os quatro.",
+      "decisao": {
+        "data": "12/12",
+        "texto": "Comparar em vez de confiar. Cada variante desliga uma ideia nossa (começar com peças do M1; mutar mais a peça que precisa), para saber se essa ideia ajuda mesmo."
+      },
+      "media": [
+        {
+          "kind": "video",
+          "file": "media/m2/suspensao/evolucao_geracoes.mp4",
+          "poster": "media/m2/suspensao/evolucao_geracoes_poster.webp",
+          "desc": "A melhor suspensão do NSGA-II, da geração 0 à geração 7.",
+          "size": "1280×720 · MP4",
+          "alt": "Animação: a melhor suspensão do NSGA-II ao longo das gerações, com a massa de cada peça.",
+          "legenda": "A melhor suspensão do NSGA-II, da geração 0 à geração 7."
+        },
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo5_convergencia.webp",
+          "desc": "Massa da melhor suspensão válida ao longo das tentativas.",
+          "size": "1600×900",
+          "alt": "Gráfico da massa da melhor suspensão válida ao longo das 80 avaliações, para os quatro algoritmos.",
+          "legenda": "Massa da melhor suspensão válida ao longo das tentativas."
+        },
+        {
+          "kind": "image",
+          "file": "media/m2/suspensao/passo5_espaco_solucoes.webp",
+          "desc": "O espaço de soluções de cada algoritmo. As cruzes não cumprem o critério.",
+          "size": "1600×900",
+          "alt": "Quatro gráficos de dispersão, um por algoritmo, com a massa e a margem de carga de cada suspensão testada.",
+          "legenda": "O espaço de soluções de cada algoritmo. As cruzes não cumprem o critério."
+        }
+      ],
+      "explorador": {
+        "titulo": "Explora as 320 tentativas",
+        "texto": "Escolhe um algoritmo e arrasta a geração. Cada ponto é uma suspensão; os pontos acima da linha cumprem o critério, com as cargas usadas nas corridas."
+      },
+      "tabela": {
+        "titulo": "Melhor suspensão de cada algoritmo",
+        "colunas": [
+          "Algoritmo",
+          "Massa por lado",
+          "1.ª válida à tentativa",
+          "Válidas em 80"
+        ],
+        "linhas": [
+          [
+            "NSGA-II",
+            "22,85 kg",
+            "1",
+            "45"
+          ],
+          [
+            "Darwin (o nosso)",
+            "24,59 kg",
+            "1",
+            "40"
+          ],
+          [
+            "Darwin, início aleatório",
+            "24,89 kg",
+            "16",
+            "28"
+          ],
+          [
+            "Darwin, mutação cega",
+            "25,42 kg",
+            "1",
+            "40"
+          ]
+        ]
+      },
+      "detalhe": [
+        "Uma corrida são 8 gerações de 10 suspensões. As quatro corridas somam 320 avaliações.",
+        "Começar com peças do M1 poupou tentativas: com início aleatório, a primeira suspensão válida só apareceu à 16.ª.",
+        "A mutação guiada muda mais vezes a peça com menor fator de segurança. Na massa ajudou (24,59 contra 25,42 kg), mas noutra métrica, o hipervolume, foi pior. Não podemos concluir que é melhor.",
+        "Limite importante: cada algoritmo correu uma só vez, por isso a comparação é indicativa e não tem significância estatística. Com 43 genes, 80 tentativas são poucas e nenhuma corrida convergiu.",
+        "A melhor de cada corrida passou a verificação de 20 km."
+      ]
+    }
+  ],
+  "final": {
+    "id": "final",
+    "titulo": "A suspensão final",
+    "resumo": "A suspensão final tem 22,85 kg por lado nas sete peças otimizadas. Escolhe uma peça para veres onde fica, que medidas o algoritmo lhe deu e quanto resiste.",
+    "simples": "O mecanismo é o mesmo. O que muda são as medidas de cada peça.",
+    "seletorAria": "Escolher a peça",
+    "comparadorTitulo": "M1 e M2, lado a lado",
+    "comparadorTexto": "Arrasta para comparar a suspensão de Marte do M1 com a final.",
+    "comparadorRotulos": [
+      "M1",
+      "M2"
+    ],
+    "colunas": [
+      "Peça",
+      "Massa M1",
+      "Massa M2",
+      "FS nas 50 missões",
+      "FS na queda de 150 mm"
+    ],
+    "pecas": [
+      {
+        "id": "BF",
+        "nome": "Barra da frente",
+        "funcao": "Vai do pivô até à roda da frente. É a peça que manda na queda.",
+        "material": "Al 7075-T6",
+        "massaM1": 3.93,
+        "massa": 5.07,
+        "fs50": 5.78,
+        "fs150": 1.98,
+        "fs150M1": 1.77,
+        "imagem": "media/m2/suspensao/passo6_peca_BF.webp",
+        "genes": [
+          [
+            "Tamanho (relativo ao espaço de projeto)",
+            "0,61"
+          ],
+          [
+            "Aspeto da secção (logaritmo)",
+            "-0,03"
+          ],
+          [
+            "Conicidade",
+            "0,00"
+          ],
+          [
+            "Rotação da secção",
+            "78,3°"
+          ],
+          [
+            "Parede",
+            "10,4 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,28"
+          ]
+        ]
+      },
+      {
+        "id": "BE",
+        "nome": "Barra esquerda",
+        "funcao": "Vai do pivô ao pino do bogie. Leva a carga das duas rodas do bogie.",
+        "material": "Al 7075-T6",
+        "massaM1": 5.35,
+        "massa": 4.48,
+        "fs50": 4.71,
+        "fs150": 2.91,
+        "fs150M1": 2.57,
+        "imagem": "media/m2/suspensao/passo6_peca_BE.webp",
+        "genes": [
+          [
+            "Tamanho (relativo ao espaço de projeto)",
+            "0,82"
+          ],
+          [
+            "Aspeto da secção (logaritmo)",
+            "0,05"
+          ],
+          [
+            "Conicidade",
+            "0,07"
+          ],
+          [
+            "Rotação da secção",
+            "-79,9°"
+          ],
+          [
+            "Parede",
+            "5,7 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,28"
+          ]
+        ]
+      },
+      {
+        "id": "BT",
+        "nome": "Barra traseira",
+        "funcao": "Vai do pino do bogie até à roda de trás.",
+        "material": "Al 7075-T6",
+        "massaM1": 3.1,
+        "massa": 3.27,
+        "fs50": 8.56,
+        "fs150": 3.28,
+        "fs150M1": 4.6,
+        "imagem": "media/m2/suspensao/passo6_peca_BT.webp",
+        "genes": [
+          [
+            "Tamanho (relativo ao espaço de projeto)",
+            "1,00"
+          ],
+          [
+            "Aspeto da secção (logaritmo)",
+            "-0,09"
+          ],
+          [
+            "Conicidade",
+            "0,43"
+          ],
+          [
+            "Rotação da secção",
+            "-25,0°"
+          ],
+          [
+            "Parede",
+            "5,1 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,44"
+          ]
+        ]
+      },
+      {
+        "id": "BM",
+        "nome": "Barra do meio",
+        "funcao": "Vai do pino do bogie até à roda do meio.",
+        "material": "Al 7075-T6",
+        "massaM1": 3.08,
+        "massa": 2.91,
+        "fs50": 3.28,
+        "fs150": 3.08,
+        "fs150M1": 4.57,
+        "imagem": "media/m2/suspensao/passo6_peca_BM.webp",
+        "genes": [
+          [
+            "Tamanho (relativo ao espaço de projeto)",
+            "0,81"
+          ],
+          [
+            "Aspeto da secção (logaritmo)",
+            "-0,62"
+          ],
+          [
+            "Conicidade",
+            "-0,09"
+          ],
+          [
+            "Rotação da secção",
+            "-82,4°"
+          ],
+          [
+            "Parede",
+            "4,3 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,49"
+          ]
+        ]
+      },
+      {
+        "id": "JF",
+        "nome": "Joelho da frente",
+        "funcao": "Liga o suporte da frente ao cubo da roda da frente.",
+        "material": "Ti-6Al-4V",
+        "massaM1": 2.26,
+        "massa": 3.29,
+        "fs50": 7.1,
+        "fs150": 6.13,
+        "fs150M1": 1.64,
+        "imagem": "media/m2/suspensao/passo6_peca_JF.webp",
+        "genes": [
+          [
+            "Largura",
+            "60,8 mm"
+          ],
+          [
+            "Profundidade",
+            "48,6 mm"
+          ],
+          [
+            "Conicidade",
+            "0,07"
+          ],
+          [
+            "Parede",
+            "6,1 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,34"
+          ],
+          [
+            "Raio interior",
+            "16,4 mm"
+          ]
+        ]
+      },
+      {
+        "id": "JT",
+        "nome": "Joelho traseiro",
+        "funcao": "Liga a barra traseira ao cubo da roda de trás.",
+        "material": "Ti-6Al-4V",
+        "massaM1": 2.26,
+        "massa": 3.08,
+        "fs50": 8.93,
+        "fs150": 5.9,
+        "fs150M1": 3.5,
+        "imagem": "media/m2/suspensao/passo6_peca_JT.webp",
+        "genes": [
+          [
+            "Largura",
+            "52,2 mm"
+          ],
+          [
+            "Profundidade",
+            "37,8 mm"
+          ],
+          [
+            "Conicidade",
+            "0,18"
+          ],
+          [
+            "Parede",
+            "7,8 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,48"
+          ],
+          [
+            "Raio interior",
+            "7,7 mm"
+          ]
+        ]
+      },
+      {
+        "id": "JM",
+        "nome": "Joelho do meio",
+        "funcao": "Braço curvo entre a barra do meio e o cubo da roda do meio.",
+        "material": "Al 7075-T6",
+        "massaM1": 0.48,
+        "massa": 0.75,
+        "fs50": 8.36,
+        "fs150": 7.49,
+        "fs150M1": 4.49,
+        "imagem": "media/m2/suspensao/passo6_peca_JM.webp",
+        "genes": [
+          [
+            "Largura",
+            "31,1 mm"
+          ],
+          [
+            "Profundidade",
+            "109,1 mm"
+          ],
+          [
+            "Conicidade",
+            "0,11"
+          ],
+          [
+            "Ângulo de saída",
+            "-43,9°"
+          ],
+          [
+            "Curvatura",
+            "0,44"
+          ],
+          [
+            "Parede",
+            "8,3 mm"
+          ],
+          [
+            "Raio dos cantos (relativo)",
+            "0,47"
+          ]
+        ]
+      }
+    ],
+    "total": {
+      "massaM1": 20.45,
+      "massa": 22.85
+    },
+    "media": [
+      {
+        "kind": "video",
+        "file": "media/m2/suspensao/suspensao_final_360.mp4",
+        "poster": "media/m2/suspensao/suspensao_final_360_poster.webp",
+        "desc": "O lado direito completo. A laranja, as sete peças otimizadas.",
+        "size": "1280×720 · MP4",
+        "alt": "Animação: a suspensão final do lado direito a rodar, com as peças otimizadas a laranja.",
+        "legenda": "O lado direito completo. A laranja, as sete peças otimizadas."
+      },
+      {
+        "kind": "image",
+        "file": "media/m2/suspensao/passo6_massa_por_peca.webp",
+        "desc": "Massa de cada peça no M1 e no M2.",
+        "size": "1600×900",
+        "alt": "Barras com a massa de cada peça no M1 e no M2.",
+        "legenda": "Massa de cada peça no M1 e no M2."
+      }
+    ],
+    "detalhe": [
+      "As massas são só das zonas otimizadas das sete peças de um lado, sem rodas, cubos nem ligações.",
+      "O ponto de partida de 20,45 kg usa uma barra esquerda oca que, no M1, não tinha passado na verificação 3D. Na suspensão entregue no M1, essa barra ficou a original, com 8,19 kg. Com ela, o M1 fica em 23,28 kg por lado e a final é 0,43 kg mais leve.",
+      "O algoritmo pôs material na barra da frente e nos joelhos, e tirou à barra esquerda.",
+      "As cargas foram calculadas com as massas do M1. A suspensão final pesa mais 11,7 %, um pouco acima dos 10 % a partir dos quais tínhamos definido repetir as simulações."
+    ]
+  },
+  "fabrico": {
+    "id": "fabrico",
+    "titulo": "Preparar para o fabrico",
+    "resumo": "Nenhuma das sete peças podia ser fabricada tal como saiu do algoritmo: são ocas e fechadas, e na impressão 3D em metal o pó ficava preso no interior. Abrimos dois furos de 6 mm em cada joelho de titânio, nas zonas com menos tensão. A massa e a resistência quase não mudam, e os dois joelhos passam na triagem de impressão.",
+    "simples": "São como os furinhos que se fazem num ovo para o esvaziar: pequenos e no sítio certo.",
+    "decisao": {
+      "data": "16/12",
+      "texto": "Corrigir primeiro os dois joelhos, que são as peças que faz sentido imprimir em titânio. As barras de alumínio ficam como proposta: fazê-las em duas partes e juntá-las."
+    },
+    "media": [
+      {
+        "kind": "video",
+        "file": "media/m2/suspensao/corte_joelho_furos.mp4",
+        "poster": "media/m2/suspensao/corte_joelho_furos_poster.webp",
+        "desc": "O joelho traseiro cortado ao meio.",
+        "size": "1280×720 · MP4",
+        "alt": "Animação: o joelho traseiro é cortado ao meio e mostra o interior oco e os furos.",
+        "legenda": "O joelho traseiro cortado ao meio."
+      }
+    ],
+    "tabela": {
+      "titulo": "Antes e depois dos furos",
+      "colunas": [
+        "Joelho",
+        "Massa retirada",
+        "FS antes",
+        "FS depois",
+        "Impressão em metal"
+      ],
+      "linhas": [
+        [
+          "Da frente",
+          "1,6 g",
+          "4,65",
+          "4,63",
+          "passa a triagem"
+        ],
+        [
+          "De trás",
+          "2,0 g",
+          "5,54",
+          "5,54",
+          "passa a triagem"
+        ]
+      ]
+    },
+    "notaTabela": "FS com a peça gasta, na mesma malha antes e depois, com as cargas usadas na apresentação de 17/12. A comparação antes e depois mantém-se; os valores finais estão no passo 8.",
+    "detalhe": [
+      "Triagem de três processos: impressão em metal (L-PBF) com prensagem isostática a quente, maquinagem CNC de 5 eixos e fundição por cera perdida.",
+      "A máquina considerada é a EOS M 400-4. Os joelhos não cabem na EOS M 290.",
+      "A posição dos furos foi escolhida onde a tensão é menor, a mais de 40 mm das ligações.",
+      "A liga Al 7075-T6 não tem receita de impressão nesta máquina, e as barras são tubos fechados. Por isso falham nos três processos tal como estão.",
+      "Falta demonstrar que o pó sai mesmo todo pelos dois furos e arredondar os cantos vivos das superfícies."
+    ]
+  },
+  "revisao": {
+    "id": "revisao",
+    "titulo": "O que corrigimos depois da apresentação",
+    "resumo": "Ao rever as cargas, encontrámos um erro. Nas missões de encosta, o maior esforço aparecia no instante zero, quando o simulador pousa o rover na rampa. Era um efeito do arranque, não da subida. Recalculámos tudo sem esse instante e acrescentámos a queda de 150 mm, que faltava. A suspensão final fica com FS 1,98 na queda e a do M1 com 1,64.",
+    "simples": "A balança dava um salto quando alguém se punha em cima dela, e nós estávamos a ler esse salto.",
+    "decisao": {
+      "data": "22/12",
+      "texto": "Mostrar os dois resultados em vez de trocar os números sem dizer nada. Os da apresentação ficam registados e a correção explica o que mudou."
+    },
+    "media": [
+      {
+        "kind": "video",
+        "file": "media/m2/suspensao/tensoes_queda_150mm.mp4",
+        "poster": "media/m2/suspensao/tensoes_queda_150mm_poster.webp",
+        "desc": "A queda de 150 mm em câmara lenta. A vermelho, onde a tensão passa metade da cedência.",
+        "size": "1280×720 · MP4",
+        "alt": "Animação: tensão nas sete peças durante a queda de 150 mm, com a força no pivô ao longo do tempo.",
+        "legenda": "A queda de 150 mm em câmara lenta. A vermelho, onde a tensão passa metade da cedência."
+      },
+      {
+        "kind": "image",
+        "file": "media/m2/suspensao/passo8_artefacto_arranque.webp",
+        "desc": "O erro: um pico no instante zero, que desaparece em menos de um segundo.",
+        "size": "1600×900",
+        "alt": "Gráfico da força na barra da frente nos primeiros três segundos de três encostas, com um pico em t = 0.",
+        "legenda": "O erro: um pico no instante zero, que desaparece em menos de um segundo."
+      },
+      {
+        "kind": "image",
+        "file": "media/m2/suspensao/passo8_fs_queda_150mm.webp",
+        "desc": "Fator de segurança na queda de 150 mm.",
+        "size": "1600×900",
+        "alt": "Barras com o fator de segurança de cada peça na queda de 150 mm, no M1 e no M2.",
+        "legenda": "Fator de segurança na queda de 150 mm."
+      }
+    ],
+    "tabela": {
+      "titulo": "Menor fator de segurança, com a peça gasta",
+      "colunas": [
+        "Situação",
+        "M1",
+        "M2, final"
+      ],
+      "linhas": [
+        [
+          "Apresentado a 17/12 (com o erro de arranque)",
+          "1,91",
+          "2,59"
+        ],
+        [
+          "50 missões, corrigido",
+          "3,11",
+          "3,28"
+        ],
+        [
+          "Queda de 150 mm",
+          "1,64",
+          "1,98"
+        ]
+      ]
+    },
+    "detalhe": [
+      "Sem o erro, as duas suspensões passam as 50 missões do banco: a peça mais solicitada fica com FS 3,11 no M1 (barra esquerda) e 3,28 no M2 (barra do meio). A frase «o M1 não cumpre», que usámos na apresentação, deixa de ser verdade para estas missões.",
+      "O caso que decide é a queda de 150 mm. No M1, a pior peça é o joelho da frente, com 1,64. Na suspensão final, é a barra da frente, com 1,98: melhora, mas fica ligeiramente abaixo do alvo de 2.",
+      "Nenhuma peça chega à cedência em nenhuma situação (FS sempre acima de 1).",
+      "A primeira linha da tabela usa a malha de 12 mm; as outras duas usam malha de 6 mm, igual para as duas suspensões.",
+      "Os quatro algoritmos usaram todos as mesmas cargas, por isso a comparação entre eles continua a ser justa. Mas foram guiados por uma carga que não é real: o passo seguinte é repetir a otimização com a queda de 150 mm."
+    ]
+  },
+  "conclusoes": {
+    "id": "conclusoes",
+    "titulo": "Conclusões",
+    "resumo": "O método funciona do início ao fim: do terreno de Marte às forças, das forças às peças e das peças ao fabrico. A suspensão final resiste mais à queda do que a do M1 (FS 1,98 contra 1,64). Para lá chegar com menos massa, falta repetir a evolução com as cargas certas.",
+    "itens": [
+      [
+        "O que decide é a queda.",
+        "Andar, subir e passar pedras pedem pouco às peças. A queda de 150 mm pede 6 vezes mais força do que uma encosta."
+      ],
+      [
+        "Medir as cargas mudou o problema.",
+        "O modelo dinâmico mostrou que cada junta recebe forças diferentes. Por isso, o joelho da frente passou a ter medidas próprias."
+      ],
+      [
+        "O algoritmo mais conhecido ganhou.",
+        "O NSGA-II bateu o nosso em massa (22,85 contra 24,59 kg). Só o soubemos porque comparámos."
+      ],
+      [
+        "Fabricar faz parte da otimização.",
+        "Dois furos de 6 mm separam uma peça que se pode imprimir de uma que não se pode."
+      ],
+      [
+        "Rever faz parte do trabalho.",
+        "O erro do arranque mudou o fator de segurança de quase todas as peças. Encontrámo-lo ao procurar em que instante aparecia cada pico."
+      ]
+    ],
+    "limitesTitulo": "O que não resultou e o que falta",
+    "limites": [
+      "Repetir a otimização com a queda de 150 mm e sem o efeito do arranque.",
+      "Correr cada algoritmo várias vezes, para a comparação ter valor estatístico.",
+      "Recalcular as cargas com as massas da suspensão final.",
+      "Verificar em ensaio a saída do pó e arredondar os cantos vivos.",
+      "Resolver o fabrico das barras de alumínio, em duas partes ou em tubo redondo.",
+      "A otimização topológica por SIMP no joelho serviu de treino: com 20 % do volume deu 2,79 kg, mais do que o joelho do M1."
+    ]
+  }
+}

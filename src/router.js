@@ -11,9 +11,13 @@ import { initCounters, initMarsVsEarth, initTimeline, paintSol, initDownloadButt
 import { initHero } from './modules/hero.js';
 import { initViewer } from './modules/viewer.js';
 import { initRocker } from './modules/rocker.js';
-import { initGens } from './modules/gens.js';
 import { initViagem } from './modules/viagem.js';
+import { initComparar } from './modules/comparar.js';
 import { initSuspensao } from './modules/suspensao.js';
+import { initM2Suspensao } from './modules/m2suspensao.js';
+import { initVideos } from './modules/videos.js';
+import m2s from './content/m2_suspensao.json';
+import m2Aval from './content/m2_avaliacoes.json';
 
 /** Secção cujo conteúdo já vem com o seu próprio `.wrap`. */
 const raw = (cls, inner, label = '', id = '') => `<section ${id ? `id="${id}"` : ''} class="sec ${cls}" ${label ? `aria-labelledby="${label}"` : ''}>${inner}</section>`;
@@ -29,10 +33,10 @@ const indice = (base, secs, tipo = '') =>
 const bloco = (base, t) => `<div class="pg-sec" id="${base.slice(1)}-${t.id}">${t.render()}</div>`;
 
 const M0_SECS = [
-  { id: 'semanas', rotulo: 'Semana a semana', render: R.m0Semanas },
   { id: 'estrategia', rotulo: 'Estratégia e subsistemas', render: R.m0Estrategia },
   { id: 'montagem', rotulo: 'Montagem e render', render: R.m0Montagem },
-  { id: 'processo', rotulo: 'Processo e próximo passo', render: R.m0Processo },
+  { id: 'processo', rotulo: 'Processo e passo seguinte', render: R.m0Processo },
+  { id: 'semanas', rotulo: 'Semana a semana', render: R.m0Semanas },
 ];
 
 const M1_SECS = [
@@ -96,12 +100,13 @@ const PAGES = {
   },
   m0: { id: 'm0', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', wrap(`${R.m0Head()}${indice('/m0', M0_SECS, 'fixa')}${M0_SECS.map((t) => bloco('/m0', t)).join('')}`), 'm0-t') }) },
   m1: { id: 'm1', nav: 'projeto', sub: true, render: m1Page },
-  m2: { id: 'm2', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', wrap(`${R.m2Head()}${R.m2Corpo()}`), 'm2-t') }) },
+  m2: { id: 'm2', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', wrap(`${R.m2Head()}${indice('/m2', R.m2Secs, 'fixa')}${R.m2Secs.map((t) => bloco('/m2', t)).join('')}`), 'm2-t') }) },
+  balanco: { id: 'balanco', nav: 'projeto', sub: true, render: () => ({ html: raw('dark', R.renderBalanco(), 'balanco-t') }) },
   equipa: { id: 'equipa', nav: 'equipa', render: () => ({ html: raw('light grid-mm', R.renderEquipa(), 'equipa-t') }) },
 };
 
 /** Ordem de leitura do relatório. */
-const ORDEM = ['', 'historia', 'projeto', 'm0', 'm1', 'm2', 'equipa'];
+const ORDEM = ['', 'historia', 'projeto', 'm0', 'm1', 'm2', 'balanco', 'equipa'];
 
 /** Botões «Anterior» e «Seguinte» no fim de cada página. */
 function pager(def) {
@@ -135,7 +140,8 @@ function parse() {
     h = `#${antiga}`;
     history.replaceState(null, '', h);
   }
-  const [page = '', tab, extra] = h.slice(2).split('/').map(decodeURIComponent);
+  let [page = '', tab, extra] = h.slice(2).split('/').map(decodeURIComponent);
+  if (page === 'm2' && tab === 'suspensao') tab = 'suspensao-nuno'; // endereço usado no material do Nuno
   return { page: PAGES[page] ? page : '', tab, extra };
 }
 
@@ -186,7 +192,15 @@ function initIndice(el) {
   const nav = el.querySelector('.pg-tabs');
   if (!nav) return;
   const links = [...nav.querySelectorAll('a')];
-  const marcar = (id) => links.forEach((a) => (a.dataset.alvo === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  let atual = null;
+  const marcar = (id) => {
+    if (id === atual) return;
+    atual = id;
+    links.forEach((a) => (a.dataset.alvo === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    // Índices compridos: a secção atual fica sempre à vista.
+    const a = links.find((x) => x.dataset.alvo === id);
+    nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
   links.forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
@@ -232,12 +246,14 @@ function mount(def, tab, extra, firstLoad) {
   initTimeline();
   initMarsVsEarth();
   initRocker(el.querySelector('[data-rb]'));
-  initGens(el.querySelector('[data-gens]'));
   initDownloadButtons(site.download.nota);
   initCounters();
   initViewer(el.querySelector('#viewer'));
   initViagem(el.querySelector('[data-viagem]'), extra);
+  el.querySelectorAll('[data-comparar]').forEach(initComparar);
   initSuspensao(el.querySelector('[data-suspensao]'));
+  initM2Suspensao(el.querySelector('[data-m2-suspensao]'), m2s, m2Aval);
+  initVideos(el);
   out.init?.(el);
   initIndice(el);
 

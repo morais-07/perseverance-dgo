@@ -50,7 +50,7 @@ O site tem várias páginas (um «router» por `#`, funciona no GitHub Pages sem
 | `#/m0` | M0 numa só página, com índice fixo; `#/m0/estrategia`, `/montagem` e `/processo` vão direto à secção |
 | `#/m1` | M1 numa só página: «Escolhe a próxima viagem», estratégia, braço, chassis, suspensão, conclusões e semanas |
 | `#/m1/viagem/europa` | Abre já num destino (útil para partilhar) |
-| `#/m2` | M2 |
+| `#/m2` | M2 numa só página: rover final, suspensão de cada um, comparação das três, chassis e semanas; a parte técnica abre com as setas |
 
 As ligações antigas (`#m1`, `#semana-5`, `#viewer`…) continuam a funcionar. O menu e as páginas estão definidos em `site.json` (menu) e `src/router.js` (páginas e separadores).
 
@@ -102,8 +102,8 @@ O GitHub recusa ficheiros > 100 MB e avisa acima de 50 MB. Se `perseverance_cad.
 - **M1 · Escolhe a próxima viagem:** sete destinos (Marte, Lua, Mercúrio, Europa, Titã, Io, Vénus) com o rover de base a andar em cada um; céu, chão, luz e atmosfera mudam, e o salto simulado depende só da gravidade. Teclado: setas no seletor; botão para pausar a animação.
 - **Início:** o rover (GLB real da NASA) controlado pelo scroll: roda, aproxima-se e abre em vista explodida, com os cinco subsistemas etiquetados. Hero fixo ~260 % de ecrã. No telemóvel e com `prefers-reduced-motion` o hero é simplificado (imagem estática / pose final).
 - **História e Contexto:** cronologia interativa (teclado: setas), números animados, «sete minutos de terror» com ligação ao vídeo oficial, peso na Terra vs Marte, fontes.
-- **Sobre este projeto:** parágrafo introdutório antes da história (UC Design Generativo e Otimização). **Objetivo:** 5 cartões (modelar, parametrizar, otimizar a suspensão, website como relatório, renders).
-- **O Nosso Projeto:** quatro atos. Ato I, o porquê da escolha (percurso: rover de raiz → ExoMars → Curiosity → Perseverance). Ato II, **M0 — modelação e montagem**: semanas, estratégia, uma secção por parte (mastro, chassis, braço, broca, suspensão com a **demo rocker-bogie**, rodas, MMRTG), a montagem completa no **visualizador 3D**, divisão do trabalho e ferramentas (Fusion, Blender). Ato III, **M1 — parametrização**, e Ato IV, **M2 — otimização da suspensão**: ambos «em desenvolvimento», com o plano (ver `wip` em `m1.json` e `m2.json`).
+- **Sobre este projeto:** parágrafo introdutório antes da história (UC Design Generativo e Otimização). **Objetivo:** 5 cartões (modelar, parametrizar, otimizar a suspensão e o chassis, website como relatório, renders).
+- **O Nosso Projeto:** quatro atos. Ato I, o porquê da escolha (percurso: rover de raiz → ExoMars → Curiosity → Perseverance). Ato II, **M0 — modelação e montagem**: semanas, estratégia, uma secção por parte (mastro, chassis, braço, broca, suspensão com a **demo rocker-bogie**, rodas, MMRTG), a montagem completa no **visualizador 3D**, divisão do trabalho e ferramentas (Fusion, Blender). Ato III, **M1 — parametrização**. Ato IV, **M2 — otimização da suspensão e do chassis** (conteúdo em `m2.json`; a suspensão do Nuno está em `m2_suspensao.json` e `m2_avaliacoes.json`; as imagens entram com `node scripts/importar-m2.mjs <pasta img>`).
 - **Equipa:** cartões e matriz de contribuições. **Rodapé:** declaração de IA, **contador de Sol**.
 - **Visualizador 3D:** órbita/zoom/pan, rotação automática que pára ao interagir, hotspots clicáveis com painel lateral, isolar/destacar/ocultar subsistemas, vista explodida animada, ecrã inteiro, repor vista, indicador de carregamento e imagem estática se não houver WebGL. Teclado no canvas: setas rodam, `+`/`−` ampliam, `0` repõe, `E` explode.
 - **Easter egg:** escreve `dare` em qualquer ponto da página.

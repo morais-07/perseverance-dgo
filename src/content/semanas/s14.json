@@ -5,16 +5,106 @@
   "titulo": "Apresentação final e balanço",
   "tema": "Balanço da UC. Apresentação final M2 e entrega do projeto da fase 2 (40 %), com a versão final do website e análise global do semestre.",
   "texto": [
-    "[A CONFIRMAR: resultado final, lições aprendidas e próximos passos]",
-    "[A CONFIRMAR: o que fez cada elemento da equipa]"
+    "Nuno: quatro algoritmos comparados com 320 avaliações. A suspensão final tem 22,85 kg por lado e os joelhos de titânio foram corrigidos para impressão em metal. Depois da apresentação, as cargas foram revistas (ver «O que corrigimos»).",
+    "David: a solução final saiu das geometrias de volume máximo: 20,3 → 11,6 kg (−43 %). Testou também a otimização topológica, com 40 % e com 20 % da massa.",
+    "Rafael: o chassis por topologia foi interpretado em tubos (89,8 kg) e verificado no CalculiX nos 16 casos (FS 10,2). Nos joelhos trocámos a formulação de tensão (MMA) pelo top3d (rigidez). Com praticamente a mesma massa, o FS no pico de tensão do joelho de trás subiu de 1,24 para 2,32. Resultados finais: barras −72 %, joelhos −46 % (malha da topologia) e dois chassis. Depois da apresentação, o joelho passou a CAD (18,3 kg, −43 %)."
   ],
   "etiqueta": null,
   "apresentacao": true,
-  "slot": {
-    "kind": "image",
-    "file": "media/m2/semana_14.webp",
-    "desc": "Imagem, GIF ou captura da semana 14: apresentação final e balanço. Pode ser CAD, esboço, simulação ou foto de trabalho.",
-    "size": "1600×900",
-    "alt": "Trabalho da equipa na semana 14: apresentação final e balanço."
-  }
+  "galeria": [
+    {
+      "file": "media/m2/semanas/s14_01_capa.webp",
+      "alt": "Capa da apresentação final do M2."
+    },
+    {
+      "file": "media/m2/semanas/s14_02_equipa.webp",
+      "alt": "A equipa: David Coelho, Nuno Mourinha e Rafael Morais."
+    },
+    {
+      "file": "media/m2/semanas/s14_03_destinos.webp",
+      "alt": "Os sete destinos do projeto: Europa, Marte, Titã, Io, Lua, Mercúrio e Vénus."
+    },
+    {
+      "file": "media/m2/semana14/slide_01.webp",
+      "alt": "Apresentação final da suspensão — slide 1 de 6."
+    },
+    {
+      "file": "media/m2/semana14/slide_02.webp",
+      "alt": "Apresentação final da suspensão — slide 2 de 6."
+    },
+    {
+      "file": "media/m2/semanas/s14_06_fusion_objetivo.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s14_07_fusion_setup.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s14_08_fusion_solucoes.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s14_09_fusion_topologica.webp",
+      "alt": "Slide da aula (David)."
+    },
+    {
+      "file": "media/m2/semanas/s14_10_rafael_workflow.webp",
+      "alt": "Workflow da suspensão e do chassis."
+    },
+    {
+      "file": "media/m2/semanas/s14_11_rafael_metodologia.webp",
+      "alt": "Metodologia: dos modelos à verificação, com o modelo e o otimizador de cada peça."
+    },
+    {
+      "file": "media/m2/semanas/s14_12_rafael_fronteira.webp",
+      "alt": "Cargas e condições de fronteira do chassis e dos joelhos."
+    },
+    {
+      "file": "media/m2/semanas/s14_13_rafael_barras.webp",
+      "alt": "Barras da suspensão: formulação, método e resultados (49,5 → 13,9 kg)."
+    },
+    {
+      "file": "media/m2/semanas/s14_14_rafael_joelhos.webp",
+      "alt": "Joelhos: formulação, método e resultados (31,9 → 17,4 kg cada um)."
+    },
+    {
+      "file": "media/m2/semanas/s14_15_rafael_beegraphy.webp",
+      "alt": "Chassis do BeeGraphy: formulação, método e resultados (75,3 kg de barras)."
+    },
+    {
+      "file": "media/m2/semanas/s14_16_rafael_top3d.webp",
+      "alt": "Chassis no top3d: formulação, método e resultados (89,8 kg em tubos)."
+    },
+    {
+      "file": "media/m2/semana14/slide_03.webp",
+      "alt": "Apresentação final da suspensão — slide 3 de 6."
+    },
+    {
+      "file": "media/m2/semana14/slide_04.webp",
+      "alt": "Apresentação final da suspensão — slide 4 de 6."
+    },
+    {
+      "file": "media/m2/semana14/slide_05.webp",
+      "alt": "Apresentação final da suspensão — slide 5 de 6."
+    },
+    {
+      "file": "media/m2/semana14/slide_06.webp",
+      "alt": "Apresentação final da suspensão — slide 6 de 6."
+    },
+    {
+      "file": "media/m2/semanas/s14_21_conclusoes.webp",
+      "alt": "Conclusões: modelação, parametrização, otimização e exploração."
+    }
+  ],
+  "ligacoes": [
+    {
+      "rotulo": "Ver a apresentação completa (PDF)",
+      "ficheiro": "downloads/M2_apresentacao_17_12.pdf"
+    },
+    {
+      "rotulo": "Ver a apresentação da suspensão (PDF)",
+      "ficheiro": "downloads/apresentacao_M2_Nuno.pdf"
+    }
+  ]
 }
